@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archiv des Autoren-Multiversums</title>
+    <!-- Einbindung der benötigten Premium-Schriftarten -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0c1526;       /* Sattes Kosmos-Blau */
+            --accent-gold: #d4af37;        /* Glänzendes Champagner-Gold */
+            --bg-premium: #fcfbfa;         /* Ultra-helles Museums-Weiß */
+            --text-main: #1c1c1c;          /* Sanftes Schwarz */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-premium);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 1. Die echte dunkle Sprachbar */
+        .lang-bar {
+            background-color: var(--primary-dark);
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .lang-bar button {
+            background: none;
+            border: none;
+            color: #a0a5b0;
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-bar button.active, .lang-bar button:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 2. Der neue 3-Säulen-Banner */
+        .header-banner-3pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* Exakt 3 gleich breite Säulen */
+            height: 180px; /* Angenehme Höhe für den Titel */
+            position: relative;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Säule 1: Barock (Tiefes, edles Dunkelbraun/Schwarz) */
+        .pillar-barock {
+            background-color: #1a0f05; /* Echtes barockes Kaffeebraun */
+        }
+
+        /* Säule 2: Moderne (Das markante Gelb-Gold aus der Nike-Vorlage) */
+        .pillar-moderne {
+            background-color: #d4af37; /* Das edle Nike-Goldgelb */
+        }
+
+        /* Säule 3: Hub (Klares, neutrales Premium-Weiß) */
+        .pillar-hub {
+            background-color: #fcfbfa; 
+        }
+
+        /* Der Titel, der absolut über allen drei Säulen schwebt */
+        .banner-title-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none; /* Klicks gehen durch den Text durch */
+        }
+
+        .banner-title-overlay h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin: 0;
+            color: #ffffff;
+            mix-blend-mode: difference; 
+            text-transform: uppercase;
+        }
+
+        /* Zurück-Link */
+        .back-link-container {
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            padding: 0 25px;
+        }
+
+        .back-link {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-gold);
+        }
+
+        /* 3. Weißer Inhalts-Container */
+        .content-container {
+            background-color: #ffffff;
+            max-width: 1200px;
+            margin: 15px auto 60px auto;
+            padding: 45px 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(12, 21, 38, 0.04);
+            border: 1px solid rgba(12, 21, 38, 0.02);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 10px;
+            margin-bottom: 35px;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* Modernisiertes Premium-Grid für die Archiv-Boxen */
+        .archiv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .archiv-box {
+            background-color: #ffffff;
+            border: 1px solid rgba(12, 21, 38, 0.08);
+            padding: 30px 25px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .archiv-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(12, 21, 38, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .archiv-box h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .archiv-box p {
+            font-size: 0.95rem;
+            color: #555555;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        /* Elegante Buttons im neuen Farbschema */
+        .button {
+            display: block;
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary-dark);
+        }
+
+        .button:hover {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        /* Versiegelte/Gesperrte Boxen */
+        .archiv-box.locked {
+            background-color: #f5f6f8;
+            border: 1px dashed #cbd0d8;
+            opacity: 0.7;
+        }
+
+        .archiv-box.locked:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #cbd0d8;
+        }
+
+        .archiv-box.locked h3 {
+            color: #717784;
+        }
+
+        .archiv-box.locked p {
+            color: #888888;
+        }
+
+        .archiv-box.locked .button {
+            background-color: #cbd0d8;
+            border-color: #cbd0d8;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        /* Infobox am Ende des Inhalts */
+        .notice-box {
+            background-color: var(--bg-premium);
+            border-left: 4px solid var(--accent-gold);
+            padding: 25px;
+            margin-top: 45px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .notice-box strong {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* 4. Der echte tiefe dunkle Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #b4b9c4;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--accent-gold);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Sprachbar -->
+    <div class="lang-bar">
+        <button class="active">DE</button>
+        <button>EN</button>
+    </div>
+
+    <!-- 2. 3-Säulen-Banner -->
+    <header class="header-banner-3pillars">
+        <div class="pillar-barock"></div>
+        <div class="pillar-moderne"></div>
+        <div class="pillar-hub"></div>
+        <div class="banner-title-overlay">
+            <h1>Res Publica Litteraria</h1>
+        </div>
+    </header>
+
+    <!-- Zurück-Link außerhalb des Containers -->
+    <div class="back-link-container">
+        <a href="index.html" class="back-link">← Zurück zum Multiversum</a>
+    </div>
+
+    <!-- 3. Weißer Inhalts-Container -->
+    <main class="content-container">
+        
+        <h2>Archiv der freien Federn</h2>
+
+        <div class="archiv-grid">
+
+            <!-- 1. KI Hilfe -->
+            <div class="archiv-box">
+                <h3>Auxilium Intelligentia</h3>
+                <p>Digitale Unterstützung für die Gelehrten von heute.</p>
+                <a href="ki_help.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 2. Pakt -->
+            <div class="archiv-box">
+                <h3>Foedus Literarium</h3>
+                <p>Der heilige Eid unserer Gemeinschaft.</p>
+                <a href="pakt.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 3. Rechner -->
+            <div class="archiv-box">
+                <h3>Calculatrum</h3>
+                <p>Werkzeuge zur Vermessung eurer Schriften.</p>
+                <a href="rechner.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 4. Vertrag -->
+            <div class="archiv-box">
+                <h3>Contractus</h3>
+                <p>Die rechtlichen Siegel des Multiversums.</p>
+                <a href="vertrag.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 5. Cyber -->
+            <div class="archiv-box">
+                <h3>Mundus Cyberealis</h3>
+                <p>Visionen einer fernen, mechanischen Zukunft.</p>
+                <a href="cyber.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 6. Fanwelt -->
+            <div class="archiv-box">
+                <h3>Mundus Admiratorum</h3>
+                <p>Wo Leser zu Mitgestaltern werden.</p>
+                <a href="fanwelt.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 7. Formular -->
+            <div class="archiv-box">
+                <h3>Admissio Codex</h3>
+                <p>Reicht eure Manuskripte zur Prüfung ein.</p>
+                <a href="formular.html" class="button">Eintreten</a>
+            </div>
+
+            <!-- 8. Platzhalter 1 -->
+            <div class="archiv-box locked">
+                <h3>Fragmentum I</h3>
+                <p>Dieses Pergament ist noch versiegelt.</p>
+                <a href="#" class="button" tabindex="-1">Verschlossen</a>
+            </div>
+
+            <!-- 9. Platzhalter 2 -->
+            <div class="archiv-box locked">
+                <h3>Fragmentum II</h3>
+                <p>In Arbeit durch die herrschaftlichen Schreiber.</p>
+                <a href="#" class="button" tabindex="-1">Verschlossen</a>
+            </div>
+
+        </div>
+
+        <!-- Infobox im neuen Design-Stil -->
+        <div class="notice-box">
+            <strong>Anno 1785</strong>
+            <p>Dokumente und Artefakte lizenziert unter dem Siegel des Konsortiums der freien Federn.</p>
+        </div>
+
+    </main>
+
+    <!-- 4. Tiefer dunkler Footer -->
+    <footer>
+        <p>&copy; 2026 Autoren-Multiversum – Res Publica Litteraria. Alle Rechte vorbehalten.</p>
+    </footer>
+
+</body>
+</html>

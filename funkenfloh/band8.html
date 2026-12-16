@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Band 8 – Geheimer Buchkäufer-Bereich | Der Funkelfloh</title>
+<style>
+  :root {
+    --creme: #f4e6c9;
+    --creme-hell: #fbf4e6;
+    --braun: #8c593e;
+    --braun-dunkel: #4a2e1f;
+    --gold: #d9a64a;
+    --samtrot: #9e3c4b;
+    --oliv: #6b7c4f;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--creme);
+    color: var(--braun-dunkel);
+    margin: 0;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+
+  .box {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: var(--creme-hell);
+    border: 3px solid #6b7c4f;
+    border-radius: 16px;
+    padding: 2.2rem;
+    box-shadow: 0 8px 24px rgba(74, 46, 31, 0.12);
+  }
+
+  h1 {
+    color: var(--samtrot);
+    margin-top: 0;
+    font-size: 1.85rem;
+  }
+
+  .subtitle {
+    color: var(--braun);
+    font-style: italic;
+    margin-top: -0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .lock-screen {
+    text-align: center;
+    padding: 1.2rem 0;
+  }
+
+  input[type="password"] {
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--braun);
+    border-radius: 8px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-family: inherit;
+  }
+
+  button {
+    padding: 0.72rem 1.4rem;
+    font-size: 1rem;
+    background-color: var(--samtrot);
+    color: var(--creme-hell);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  button:hover {
+    background-color: #782936;
+  }
+
+  .error {
+    color: var(--samtrot);
+    font-weight: bold;
+    margin-top: 0.8rem;
+    display: none;
+  }
+
+  #secret-content {
+    display: none;
+  }
+
+  .bonus-card {
+    background-color: var(--creme);
+    border-left: 5px solid #6b7c4f;
+    padding: 1.2rem 1.4rem;
+    border-radius: 8px;
+    margin: 1.4rem 0;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--samtrot);
+    font-weight: bold;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div id="lock-screen" class="lock-screen">
+    <h1>🔒 Geheime Schatzkammer: Band 8</h1>
+    <p class="subtitle">Der Funkelfloh als Flohflorist</p>
+    <p>Bitte gib das <strong>geheime Losungswort</strong> aus Band 8 ein (oder aus deiner Bestätigungs-E-Mail), um die Bonus-Inhalte und Bilder freizuschalten:</p>
+    <div style="margin-top:1.2rem;">
+      <input type="password" id="pw-input" placeholder="Losungswort eingeben..." onkeypress="if(event.key==='Enter') checkPassword()">
+      <button onclick="checkPassword()">Schatzkammer öffnen</button>
+    </div>
+    <p id="error-msg" class="error">Huch! Das Losungswort stimmt noch nicht. Schau noch einmal hinten ins Buch oder schreib mir eine E-Mail!</p>
+    <p style="margin-top:1.5rem; font-size:0.9rem;">Kein Losungswort zur Hand? <a href="mailto:deine-email@beispiel.de?subject=Losungswort%20Band%208" style="color:#8c593e;">Hier per E-Mail anfordern</a></p>
+    <a href="index.html" class="back-link">← Zurück zur Übersicht aller Bände</a>
+  </div>
+
+  <div id="secret-content">
+    <h1>🎉 Willkommen in der Schatzkammer von Band 8!</h1>
+    <p class="subtitle">Der Funkelfloh als Flohflorist</p>
+    <p>Herzlich willkommen im Kindergarten-Garten! Schön, dass du mit dem Flohfloristen die Natur entdeckt hast:</p>
+
+    <div class="bonus-card">
+      <h3>🌼 Bonus 1: Die große Zungenbrecher-Urkunde (Für Klein & Groß)</h3>
+      <p>Hier kannst du den Flohfloristen-Zungenbrecher zum Ausdrucken und Üben für die ganze Familie hinterlegen.</p>
+    </div>
+
+    <div class="bonus-card">
+      <h3>🎨 Bonus 2: Aquarell-Galerie aus dem Kindergarten-Garten</h3>
+      <p>Hier kannst du deine Illustrationen von Gänseblümchen, Pusteblumen-Fallschirmen, Rudi Regenwurm und dem Sommerfest einfügen.</p>
+    </div>
+
+    <div class="bonus-card">
+      <h3>✉️ Post an den Funkelfloh</h3>
+      <p>Hat dein Kind ein eigenes Bild vom Funkelfloh gemalt oder eine Idee für ein neues Abenteuer? Schickt es mir gerne per E-Mail – die schönsten Kinderzeichnungen kommen hier in unsere Ehren-Galerie!</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Zurück zur Übersicht aller Bände</a>
+  </div>
+</div>
+
+<script>
+  // HIER KANNST DU DEIN GEHEIMES PASSWORT FÜR BAND 8 FESTLEGEN (aktuell: Pusteblume)
+  const GEHEIMES_PASSWORT = "Pusteblume";
+
+  function checkPassword() {
+    const eingabe = document.getElementById("pw-input").value.trim();
+    if (eingabe.toLowerCase() === GEHEIMES_PASSWORT.toLowerCase()) {
+      document.getElementById("lock-screen").style.display = "none";
+      document.getElementById("secret-content").style.display = "block";
+    } else {
+      document.getElementById("error-msg").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>

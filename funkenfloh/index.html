@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Funkelfloh vom Samt-Kanapee – Die große Vorlesereihe (Band 1–10)</title>
+<style>
+  :root {
+    --creme: #f4e6c9;
+    --creme-hell: #fbf4e6;
+    --braun: #8c593e;
+    --braun-dunkel: #4a2e1f;
+    --gold: #d9a64a;
+    --samtrot: #9e3c4b;
+    --samtrot-dunkel: #782936;
+    --oliv: #6b7c4f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--creme);
+    color: var(--braun-dunkel);
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--samtrot) 0%, var(--braun) 100%);
+    color: var(--creme-hell);
+    text-align: center;
+    padding: 3.5rem 1.5rem 3rem;
+    border-bottom: 6px solid var(--gold);
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--braun-dunkel);
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.25);
+  }
+
+  header p {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.15rem;
+    color: var(--creme);
+  }
+
+  .nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: transform 0.2s, background-color 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    background-color: var(--gold);
+    color: var(--braun-dunkel);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--creme);
+    color: var(--creme-hell);
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .intro-box {
+    background-color: var(--creme-hell);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 6px 18px rgba(74, 46, 31, 0.08);
+  }
+
+  .intro-box h2 {
+    color: var(--samtrot);
+    margin-bottom: 0.8rem;
+    font-size: 1.65rem;
+  }
+
+  .section-title {
+    text-align: center;
+    color: var(--samtrot);
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--braun);
+    margin-bottom: 2.2rem;
+    font-style: italic;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.6rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .card {
+    background-color: var(--creme-hell);
+    border: 2px solid var(--braun);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 15px rgba(74, 46, 31, 0.1);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(74, 46, 31, 0.16);
+  }
+
+  .card-img-placeholder {
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--creme-hell);
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Hier kannst du später eigene Bilder per <img src="band1.jpg" ...> einsetzen */
+  .bg-samt { background-color: var(--samtrot); }
+  .bg-braun { background-color: var(--braun); }
+  .bg-gold { background-color: var(--gold); color: var(--braun-dunkel); }
+  .bg-oliv { background-color: var(--oliv); }
+
+  .band-nr {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    padding: 0.25rem 0.8rem;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+
+  .bg-gold .band-nr {
+    background: rgba(74, 46, 31, 0.15);
+  }
+
+  .card-body {
+    padding: 1.4rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body h3 {
+    color: var(--samtrot);
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-body p {
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+    flex-grow: 1;
+  }
+
+  .status-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    width: fit-content;
+  }
+
+  .status-available {
+    background-color: var(--oliv);
+    color: #fff;
+  }
+
+  .status-soon {
+    background-color: var(--gold);
+    color: var(--braun-dunkel);
+  }
+
+  .card-link {
+    display: block;
+    text-align: center;
+    background-color: var(--samtrot);
+    color: var(--creme-hell);
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    transition: background-color 0.2s;
+  }
+
+  .card-link:hover {
+    background-color: var(--samtrot-dunkel);
+  }
+
+  .vip-section {
+    background-color: var(--oliv);
+    color: var(--creme-hell);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border: 3px solid var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  .vip-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--creme-hell);
+  }
+
+  .vip-section p {
+    max-width: 680px;
+    margin: 0 auto 1.4rem;
+  }
+
+  footer {
+    background-color: var(--braun-dunkel);
+    color: var(--creme);
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Märchen- &amp; Vorlesewelt ab 5 Jahren</div>
+  <h1>Der Funkelfloh vom Samt-Kanapee</h1>
+  <p>Geheimnisvolle Vorlesegeschichten aus dem wunderlichen Antiquitätenladen von Herrn Pancratius Lebensfroh – liebevoll illustriert mit Zeichenfeder, Tusche und Aquarellfarben.</p>
+  <div class="nav-buttons">
+    <a href="#baende" class="btn btn-gold">Alle 10 Bände entdecken</a>
+    <a href="#vip-club" class="btn btn-outline">Geheimer Buchkäufer-Bereich</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="intro-box">
+    <h2>Willkommen im geheimnisvollsten Sofa der Stadt!</h2>
+    <p>In einer verwinkelten Altstadtgasse liegt der Antiquitätenladen von <strong>Herrn Pancratius Lebensfroh</strong>. Sobald abends der schwere Messingschlüssel im Schloss klappert, erwacht eine winzige, quirlige Welt zum Leben: die <em>Erste Teppich- und Kanapee-Gesellschaft</em>! Gemeinsam mit dem schicken <strong>Funkelfloh</strong>, <strong>Opa Hüpfebein</strong>, <strong>Graf von Seidenknoten</strong> und den quirligen Jungflöhen <strong>Fips, Finchen und Nepomuk</strong> erleben Kinder und Vorleser humorvolle Abenteuer voller Herzenswärme, Fantasie und spielerischem Sachwissen.</p>
+  </section>
+
+  <h2 id="baende" class="section-title">Die große Funkelfloh-Buchreihe (Band 1 bis 10)</h2>
+  <p class="section-subtitle">Klicke auf einen Band für die geheime Entdecker-Seite mit Bonus-Inhalten &amp; Bastel-Überraschungen!</p>
+
+  <div class="grid">
+
+    <!-- BAND 1 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-samt">
+        <span class="band-nr">Band 1</span>
+        <strong>Das Samt-Kanapee</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-available">Erschienen</span>
+        <h3>Achtung, Floh-Versammlung!</h3>
+        <p>Die zwölf sprechenden Polstermöbel erwachen zum Leben, der Funkelfloh gründet die Floh-Verfassung und rettet das geliebte Samt-Kanapee – inklusive Nähanleitung!</p>
+        <a href="band1.html" class="card-link">Zur geheimen Band-1-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 2 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-braun">
+        <span class="band-nr">Band 2</span>
+        <strong>Die Teppich-Roulade</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-available">Erschienen</span>
+        <h3>Geheimnisse der Teppich-Rollen</h3>
+        <p>Fliegende Gebetsteppiche, Winter-Schneeklopfen im Hof, eine lustige Silvester-„Bolognese“ und Dr. Flauschs lila Zauber-Kraft-Creme zum Selbermachen.</p>
+        <a href="band2.html" class="card-link">Zur geheimen Band-2-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 3 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-gold">
+        <span class="band-nr">Band 3</span>
+        <strong>Die Glasvitrine</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-available">Erschienen</span>
+        <h3>Die Zeitwächter der Glasvitrine</h3>
+        <p>Ein besonderes Geschwister-Vorlesebuch in drei Altersstufen (5, 8 und 12 Jahre) rund um eine stehengebliebene Taschenuhr aus dem Jahr 1899.</p>
+        <a href="band3.html" class="card-link">Zur geheimen Band-3-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 4 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-oliv">
+        <span class="band-nr">Band 4</span>
+        <strong>Porzellan &amp; Samt</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-available">Erschienen</span>
+        <h3>Geheimnisse zwischen Porzellan und Samt</h3>
+        <p>Vom „weißen Gold“, einem geheimnisvollen Schiff in der Flasche, einer Ritterrüstung und einem lustigen Stopptanz auf den roten Samt-Stufen.</p>
+        <a href="band4.html" class="card-link">Zur geheimen Band-4-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 5 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-samt">
+        <span class="band-nr">Band 5</span>
+        <strong>Edle Möbel &amp; Verstecke</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-available">Erschienen</span>
+        <h3>Geheimnisse der edlen Möbel</h3>
+        <p>Hohle Tischbeine, Rubinsiegel, Sir Eisenhelm, bunte Bauernschränke und die große Schatzkarte der Rätsel mit lustigen Kapitel-Reimen.</p>
+        <a href="band5.html" class="card-link">Zur geheimen Band-5-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 6 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-braun">
+        <span class="band-nr">Band 6</span>
+        <strong>Künste &amp; Kuriositäten</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-soon">In Vorbereitung</span>
+        <h3>Verwunschene Schätze</h3>
+        <p>Biedermeier-Sekretäre mit Geheimfach, verwunschene Barockspiegel, alte Steiff-Teddybären, Blecheisenbahnen und die Bibliothek der Erstausgaben.</p>
+        <a href="band6.html" class="card-link">Zur geheimen Band-6-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 7 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-gold">
+        <span class="band-nr">Band 7</span>
+        <strong>Die Luft-Eisenbahn</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-soon">In Vorbereitung</span>
+        <h3>Der Funkelfloh über den Wolken</h3>
+        <p>Mit dem Mutter-Flugzeug und sechs Segelfliegern über das Freibad, zum Urwald-Zoo ohne Gitter, ins Fußballstadion und über die Glühwürmchen-Landebahn!</p>
+        <a href="band7.html" class="card-link">Zur geheimen Band-7-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 8 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-oliv">
+        <span class="band-nr">Band 8</span>
+        <strong>Der Kindergarten-Garten</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-soon">In Vorbereitung</span>
+        <h3>Der Funkelfloh als Flohflorist</h3>
+        <p>Zwischen Gänseblümchen, Pusteblumen, bunten Beeren am Gartenzaun und fleißigen Regenwürmern – inklusive fröhlicher Zungenbrecher-Challenge!</p>
+        <a href="band8.html" class="card-link">Zur geheimen Band-8-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 9 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-samt">
+        <span class="band-nr">Band 9</span>
+        <strong>Bücherwürmer &amp; Regale</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-soon">Geplant</span>
+        <h3>Die Flöhe in der Bibliothek</h3>
+        <p>Ein neues Abenteuer zwischen hohen Bücherregalen, flüsternden Märchenseiten, Lesezeichen und geheimnisvollen Buchstaben-Schätzen.</p>
+        <a href="band9.html" class="card-link">Zur geheimen Band-9-Seite 🔒</a>
+      </div>
+    </div>
+
+    <!-- BAND 10 -->
+    <div class="card">
+      <div class="card-img-placeholder bg-braun">
+        <span class="band-nr">Band 10</span>
+        <strong>Vorhang auf!</strong>
+      </div>
+      <div class="card-body">
+        <span class="status-tag status-soon">Geplant</span>
+        <h3>Die Flöhe im großen Theater</h3>
+        <p>Hinter roten Samtvorhängen, Scheinwerfern, Kostümen und Requisiten wird die Bühne zur allergrößten Märchenwelt für den Funkelfloh!</p>
+        <a href="band10.html" class="card-link">Zur geheimen Band-10-Seite 🔒</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BUCHKÄUFER / PASSWORT-INFO -->
+  <section id="vip-club" class="vip-section">
+    <h2>Geheimer Bereich für Buchkäufer &amp; kleine Entdecker</h2>
+    <p>Du hast ein Buch vom Funkelfloh gekauft? Auf der letzten Seite jedes Bandes versteckt sich ein <strong>geheimes Losungswort</strong> (oder schreibe mir einfach eine kurze Nachricht mit deinem Buchtitel). Damit öffnest du die geschützten Band-Seiten mit zusätzlichen Aquarell-Bildern, Vorlese-Extras und Bastelvorlagen!</p>
+    <a href="mailto:deine-email@beispiel.de?subject=Geheimwort%20fuer%20den%20Funkelfloh" class="btn btn-gold">Geheimwort per E-Mail anfordern</a>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Der Funkelfloh vom Samt-Kanapee &bull; Ein Herzensprojekt voller Fantasie, Feder, Tusche &amp; Aquarellfarben.</p>
+  <p style="margin-top:0.4rem;"><a href="#">Impressum</a> &bull; <a href="#">Datenschutz</a> &bull; <a href="mailto:deine-email@beispiel.de">Kontakt zur Autorin</a></p>
+</footer>
+
+</body>
+</html>

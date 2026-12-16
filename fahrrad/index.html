@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahrrad-Werkstatt Weststadt | Schüler-Crew Karlsruhe</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --primary: #4af626; /* Giftgrün */
+            --accent: #a0a0a0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border-bottom: 4px solid var(--primary);
+            margin-bottom: 30px;
+        }
+        h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 10px; }
+        .price-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #000;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        h2 { color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        .recipe-step { margin-bottom: 15px; }
+        .recipe-step strong { color: var(--primary); }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #333;
+            transition: transform 0.2s;
+        }
+        .gallery img:hover { transform: scale(1.05); border-color: var(--primary); }
+        footer { text-align: center; padding: 20px; color: var(--accent); font-size: 0.9rem; }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .btn:hover { background: var(--primary); color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>FAHRRAD-WERKSTATT WESTSTADT</h1>
+        <p>Ehrliches Handwerk & schnelles Tuning am Weinbrennerplatz</p>
+        <div class="price-badge">15 € FESTPREIS FÜR STANDARD-TUNING</div>
+    </header>
+
+    <section id="ueber-uns">
+        <h2>Unsere Crew</h2>
+        <p>Wir sind eine eingeschworene Gemeinschaft von 5 motivierten Schülern (14 Jahre) und unserem erfahrenen Chef-Schrauber Alex (16 Jahre). Wir flicken Reifen, stellen Bremsen knackig ein und verpassen eurem Bike das perfekte Style-Upgrade – direkt vor Ort in eurem Hinterhof!</p>
+    </section>
+
+    <section id="rezepte">
+        <h2>Das Profi-Reparatur-Rezept (Reifen flicken)</h2>
+        <div class="recipe-step"><strong>1. Rad-Ausbau:</strong> Fahrrad auf den Kopf stellen. Achsmuttern mit dem 15er-Schlüssel lösen und Laufrad herausziehen.</div>
+        <div class="recipe-step"><strong>2. Schlauch-Extraktion:</strong> Luft ablassen, Reifenmantel mit Plastik-Reifenhebern über das Felgenhorn hebeln und Schlauch vorsichtig herausziehen.</div>
+        <div class="recipe-step"><strong>3. Leck-Ortung & Flicken:</strong> Schlauch aufpumpen, Loch im Wassereimer finden, Stelle anrauen, Kleber 5 Minuten ablüften lassen und Flicken 1 Minute bombenfest aufpressen.</div>
+        <div class="recipe-step"><strong>4. Remontage:</strong> Mantel innen nach Dornen abtasten! Schlauch leicht angepumpt einlegen, Mantel NUR mit den Daumen aufziehen, aufpumpen und Achsmuttern wechselseitig festziehen.</div>
+    </section>
+
+    <section id="chronik">
+        <h2>Unsere Chronik (Automatische Bilder-Galerie)</h2>
+        <p>Hier seht ihr die neuesten Schnappschüsse unserer Einsätze. Frisch optimiert und hochgeladen:</p>
+        <div class="gallery">
+            <!-- Die Python-Steuerung bindet hier die optimierten Bilder ein -->
+            <!-- Beispiel-Platzhalter für die Bilder: -->
+            <img src="img/bild1.jpg" alt="Einsatz Weststadt">
+            <img src="img/bild2.jpg" alt="Fahrrad Tuning">
+        </div>
+    </section>
+
+    <section id="bewertungen">
+        <h2>Lob & Kritik</h2>
+        <p>Eure Meinung ist uns wichtig! Besucht unseren offiziellen Google Blogger, um uns eine Empfehlung, ein Lob oder auch ehrliche Kritik zu hinterlassen:</p>
+        <a href="#" class="btn" target="_blank">Zum Gästebuch / Blog</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Fahrrad-Werkstatt Weststadt. Alle Rechte vorbehalten.</p>
+    </footer>
+</div>
+
+</body>
+</html>

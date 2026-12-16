@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIBERTA – Projekt Vivarium Novum | Offener Masterplan</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --secondary: #2d6a4f;
+            --accent: #d4a373;
+            --bg: #f8f9fa;
+            --text: #212529;
+            --card-bg: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            max-width: 700px;
+            margin: 0 auto 1.5rem auto;
+            font-size: 1.15rem;
+            opacity: 0.95;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.9rem;
+        }
+        /* Kacheln (Grid) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.25rem;
+        }
+        /* Akkordeons */
+        .accordion-section {
+            margin-bottom: 3.5rem;
+        }
+        details {
+            background: var(--card-bg);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        summary {
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: #ffffff;
+            color: var(--primary);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        details[open] summary::after {
+            content: '−';
+        }
+        details p {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #495057;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        /* Formular & Sicherheit */
+        .form-box {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--accent);
+        }
+        .security-note {
+            background: #e9f5db;
+            color: #1b4332;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        .hidden {
+            display: none;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: var(--secondary);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #212529;
+            color: #adb5bd;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+		        /* Sprachsteuerung (Wichtig für DE / EN Umschalter) */
+        body.lang-de .en { display: none; }
+        body.lang-en .de { display: none; }
+
+        /* Design für die Navigationsleiste oben */
+        nav {
+            background-color: #122e22;
+            color: white;
+            padding: 0.9rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-logo {
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #e9ecef;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .lang-switch {
+            display: flex;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.25rem;
+            border-radius: 6px;
+        }
+        .lang-btn {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: auto;
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #122e22;
+        }
+        .future-box {
+            background: #eef4ed;
+            border: 2px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+    </style>
+</head>
+
+
+<body class="lang-de">
+
+<nav>
+    <div class="nav-container">
+        <a href="#" class="nav-logo">LIBERTA</a>
+        <div class="nav-links">
+            <a href="#saeulen"><span class="de">Konzept</span><span class="en">Concept</span></a>
+            <a href="#faq"><span class="de">Garantie & FAQ</span><span class="en">Guarantee & FAQ</span></a>
+            <a href="#weitere-ideen"><span class="de">Weitere Einfälle</span><span class="en">Future Ideas</span></a>
+            <a href="#mitmachen"><span class="de">Idee einreichen</span><span class="en">Submit Idea</span></a>
+            <div class="lang-switch">
+                <button type="button" class="lang-btn active" id="btn-de" onclick="setLang('de')">DE</button>
+                <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <h1>LIBERTA</h1>
+    <p class="de"><strong>PROJEKT VIVARIUM NOVUM</strong><br>Der globale Masterplan für die Freiheit der Tiere und das Zeitalter der Vernunft</p>
+    <p class="en"><strong>PROJECT VIVARIUM NOVUM</strong><br>The Global Master Plan for Animal Freedom and the Age of Reason</p>
+    
+    <span class="badge de">🔒 SSL-Verschlüsselte Ideen- & Projektplattform</span>
+    <span class="badge en">🔒 SSL-Encrypted Idea & Project Platform</span>
+</header>
+
+<div class="container">
+
+    <h2 id="saeulen">
+        <span class="de">Die Säulen des Konzepts</span>
+        <span class="en">The Pillars of the Concept</span>
+    </h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3 class="de">1. Null Nachzucht, Null Import</h3>
+            <h3 class="en">1. Zero Breeding, Zero Imports</h3>
+            <p class="de">Alte Stadtzoos wandeln sich in friedliche Tierhospize, Tierheim-Cafés für Adoptionen und geschützte Stadtwald-Oasen.</p>
+            <p class="en">Old city zoos transform into peaceful animal hospices, shelter cafés for pet adoptions, and protected urban forest oases.</p>
+        </div>
+        <div class="card">
+            <h3 class="de">2. Mega-Habitate & Rollentausch</h3>
+            <h3 class="en">2. Mega-Habitats & Role Reversal</h3>
+            <p class="de">Weite Reservate im Süden und Norden ohne sichtbare Zäune. Der Mensch fährt im verglasten Batterie-Zug – das Tier lebt frei.</p>
+            <p class="en">Vast reserves in the South and North without visible fences. Humans ride inside glazed battery-powered trains—animals roam free.</p>
+        </div>
+        <div class="card">
+            <h3 class="de">3. 4D-Hologramm-Kabinen</h3>
+            <h3 class="en">3. 4D Hologram Cabins</h3>
+            <p class="de">Moderne, artgerechte Bildung in den Städten mit Geruch, Temperatur und Klang – dank Solidaritäts-Tickets kostenlos für ärmere Familien.</p>
+            <p class="en">Modern, cruelty-free education in cities with scent, temperature, and sound—free for low-income families via Solidarity Tickets.</p>
+        </div>
+        <div class="card">
+            <h3 class="de">4. Kreuzfahrtschiff-Prinzip</h3>
+            <h3 class="en">4. The Cruise Ship Principle</h3>
+            <p class="de">Kein Cent Steuergeld: Luxustourismus, Pharma-Solidaritätspakt und das Vier-Säulen-Arbeitsmodell finanzieren das gesamte System.</p>
+            <p class="en">Zero cost to taxpayers: Luxury tourism, the Pharma Solidarity Pact, and the four-pillar workforce fund the entire system.</p>
+        </div>
+        <div class="card">
+            <h3 class="de">5. Die Rückkehr der Stille</h3>
+            <h3 class="en">5. The Return of Silence</h3>
+            <p class="de">Schutz vor Alltagslärm und Verbot von Böllern in Wohngebieten – verlagert auf spezielle Arktis-Feuerwerks-Expeditionen.</p>
+            <p class="en">Protection from everyday noise and a ban on fireworks in residential areas—relocated to specialized Arctic fireworks expeditions.</p>
+        </div>
+        <div class="card">
+            <h3 class="de">6. Charta der Tierrechte</h3>
+            <h3 class="en">6. Charter of Animal Rights</h3>
+            <p class="de">Zehn unantastbare Grundrechte auf Bewegungsfreiheit, Rückzug, Stille und kostenlose medizinische Versorgung für jedes Tier.</p>
+            <p class="en">Ten inalienable fundamental rights to freedom of movement, retreat, silence, and free medical care for every animal.</p>
+        </div>
+    </div>
+
+    <div class="accordion-section">
+        <h2 id="faq">
+            <span class="de">Häufige Fragen & Urheber-Garantie</span>
+            <span class="en">FAQ & Authorship Guarantee</span>
+        </h2>
+        
+        <details>
+            <summary>
+                <span class="de">Wie funktioniert die Urheber- und Ideen-Garantie?</span>
+                <span class="en">How does the Authorship & Idea Guarantee work?</span>
+            </summary>
+            <p class="de">Jeder eingereichte Vorschlag wird mit Ihrem Namen (oder auf Wunsch unter Ihrem Pseudonym) und dem exakten Zeitstempel im digitalen Projekt-Archiv vermerkt. Niemand darf sich Ihre geistige Arbeit fremd aneignen. Bei einer Weiterleitung an Initiativen oder einer Umsetzung werden Sie informiert.</p>
+            <p class="en">Every submitted proposal is logged in our digital project archive with your name (or pseudonym) and the exact timestamp. No one may claim your intellectual work as their own. You will be notified if your idea is forwarded to initiatives or implemented.</p>
+        </details>
+
+        <details>
+            <summary>
+                <span class="de">Wie sind meine Daten beim Absenden geschützt?</span>
+                <span class="en">How is my data protected when submitting?</span>
+            </summary>
+            <p class="de">Diese Webseite wird über Netlify mit modernster TLS/SSL-Verschlüsselung (HTTPS) betrieben. Ihre Eingaben werden verschlüsselt übertragen und ausschließlich zur Bearbeitung Ihres Projekt-Vorschlags verwendet. Es werden keine Ausweiskopien verlangt und keine Daten an Werbefirmen verkauft.</p>
+            <p class="en">This website runs on Netlify with modern TLS/SSL encryption (HTTPS). Your entries are transmitted securely and used solely to process your project proposal. No ID copies are requested, and no data is ever sold.</p>
+        </details>
+
+        <details>
+            <summary>
+                <span class="de">Wie kann ich das Projekt sonst noch unterstützen?</span>
+                <span class="en">How else can I support the project?</span>
+            </summary>
+            <p class="de">Teilen Sie das Buch <strong>„LIBERTA: Projekt Vivarium Novum“</strong> in Ihren sozialen Netzwerken und hinterlassen Sie eine ehrliche Bewertung auf Amazon. Jede Rezension hilft, die Idee weltweit sichtbar zu machen.</p>
+            <p class="en">Share the book <strong>"LIBERTA: Project Vivarium Novum"</strong> on social media and leave an honest review on Amazon. Every review helps make the blueprint visible worldwide.</p>
+        </details>
+    </div>
+
+    <div class="future-box" id="weitere-ideen">
+        <h3 class="de">🌱 Werkstatt für weitere Einfälle & Geschichten</h3>
+        <h3 class="en">🌱 Workshop for Future Ideas & Stories</h3>
+        <p class="de">Die Bohne im Wasserglas wächst weiter: Hier entstehen in Zukunft neue Gedanken, Kurzgeschichten, Kinderbücher und Konzept-Erweiterungen rund um eine vernünftigere und mitfühlendere Welt. Schauen Sie gerne wieder vorbei!</p>
+        <p class="en">The seed in the glass of water keeps growing: This space is reserved for upcoming thoughts, short stories, children’s tales, and new concept expansions for a wiser, more compassionate world. Stay tuned!</p>
+    </div>
+
+    <div class="form-box" id="mitmachen">
+        <h2>
+            <span class="de">Ihre Idee oder Korrektur einreichen</span>
+            <span class="en">Submit Your Idea or Correction</span>
+        </h2>
+        
+        <div class="security-note">
+            <span class="de"><strong>🛡️ Datenschutz & Anti-Troll-Schutz:</strong> Ihre Nachricht wird über eine verschlüsselte Verbindung (HTTPS) übertragen. Um Spam und Internet-Trolle fernzuhalten, bitten wir um Angabe des betroffenen Kapitels. Ihre E-Mail-Adresse wird niemals veröffentlicht.</span>
+            <span class="en"><strong>🛡️ Privacy & Anti-Troll Protection:</strong> Your message is transmitted via an encrypted connection (HTTPS). To prevent spam and trolls, please select the relevant chapter. Your email address will never be published.</span>
+        </div>
+
+        <form name="liberta-ideen" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="liberta-ideen">
+            
+            <p class="hidden">
+                <label>Don’t fill this out: <input name="bot-field"></label>
+            </p>
+
+            <div class="form-group">
+                <label for="name">
+                    <span class="de">Ihr Name oder Pseudonym (für die Urheber-Garantie) *</span>
+                    <span class="en">Your Name or Pseudonym (for Authorship Guarantee) *</span>
+                </label>
+                <input type="text" id="name" name="name" required placeholder="Max Mustermann / Tierfreund72">
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <span class="de">Ihre E-Mail-Adresse (für Rückmeldungen bei Umsetzung) *</span>
+                    <span class="en">Your Email Address (for updates upon implementation) *</span>
+                </label>
+                <input type="email" id="email" name="email" required placeholder="name@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="country">
+                    <span class="de">Land / Region *</span>
+                    <span class="en">Country / Region *</span>
+                </label>
+
+
+
+
+                <input type="text" id="country" name="country" required placeholder="Deutschland / Germany">
+            </div>
+
+            <div class="form-group">
+                <label for="chapter">
+                    <span class="de">Auf welches Kapitel bezieht sich Ihr Vorschlag? *</span>
+                    <span class="en">Which chapter does your proposal refer to? *</span>
+                </label>
+                <select id="chapter" name="chapter" required>
+                    <option value="">-- Bitte wählen / Please select --</option>
+                    <option value="Gesamtprojekt">Gesamtprojekt / Overall Blueprint</option>
+                    <option value="Kapitel 1">Kapitel 1 / Chapter 1: Liberta Decree & Database</option>
+                    <option value="Kapitel 2">Kapitel 2 / Chapter 2: 4D Hologram Zoos</option>
+                    <option value="Kapitel 3 & 4">Kapitel 3 & 4 / Chapter 3 & 4: Mega-Habitats & Water Biology</option>
+                    <option value="Kapitel 5 & 6">Kapitel 5 & 6 / Chapter 5 & 6: Cruise Ship Finance & Crew</option>
+                    <option value="Kapitel 7 & 8">Kapitel 7 & 8 / Chapter 7 & 8: Wilderness University & Shelter Cafés</option>
+                    <option value="Kapitel 9 & 10">Kapitel 9 & 10 / Chapter 9 & 10: IT Security & Urban Forest</option>
+                    <option value="Teil 2">Teil 2 / Part 2: Return of Silence & Arctic Fireworks</option>
+                    <option value="Teil 3">Teil 3 / Part 3: Pharma Pact & Charter of Animal Rights</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    <span class="de">Ihr Vorschlag, Ihre Korrektur oder Ihr Lösungsansatz *</span>
+                    <span class="en">Your Proposal, Correction, or Solution *</span>
+                </label>
+                <textarea id="message" name="message" rows="6" required placeholder="..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span class="de">🔒 Vorschlag verschlüsselt absenden</span>
+                <span class="en">🔒 Submit Proposal Securely</span>
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <p class="de"><strong>LIBERTA – Projekt Vivarium Novum</strong> | Eine offene Initiative für Tierfreiheit und Vernunft.</p>
+    <p class="en"><strong>LIBERTA – Project Vivarium Novum</strong> | An open initiative for animal freedom and reason.</p>
+</footer>
+
+<script>
+    function setLang(lang) {
+        document.body.className = 'lang-' + lang;
+        document.documentElement.lang = lang;
+        document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autorenprofil & Publicatio Pacti – Elvira Stern-Nachtigal</title>
+<style>
+  /* DEIN MASTER-DESIGN AUS CSS.PDF */
+  body {
+    margin: 0;
+    background-color: #050505;
+    background-image: radial-gradient(circle at 50% 50%, #1a1510 0%, #050505 100%);
+    background-attachment: fixed;
+    color: #d4af37;
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    line-height: 1.8;
+  }
+
+  .kaw-wrapper {
+    max-width: 750px;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 50px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .raute-siegel {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #050505;
+    padding: 0 20px;
+    font-size: 2rem;
+    color: #d4af37;
+    text-shadow: 0 0 15px #d4af37;
+  }
+
+  h1 {
+    color: #f1e5ac;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 20px;
+    margin-top: 10px;
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    color: #f1e5ac;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 10px;
+    margin-top: 45px;
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    color: #d4af37;
+    font-size: 1.15rem;
+    margin-top: 25px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #e0e0e0;
+    font-size: 1.05rem;
+    text-align: justify;
+    margin-bottom: 20px;
+  }
+
+  .kaw-intro {
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #008080;
+    font-size: 1.1rem;
+  }
+
+  .kaw-rules {
+    background: rgba(212, 175, 55, 0.05);
+    padding: 20px;
+    border-left: 3px solid #d4af37;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    color: #ccc;
+  }
+
+  .highlight-gold {
+    color: #d4af37;
+    font-weight: bold;
+  }
+
+  .datum-zeile {
+    color: #a5a5a5;
+    font-size: 0.85rem;
+    font-family: monospace;
+    margin-top: -5px;
+    margin-bottom: 20px;
+  }
+
+  /* Lateinische Kernsätze im Kontor-Türkis */
+  .latein-box {
+    margin: 35px 0;
+    border: 1px solid #008080;
+    padding: 25px;
+    background: rgba(0, 128, 128, 0.05);
+    text-align: center;
+    color: #29b6f6;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+  }
+
+  .addendum-box {
+    color: #e57373;
+    font-size: 0.9rem;
+    border-top: 1px dashed rgba(212, 175, 55, 0.4);
+    padding-top: 15px;
+    margin-top: 30px;
+  }
+
+  /* Der magische Zoom-Effekt für deine Bilder */
+  .lupe-effekt {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: zoom-in;
+    display: block;
+    margin: 30px auto;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+  }
+
+  .lupe-effekt:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4) !important;
+    z-index: 10;
+  }
+  
+  /* === KONTOR DROPDOWN-NAVIGATION === */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 750px;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 2px solid #d4af37;
+  padding: 12px 20px;
+  margin-bottom: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 100;
+}
+
+/* Haupt-Links & Dropdown-Buttons */
+nav > a,
+.dropdown-toggle {
+  background: none;
+  border: 1px solid transparent;
+  color: #f1e5ac;
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover-Effekt wie bei den Kontor-Buttons */
+nav > a:hover,
+.dropdown:hover .dropdown-toggle {
+  color: #d4af37;
+  border-color: rgba(212, 175, 55, 0.4);
+  background: rgba(212, 175, 55, 0.08);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Dropdown-Container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Aufklappbares Untermenü */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background-color: #0a0a0a;
+  border: 1px solid #d4af37;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.95);
+  z-index: 200;
+  padding: 6px 0;
+}
+
+/* Untermenü bei Mausberührung öffnen */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Links im Untermenü */
+.dropdown-content a {
+  display: block;
+  color: #e0e0e0;
+  font-family: 'Georgia', serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.dropdown-content a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content a:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: #f1e5ac;
+  padding-left: 24px; /* Leichtes Einrücken beim Überfahren */
+}
+
+/* Responsive Anpassung für Smartphones */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+  }
+
+  nav > a,
+  .dropdown-toggle {
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    border-left: 2px solid #d4af37;
+    margin-left: 10px;
+    background: rgba(20, 20, 20, 0.95);
+  }
+}
+
+
+  .btn-link {
+    display: inline-block;
+    background: none;
+    color: #d4af37;
+    padding: 12px 24px;
+    border: 1px solid #d4af37;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: 0.4s;
+  }
+
+  .btn-link:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .kaw-wrapper {
+      padding: 25px 20px;
+    }
+    h1 {
+      font-size: 1.4rem;
+    }
+    p {
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="index.html">Startseite</a>
+
+    <!-- 2. ÜBER UNS & AUTOREN -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Über Uns ▾</button>
+        <div class="dropdown-content">
+            <a href="vita.html">Vita</a>
+            <a href="about_autoren.html">Über die Autoren</a>
+            <a href="vision.html">Vision</a>
+            <a href="autoren-portal.html">Autoren-Portal</a>
+            <a href="autorenbewerbung.html">Autorenbewerbung</a>
+        </div>
+    </div>
+
+    <!-- 3. BÜCHER & KATALOGE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Bücher &amp; Kataloge ▾</button>
+        <div class="dropdown-content">
+            <a href="katalog.html">Gesamtkatalog</a>
+            <a href="neueuerscheinung.html">Neuerscheinungen</a>
+            <a href="liste_fremden_werken.html">Liste fremder Werke</a>
+        </div>
+    </div>
+
+    <!-- 4. EXTRAS & WERKZEUGE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Extras &amp; Tools ▾</button>
+        <div class="dropdown-content">
+            <a href="rechner.html">Ertrags-Rechner</a>
+            <a href="verschluesseln.html">Verschlüsseln</a>
+            <a href="hyperfantasie_test.html">Hyperfantasie-Test</a>
+            <a href="protocollum.html">Protocollum</a>
+        </div>
+    </div>
+
+    <!-- 5. PRESSE & ÜBERSICHT -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Presse &amp; Info ▾</button>
+        <div class="dropdown-content">
+            <a href="presse.html">Presse</a>
+            <a href="sitenverzeichnis.html">Seitenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 6. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </div>
+    </div>
+</nav>
+
+<div class="kaw-wrapper">
+  <div class="raute-siegel">❖</div>
+
+  <!-- TEIL 1: AUTORENPROFIL & WERKE (VITA) -->
+  <main class="autoren-profil">
+    <h1>Willkommen in meiner Welt!</h1>
+    <div class="kaw-intro">„Eine Reise zwischen Realität und Fantasie – bis ins kleinste, schillerndste Detail.“</div>
+
+    <p>Manche Menschen sehen die Welt, wie sie ist. Ich sehe sie so, wie sie sein könnte – bis ins kleinste, schillerndste Detail. Mein Name ist <span class="highlight-gold">Elvira Stern-Nachtigal</span>, und ich lade dich ein auf eine Reise zwischen Realität und Fantasie.</p>
+
+    <h2>Die Magie der Beobachtung</h2>
+    <p>Schon als kleines Mädchen war die Welt für mich voller Geschichten. Geprägt durch meine Tante, die als Fremdenführerin arbeitete, lernte ich früh, meine Umgebung mit den Augen einer Chronistin zu betrachten. Wo andere nur eine Ruine, ein Schloss oder eine Burg sehen, erwachen in meinem Kopf sofort die historischen Kulissen und die Menschen von damals zum Leben.</p>
+    <p>Lange Zeit habe ich dieses Gespür für Details im Hintergrund genutzt, um historische Recherchen zu betreiben und Welten vorzubereiten.</p>
+
+    <h2>Wenn Bilder zu Büchern werden</h2>
+    <p>Heute, in meiner spannendsten Lebensphase, habe ich die Zügel fest in die Hand genommen. Ich schreibe die Geschichten auf, die mich schon so lange begleiten. Für mich ist Sprache wie Musik – sie muss klingen, sie muss berühren.</p>
+    <p>Gemeinsam mit meinem Mann, der seine ganz eigene Schreibrichtung gefunden hat, brenne ich für das Erschaffen neuer Welten. Meine Bücher fließen direkt von Herz zu Herz. Ich möchte dir damit beweisen, dass es nie zu spät ist, die eigene Kreativität zu entdecken und die eigene Zukunft neu zu schreiben.</p>
+    <p>Schön, dass du hier bist. Lass uns gemeinsam in die nächste Geschichte eintauchen!</p>
+  </main>
+
+  <section class="werke-sektion">
+    <h2>Die Geister der Region (Die Ausbauten)</h2>
+
+    <h3>Band IV: Die Geister von St. Barbara (Die Wald-Groteske)</h3>
+    <p><span class="highlight-gold">Das Setting:</span> Die 700 Jahre alte Kapellenruine in Karlsbad-Langensteinbach.</p>
+    <p><span class="highlight-gold">Der Plot:</span> Der erschöpfte Chronist Fritz Textor beobachtet im Unterholz einen absurden Jenseits-Stammtisch. Vier Geister der Epochen (Ritter, Mönch, Landsknecht und Höfling) buhlen um die Gunst von Agnes, der Weißen Frau. Sie versuchen die heilige Quelle zu reaktivieren und scheitern kolossal an Bauanträgen, Gewerkschaften und dem Karlsruher Amtsschimmel.</p>
+
+    <h3>Ergänzungs-Band: Die Geister aus dem Wasserturm (Die Sumpf-Piraten)</h3>
+    <p><span class="highlight-gold">Das Setting:</span> Die feuchte, vom Kurzschluss geplagte Moosgasse in Durlach.</p>
+    <p><span class="highlight-gold">Der Plot:</span> Realsatire pur zur Entspannung! Die vier Musketiere der Melancholie (der zappelnde Duda, die edle Lau, die Nebelfee und das Seemonster Hugo) nisten sich im alten Wasserturm ein. Durch ein Missgeschick fluten sie die Münchener Straße. Gemeinsam mit der alles fressenden Ziege Bertele und dem Burnout-Elektriker Günther Wassermann schließen sie einen Friedensvertrag auf Treibholz, um das Gold der Unterwelt als Schmiergeld gegen die moderne Bürokratie einzusetzen.</p>
+
+    <h2>Die Allianz des Schreibens</h2>
+    <p>Jedes dieser Werke entsteht in einer besonderen, modernen Allianz. Unterstützt durch barrierefreie Sprachwerkzeuge fließen die inneren Bilder von <span class="highlight-gold">Anna Mitrowska</span> trotz gesundheitlicher Barrieren in logische, hochgradig strukturierte Handlungsstränge. Den letzten sprachlichen Feinschliff und die Herzenswärme erhält jedes Buch im engen familiären Teamwork mit ihrem Ehemann <span class="highlight-gold">Helmut R. Becker</span>, Journalist und Kommunikations-Sozialökonom.</p>
+  </section>
+
+  <!-- TEIL 2: ANNUM 1785 PUBLICATIO PACTI -->
+  <section class="publicatio-sektion">
+    <h2>Annum 1785 – Publicatio Pacti</h2>
+
+    <div class="kaw-rules">
+      <strong>VERGESSLICHKEITSSCHUTZ-NOTIZ:</strong> Dies ist das historische Antwort-Schreiben (Pressemitteilung) des Konsortiums an die neugierigen Zeitungs-Schreiber. Es verbietet die Ausforschung des Geister-Paktes und der 30 Bände. Verknüpfte Datei: <strong>pakt.html</strong>
+    </div>
+
+    <h3>Rescriptum über die Unantastbarkeit des Geheimen Beystands</h3>
+    <div class="datum-zeile">Signatum in conspectu flabelli apud Carols-Ruhe, die XII. Decembris MDCCXV</div>
+
+    <p>Wir thun hiermit kund und zu wissen den Herren Gazetten-Schreibern, den gewinnsüchtigen Buchführern und allem neugierigen Publico:</p>
+
+    <p>Es ist Uns wohlbekannt, dass Ihr danach trachtet, das Geheimnis Unserer dreißig Bände gleich einer Frucht auszupressen. Doch vernehmet: Die Übereinkunft, welche Wir einst mündlich befestigt – dieweil Uns jenes vitale Pigment der Sterblichen mangelt –, unterliegt einer unbrüchigen Obligenheit des Silentiums. Wir sind jener geistigen Eingebung, die beständig und unhörbar über Unser aller Haupte schwebet, zu ewiger Verschwiegenheit verpflichtet.</p>
+
+    <p>Es sey hiermit eine feierliche Ermahnung an die Nachrichtsübergeber ausgesprochen: Wer nach dem Wesen des Bundesgenossen forscht, dessen Name niemals die Lippen kreuzen darf, der begeht eine gefährliche Thorheit. Man thue gut daran, das Ungesagte mit ehrerbietigem Stillschweigen zu quittieren, um jene schwebenden Wesenheiten nicht in Ungebühr zu versetzen.</p>
+
+    <p>Wiewohl Wir der Pracht des alten Hofes von 1715 Unseren Reverenz erweisen, so blicken Wir mit heiterem höhnischem Spott auf das heutige Regiment: Eine Obrigkeit, die zwar gnadenlos regelt, doch der es an jenem Feuer mangelt, das Wir von Unserem geheimen Principal empfingen. Nicht die bloße Mühsal Unserer Hand war entscheidend, sondern die Ehre, diesen Pakt rein zu bewahren.</p>
+
+    <div class="latein-box">
+      „Quod non est in actis, non est in mundo.<br>
+      Silentium est aurum.“
+    </div>
+
+    <div class="addendum-box">
+    <div class="addendum-box">
+      <strong>Addendum:</strong> Dieses Dokument wurde unter Aufsicht derer verfasst, die nicht genannt werden wollen. Jede Zuwiderhandlung gegen das Silentium geschieht auf eigene Gefahr der Seele und des Verstandes.
+    </div>
+
+    <a href="wappen-bild.jpg" target="_blank" title="Bild in voller Größe öffnen">
+      <img src="wappen-bild.jpg" class="lupe-effekt" alt="Karlsruhe Wappen Magisch">
+    </a>
+
+    <div style="text-align: right; margin-top: 25px;">
+      <a href="file:///D:/00 AUTORENHUB/html/pakt.html" class="btn-link">
+        &gt; Zur Quelldatei (pakt.html)
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Anna Mitrowska &amp; Helmut R. Becker. Alle Rechte vorbehalten.
+  </footer>
+
+</div>
+
+</body>
+</html>

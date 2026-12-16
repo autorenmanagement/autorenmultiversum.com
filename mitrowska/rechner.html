@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>VOG ±³ HUB Ertrags-Rechner ◈ Das Goldene Kontor</title>
+    <style>
+        /* DEIN MASTER-DESIGN */
+        body {
+            margin: 0;
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% 50%, #1a1510 0%, #050505 100%);
+            background-attachment: fixed;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .kaw-wrapper { 
+            max-width: 700px; 
+            width: 100%;
+            background: rgba(10, 10, 10, 0.7); 
+            border: 1px solid rgba(212, 175, 55, 0.3); 
+            padding: 50px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9); 
+            position: relative;
+        }
+
+        .raute-siegel {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #050505;
+            padding: 0 20px;
+            font-size: 2rem;
+            text-shadow: 0 0 15px #d4af37;
+        }
+
+        h1 { 
+            color: #f1e5ac; 
+            text-align: center; 
+            text-transform: uppercase; 
+            letter-spacing: 4px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2); 
+            padding-bottom: 20px; 
+        }
+
+        .kaw-intro { 
+            font-style: italic; 
+            text-align: center;
+            margin-bottom: 30px; 
+            color: #008080;
+            font-size: 1.1rem;
+        }
+
+        .kaw-rules { 
+            background: rgba(212, 175, 55, 0.05); 
+            padding: 20px; 
+            border-left: 3px solid #d4af37; 
+            margin-bottom: 40px; 
+            font-size: 0.9rem; 
+            color: #ccc;
+        }
+
+        .input-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            margin-bottom: 30px; 
+        }
+
+        label { display: block; font-weight: bold; font-size: 0.75rem; margin-bottom: 8px; text-transform: uppercase; }
+
+        input { 
+            width: 100%; padding: 12px; border: 1px solid #332211; background: #111; 
+            color: #f1e5ac; font-family: 'Georgia', serif; outline: none; box-sizing: border-box;
+        }
+
+        input:focus { border-color: #d4af37; }
+
+        .btn-calc { 
+            width: 100%; background: none; color: #d4af37; padding: 20px; border: 1px solid #d4af37; 
+            font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 3px; transition: 0.4s;
+        }
+
+        .btn-calc:hover { background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+        /* RESULTAT-BOX */
+        #kaw-result { 
+            margin-top: 40px; 
+            border: 1px solid #008080; 
+            padding: 30px; 
+            background: rgba(0, 128, 128, 0.05); 
+            text-align: center;
+            display: none; /* Erst beim Rechnen zeigen */
+        }
+
+        .point-value { 
+            font-size: 2.5rem; color: #f1e5ac; display: block; margin: 15px 0; 
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="kaw-wrapper">
+    <div class="raute-siegel">◈</div>
+    <h1>VOG ±³ HUB Ertrags-Rechner ◈ Das Goldene Kontor</h1>
+
+    <div class="kaw-intro">"An unserer Tafelrunde teilen wir den Erfolg..."</div>
+
+    <div class="kaw-rules">
+        <strong>Die Regeln des Kontors:</strong><br><br>
+        ◈ <strong>Rücklage:</strong> 10% für das Finanzamt.<br>
+        ◈ <strong>Punkte:</strong> S=1, M=2, L=3 Punkte.<br>
+        ◈ <strong>Management:</strong> Feste 2 Punkte.
+    </div>
+
+    <!-- Das Formular ruft jetzt die JavaScript-Funktion auf -->
+    <form id="calcForm" onsubmit="berechneErtrag(event)">
+        <div class="input-grid">
+            <div>
+                <label>Gesamteinnahmen (€)</label>
+                <input type="number" step="0.01" id="revenue_brutto" placeholder="5000.00" required>
+            </div>
+            <div>
+                <label>Fixkosten (€)</label>
+                <input type="number" step="0.01" id="fix_costs" placeholder="Werbung etc." required>
+            </div>
+        </div>
+
+        <label>Anzahl Bücher nach Kategorien</label>
+        <div class="input-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+            <input type="number" id="books_s" placeholder="Kat. S">
+            <input type="number" id="books_m" placeholder="Kat. M">
+            <input type="number" id="books_l" placeholder="Kat. L">
+        </div>
+
+        <button type="submit" class="btn-calc">Berechnung starten ◈</button>
+    </form>
+
+    <div id="kaw-result">
+        <small style="text-transform: uppercase; letter-spacing: 2px;">Punktwert dieser Periode:</small>
+        <span class="point-value" id="res_point_value">0,00 €</span>
+        <hr style="border: 0; border-top: 1px solid rgba(0, 128, 128, 0.3); margin: 20px 0;">
+        <p style="color: #ccc;">Netto zur Verteilung: <strong style="color: #d4af37;" id="res_net_profit">0,00 €</strong></p>
+        <small style="color: #888;">Finanzamt-Rücklage: <span id="res_reserve">0,00 €</span></small>
+    </div>
+</div>
+
+<script>
+function berechneErtrag(event) {
+    event.preventDefault(); // Verhindert das Neuladen der Seite
+
+    // Werte holen
+    const rev = parseFloat(document.getElementById('revenue_brutto').value) || 0;
+    const fix = parseFloat(document.getElementById('fix_costs').value) || 0;
+    const s = parseInt(document.getElementById('books_s').value) || 0;
+    const m = parseInt(document.getElementById('books_m').value) || 0;
+    const l = parseInt(document.getElementById('books_l').value) || 0;
+
+    // Logik
+    const reserveRate = 0.10;
+    const pointsManager = 2;
+
+    const subtotal = rev - fix;
+    const reserveAmount = subtotal * reserveRate;
+    const netProfit = subtotal - reserveAmount;
+    const totalPoints = (s * 1) + (m * 2) + (l * 3) + pointsManager;
+    
+    const valuePerPoint = totalPoints > 0 ? (netProfit / totalPoints) : 0;
+
+    // Ergebnisse anzeigen
+    document.getElementById('res_point_value').innerText = valuePerPoint.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+    document.getElementById('res_net_profit').innerText = netProfit.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+    document.getElementById('res_reserve').innerText = reserveAmount.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+
+    document.getElementById('kaw-result').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

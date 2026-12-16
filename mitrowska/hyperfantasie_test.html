@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperfantasie-Test (VVIQ) - Barock-Edition</title>
+    <style>
+        /* Edel-düsterer Barock-Stil (Kohlezeichnung trifft Gold & Purpur) */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1a1a1a;
+            --accent-gold: #c5a059;
+            --accent-purpur: #800020;
+            --text-light: #e6e2da;
+            --text-muted: #a09c94;
+            --border-color: #332d24;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.1);
+            border-radius: 4px;
+        }
+
+        h1 {
+            color: var(--accent-gold);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            border-bottom: 1px double var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .slogan {
+            font-style: italic;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            background: rgba(128, 0, 32, 0.1);
+            border-left: 4px solid var(--accent-purpur);
+            padding: 15px;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+
+        .instructions ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .scenario {
+            margin-bottom: 40px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .scenario-title {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .question-text {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* Optionen ordentlich nebeneinander ausrichten */
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .option-label:hover {
+            color: var(--accent-gold);
+        }
+
+        .option-label input {
+            margin-right: 6px;
+            accent-color: var(--accent-gold);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--accent-purpur);
+            color: white;
+            border: 1px solid var(--accent-gold);
+            padding: 15px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: #990026;
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.3);
+        }
+
+        #result-box {
+            margin-top: 30px;
+            padding: 25px;
+            border: 2px solid var(--accent-gold);
+            background: #221f1a;
+            display: none;
+            border-radius: 4px;
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result-text {
+            font-size: 1.05rem;
+            text-align: center;
+        }
+		.options-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.option-label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 1.1em;
+}
+.submit-button {
+    background-color: #1a1a1a;    /* Sehr dunkler, edler Hintergrund */
+    color: #dfb15b;               /* Die gleiche goldene Schriftfarbe wie deine Überschriften */
+    border: 2px solid #dfb15b;    /* Ein feiner, goldener Rahmen */
+    padding: 12px 24px;           /* Mehr Platz im Button, damit er edler wirkt */
+    font-size: 1.1em;             /* Schrift etwas größer machen */
+    font-family: inherit;         /* Nutzt deine schöne Webseite-Schriftart */
+    cursor: pointer;              /* Der Mauszeiger wird zur Hand beim Drüberfahren */
+    border-radius: 4px;           /* Ganz leicht abgerundete Ecken */
+    transition: all 0.3s ease;    /* Macht den Effekt beim Drüberfahren geschmeidig */
+    margin-top: 20px;             /* Etwas Abstand nach oben */
+}
+
+/* Wenn man mit der Maus über den Button fährt (Hover-Effekt) */
+.submit-button:hover {
+    background-color: #dfb15b;    /* Hintergrund wird gold */
+    color: #111111;               /* Schrift wird dunkel */
+    box-shadow: 0 0 10px #dfb15b; /* Ein dezentes, goldenes Leuchten */
+}
+
+
+    </style>
+</head>
+<body>
+<button type="submit" class="submit-button">Ergebnis berechnen</button>
+<div class="container">
+    <h1>Der Hyperfantasie-Test</h1>
+    <div class="slogan">„Ich bin unschuldig – die Geister äußern die Kritik.“</div>
+
+    <div class="instructions">
+        <strong>Anleitung:</strong> Schließe kurz die Augen. Stelle dir die beschriebenen Szenen so intensiv wie möglich vor. Bewerte jede Unterfrage von 1 bis 5:
+        <ul>
+            <li><strong>5 Punkte:</strong> Absolut klar und lebendig (wie ein echtes Foto/Film)</li>
+            <li><strong>4 Punkte:</strong> Klar und ziemlich lebendig</li>
+            <li><strong>3 Punkte:</strong> Mäßig klar und lebendig</li>
+            <li><strong>2 Punkte:</strong> Vage, verschwommen und blass</li>
+            <li><strong>1 Punkt:</strong> Gar kein Bild (alles bleibt komplett schwarz)</li>
+        </ul>
+    </div>
+
+    <form id="vviq-form">
+        <!-- SCENARIO 1 -->
+        <div class="scenario">
+            <div class="scenario-title">Szenario 1: Der gute Freund (oder eine vertraute Person)</div>
+            
+            <div class="question-block">
+                <div class="question-text">1. Die genauen Züge des Gesichts (Augenfarbe, Falten, Lächeln).</div>
+                <div class="options-group" data-q="s1_q1"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">2. Die Silhouette, die Körperstatur und die Haltung beim Stehen.</div>
+                <div class="options-group" data-q="s1_q2"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">3. Die Art, wie sich dieser Mensch bewegt und geht.</div>
+                <div class="options-group" data-q="s1_q3"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">4. Die Farbe und den Schnitt der Kleidung, die er oder sie trägt.</div>
+                <div class="options-group" data-q="s1_q4"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">5. Den Klang und die Klangfarbe der Stimme, wenn diese Person deinen Namen sagt.</div>
+                <div class="options-group" data-q="s1_q5"></div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 2 -->
+        <div class="scenario">
+            <div class="scenario-title">Szenario 2: Das barocke Schloss bei Nacht</div>
+            
+            <div class="question-block">
+                <div class="question-text">1. Die mächtige Fassade mit ihren verzierten Fenstern im Mondlicht.</div>
+                <div class="options-group" data-q="s2_q1"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">2. Das dumpfe Geräusch deiner Schritte auf dem alten Kopfsteinpflaster.</div>
+                <div class="options-group" data-q="s2_q2"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">3. Das Flackern der Fackeln und Kerzen, die den Eingang beleuchten.</div>
+                <div class="options-group" data-q="s2_q3"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">4. Der Geruch von feuchtem Stein, altem Holz und verbranntem Wachs.</div>
+                <div class="options-group" data-q="s2_q4"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">5. Der plötzliche, kalte Windhauch, der durch die Tore zieht.</div>
+                <div class="options-group" data-q="s2_q5"></div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 3 -->
+        <div class="scenario">
+            <div class="scenario-title">Szenario 3: Die Begegnung mit dem Geist</div>
+            
+            <div class="question-block">
+                <div class="question-text">1. Das durchscheinende, blasse Leuchten der Gestalt im dunklen Raum.</div>
+                <div class="options-group" data-q="s3_q1"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">2. Das Rascheln und die üppige Pracht des historischen Gewandes (Reifrock oder Justaukorps).</div>
+                <div class="options-group" data-q="s3_q2"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">3. Der sarkastische, spöttische Blick in den Augen des Geistes.</div>
+                <div class="options-group" data-q="s3_q3"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">4. Die Bewegung, wie der Geist dir langsam einen Spiegel vor das Gesicht hält.</div>
+                <div class="options-group" data-q="s3_q4"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">5. Das lautlose, ironische Lächeln der Gestalt, bevor sie wieder verblasst.</div>
+                <div class="options-group" data-q="s3_q5"></div>
+            </div>
+        </div>
+
+        <!-- SCENARIO 4 -->
+        <div class="scenario">
+            <div class="scenario-title">Szenario 4: Ein heftiges Sommergewitter</div>
+            
+            <div class="question-block">
+                <div class="question-text">1. Die bedrohlichen, tiefschwarzen Gewitterwolken, die den Himmel verdunkeln.</div>
+                <div class="options-group" data-q="s4_q1"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text">2. Der gleißend helle Blitz, der die Landschaft für einen Sekundenbruchteil erhellt.</div>
+                <div class="options-group" data-q="s4_q2"></div>
+            </div>
+            <div class="question-block">
+			   <!-- Fortsetzung von Szenario 4 ab Frage 3 -->
+    <div class="question-text">3. Das mächtige, grollende Donnern, das in der Luft vibriert.</div>
+    <div class="options-group" data-q="s4_q3"></div>
+</div>
+
+<div class="question-block">
+    <div class="question-text">4. Das Aufpeitschen der Bäume im Wind, die sich wild hin und her biegen.</div>
+    <div class="options-group" data-q="s4_q4"></div>
+</div>
+
+<div class="question-block">
+    <div class="question-text">5. Die schweren Regentropfen, die heftig gegen die Fensterscheibe klatschen.</div>
+    <div class="options-group" data-q="s4_q5"></div>
+</div>
+
+<!-- ================= SZENARIO 5 ================= -->
+<div class="scenario-section">
+    <h3>Szenario 5: Ein vertrautes Geschäft oder eine Gasse</h3>
+    
+    <div class="question-block">
+        <div class="question-text">1. Das Gesamtbild des Ladens oder der Straße von außen.</div>
+        <div class="options-group" data-q="s5_q1"></div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">2. Die Schaufenster mit den ausgestellten Waren und Farben.</div>
+        <div class="options-group" data-q="s5_q2"></div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">3. Die Menschen auf dem Gehweg oder die vorbeifahrenden Autos.</div>
+        <div class="options-group" data-q="s5_q3"></div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">4. Das Betreten des Ladens und die Geräusche im Inneren (Stimmen, Kassen).</div>
+        <div class="options-group" data-q="s5_q4"></div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">5. Die Details an der Kasse beim Bezahlvorgang (Geld, Gesichter).</div>
+        <div class="options-group" data-q="s5_q5"></div>
+    </div>
+</div>
+
+<!-- Absendeknopf für das Formular -->
+<div class="submit-block">
+    <button type="submit" class="submit-button">Ergebnis berechnen</button>
+</div>
+
+</form> <!-- Schließt dein vviq-form -->
+
+<!-- Die Ergebnisbox, die dein Skript am Ende einblendet -->
+<div id="result-box" style="display: none; margin-top: 30px; padding: 20px; border: 2px solid #gold;">
+    <h2 id="score-output"></h2>
+    <p id="text-output"></p>
+</div>
+<!-- Ganz unten in deiner Datei, kurz vor dem Ende -->
+<script>
+    // 1. AUTOMATISCHES GENERIEREN DER OPTIONEN (1 bis 5)
+    const groups = document.querySelectorAll('.options-group');
+    groups.forEach(group => {
+        const qName = group.getAttribute('data-q');
+        for (let i = 1; i <= 5; i++) {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = qName;
+            radio.value = i;
+            radio.required = true;
+            
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(' ' + i));
+            group.appendChild(label);
+        }
+    });
+
+    // 2. AUSWERTUNG BEIM ABSCHICKEN
+    document.getElementById('vviq-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let totalScore = 0;
+        const formData = new FormData(this);
+        
+        for (let value of formData.values()) {
+            totalScore += parseInt(value);
+        }
+        
+        let resultText = '';
+        if (totalScore >= 113) {
+            resultText = 'Echte Hyperfantasie! Deine Vorstellungskraft ist ein absolutes Kraftwerk. Du siehst Welten vor dir, die so real sind wie die Wirklichkeit. Du solltest dringend Bücher schreiben – oder die Geister in deinen Kopf lassen!';
+        } else if (totalScore >= 85) {
+            resultText = 'Starke Visualisierung. Dein inneres Auge arbeitet hervorragend und weit über dem Durchschnitt. Du kannst dir Szenen und Geschichten wunderbar lebendig vorstellen.';
+        } else if (totalScore >= 50) {
+            resultText = 'Durchschnittliche Fantasie. Du siehst Bilder vor deinem inneren Auge, aber sie sind eher wie eine Skizze und kein hochauflösendes Foto. Das ist der Normalwert der meisten Menschen.';
+        } else {
+            resultText = 'Aphantasie (oder nahe dran). Vor deinem inneren Auge bleibt es meistens dunkel oder sehr vage. Du denkst eher in Konzepten und Worten als in Bildern.';
+        }
+        
+        document.getElementById('score-output').innerText = 'Dein Ergebnis: ' + totalScore + ' von 125 Punkten';
+        document.getElementById('text-output').innerHTML = resultText;
+        
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>

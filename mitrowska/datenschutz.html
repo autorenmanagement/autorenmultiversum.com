@@ -1,0 +1,345 @@
+ <!DOCTYPE html>
+<!-- saved from url=(0042)file:///D:/00_Multiversum/html/archiv.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Suchmaschinen-Informationen für das Archiv -->
+    <title>◈ ARCHIVARIUM ◈ | Das geheime Aktenlager des Konsortiums</title>
+ <link rel="icon" type="image/png" href="file:///D:/00_Multiversum/html/img/favicon.png">
+  
+   <meta name="description" content="Das offizielle Archivarium des Autoren-Konsortiums. Historische Dokumente, das magische Viereck und die versiegelten Register aus dem Karlsruhe des 17. und 18. Jahrhunderts.">
+    <meta name="keywords" content="Archivarium, Fächer-Chroniken, Geheime Akten, Konsortium Archiv, Sagen Karlsruhe, Historische Dokumente">
+    <meta name="author" content="Victor O. Graph &amp; Helmut U. Becker">
+    <!-- Geändert: Suchmaschinen dürfen diese Seite nun finden und listen -->
+    <meta name="robots" content="index, follow">
+<link rel="stylesheet" href="file:///D:/00_Multiversum/html/archiv.css">
+
+    <!-- Die Hauptadresse des Archivs -->
+    <link rel="canonical" href="https://autoren-multiversum.de/">
+
+    <!-- Einbindung der Google Fonts (Hier korrigiert) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://googleapis.com/" rel="stylesheet">
+
+    <!--
+    =============================================================================
+    ◈ COGNITIO PRIVATA — ARCHIVUM CONSORTIUM ◈
+    
+    Halt ein, unbefugter Betrachter! 
+    Du durchwandelst die digitalen Katakomben des alten Kern-Archivs. 
+    Wer diese Zeilen ohne das Siegel des Principals und wider die Pflicht des Silentiums 
+    erforscht, dem sei gewarnt:
+    Every digital trace is being woven into the ledger of shadows.
+    Die unruhigen Geister des Hardtwalds schlafen nicht, und jene, die nicht genannt 
+    werden wollen, kennen nun deinen Pfad. 
+    
+    Quod non est in actis, non est in mundo.
+    Schließe das Fenster der Curiositas, ehe die Schwärze des Archivs dich verschlingt!
+    =============================================================================
+    -->
+
+
+
+    
+    <style>
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Geändert, damit es bei vielen Boxen nicht oben rausrutscht */
+            min-height: 100vh;
+            padding-top: 50px;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* Der wandernde Lichtstrahl im Hintergrund */
+        @keyframes moveLight {
+            0%   { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+            50%  { transform: translateX(15%) translateY(15%) rotate(5deg); }
+            100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 42%, 
+                rgba(227, 192, 125, 0.08) 50%, 
+                transparent 58%);
+            pointer-events: none;
+            z-index: 1;
+            animation: moveLight 15s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 3.5em;
+            margin: 0;
+            background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.8));
+            letter-spacing: 3px;
+            z-index: 2;
+            position: relative;
+            text-align: center;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 2px;
+            margin: 15px auto 30px;
+            background: linear-gradient(to right, transparent, #e3c07d, #f9f295, #e3c07d, transparent);
+        }
+
+        /* Container für alle Links */
+        .portal-wrapper {
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        /* Die zwei großen Haupt-Links */
+        .main-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Das Raster für die restlichen 7 Seiten */
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            border: 1px solid #444;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        /* Große Boxen */
+        .barock {
+            color: #e3c07d;
+            border-color: #b38b4d;
+            font-family: 'Cinzel', serif;
+            padding: 20px 40px;
+        }
+
+        /* Kleine Boxen im Raster */
+        .small-box {
+            padding: 15px;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        .cyber {
+            color: #00f2ff;
+            border-color: #00f2ff;
+            font-family: 'Courier New', monospace;
+            padding: 20px 40px;
+        }
+
+        a:hover {
+            transform: translateY(-3px);
+            color: #fff;
+        }
+
+        .barock:hover { box-shadow: 0 0 20px rgba(227, 192, 125, 0.3); border-color: #e3c07d; }
+        .cyber:hover { box-shadow: 0 0 20px rgba(0, 242, 255, 0.4); }
+
+        /* Zitate im Footer */
+        .footer-text {
+            margin: 50px 0;
+            text-align: center;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .note { font-style: italic; color: #555; margin-bottom: 20px; }
+        .quote { font-family: 'Cinzel', serif; color: #8b5e3c; font-size: 0.85em; line-height: 1.6; opacity: 0.8; }
+		
+		.siegel-container {
+    text-align: center;
+    margin-top: 100px;
+    padding-bottom: 50px;
+    z-index: 2;
+    position: relative;
+}
+
+.wachssiegel {
+    transition: all 0.5s ease; /* Macht die Bewegung weich */
+    cursor: pointer;
+}
+
+.wachssiegel:hover {
+    transform: rotate(0deg) scale(1.1); /* Es richtet sich auf und wird größer */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 215, 0, 0.4);
+    filter: brightness(1.2); /* Das Rot wird intensiver */
+}
+
+.wachssiegel:hover .siegel-logo {
+    color: rgba(255, 215, 0, 1); /* Das Gold leuchtet kräftig auf */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+
+.siegel-logo {
+    color: rgba(255, 215, 0, 0.6); /* Goldenes, leicht verblasstes Logo */
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 1.8em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    user-select: none;
+}
+
+.siegel-rand {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    border: 3px double #801010;
+    border-radius: 53% 47% 52% 48% / 47% 53% 47% 53%; /* Unregelmäßiger Rand */
+    opacity: 0.5;
+}
+
+.siegel-text {
+    color: #8b5e3c;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+ nav a { 
+            color: #ffffff; 
+            text-decoration: none; 
+            margin: 0 12px; 
+            font-weight: bold; 
+        }
+        
+        nav a.active {
+            color: #fff; 
+            border-bottom: 1px solid #d4af37;
+        }
+
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            padding: 15px 0; text-align: center; z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav a { color: #d4af37; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+<!-- Navigations-Leiste für den Presse-Bereich -->
+<nav>
+    <a href="index.html">« PORTAL EXIT</a> 
+    <span style="color: #444;">|</span>
+    <a href="html/index.html">Start</a>
+    <a href="html/archiv.html" class="active">Archivarium</a>
+    <a href="html/presse.html">Presse</a>
+    <a href="html/register.html">Register</a>
+    <a href="html/liste.html">Liste</a>
+</nav>
+
+<div><h4>VOG±³HUB</h4></div>
+
+
+
+    <h1>Datenschutz</h1>
+
+
+
+
+ <!-- DATENSCHUTZ-KLAPPFENSTER -->
+
+<!-- Button: Zurück in den Äther (nach oben) -->
+<a href="#home" style="
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    text-decoration: none; 
+    color: #d4af37; 
+    background: rgba(10, 10, 10, 0.7); 
+    border: 1px solid #d4af37; 
+    padding: 10px 15px; 
+    font-size: 1.2rem; 
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    z-index: 1001;
+">▲</a>
+
+    <details style="border-color: rgba(212, 175, 55, 0.2); opacity: 0.8;">
+        <summary style="font-size: 1rem; color: #887766;">Datenschutz-Dekret</summary>
+        <div class="inhalt" style="font-size: 0.85rem;">
+            <p class="begriff">Datenverarbeitung:</p>
+            <p>
+                Der Schutz deiner Daten im Untergrund ist uns wichtig. Diese Seite dient rein informativen Zwecken. 
+                Es werden keine persönlichen Daten von Besuchern aktiv gesammelt, es sei denn, du nimmst per E-Mail Kontakt mit uns auf.
+            </p>
+
+            <p class="begriff">Server-Log-Files:</p>
+            <p>
+                Dein Browser sendet automatisch Informationen an den Server (z.B. IP-Adresse, Uhrzeit). 
+                Diese Daten sind technisch notwendig, um die Geister-Wiki stabil anzuzeigen, und werden nicht an Dritte weitergegeben.
+            </p>
+
+            <p class="begriff">Deine Rechte:</p>
+            <p>
+                Du hast jederzeit das Recht auf Auskunft über deine gespeicherten Daten sowie auf Löschung derselben.
+            </p>
+            
+            <span class="handschrift" style="font-size: 1.2rem; margin-top: 10px;">
+                "Deine Spuren verwehen im Wind."
+            </span>
+        </div>
+<!-- Button: Zurück in den Äther (nach oben) -->
+<a href="#home" style="
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    text-decoration: none; 
+    color: #d4af37; 
+    background: rgba(10, 10, 10, 0.7); 
+    border: 1px solid #d4af37; 
+    padding: 10px 15px; 
+    font-size: 1.2rem; 
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    z-index: 1001;
+">▲</a>
+
+    </details>
+<footer>
+    <p>© 2025 JeyBee Pixel ±³ Print | ARTBECKO</p>
+    <div style="margin-bottom: 20px;">
+        <img src="./archiv_files/impressum_graph_becker.png" alt="Logo" style="width: 300px; height: auto; opacity: 0.8;">
+    </div>
+</footer>
+
+
+
+</body></html>

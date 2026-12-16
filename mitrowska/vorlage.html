@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoren-Multiversum – Elvira Stern-Nachtigal</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  /* === ANIMATIONEN === */
+  @keyframes geisterGluehen {
+    0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+    50% { text-shadow: 0 0 15px rgba(224, 215, 198, 0.7), 0 0 30px rgba(212, 175, 55, 0.5), 0 0 45px rgba(212, 175, 55, 0.3); }
+    100% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+  }
+
+  @keyframes auftauchen {
+    from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  }
+
+  @keyframes deepPulse {
+    0% { opacity: 0.5; letter-spacing: 14px; filter: blur(1px); }
+    50% { opacity: 1; letter-spacing: 22px; filter: blur(0px); text-shadow: 0 0 25px #d4af37; }
+    100% { opacity: 0.5; letter-spacing: 14px; filter: blur(1px); }
+  }
+
+  /* Aufgehellter, warmer Dunkelbraun-Puls */
+  @keyframes hintergrundPuls {
+    0% {
+      background-image: radial-gradient(circle at 50% 30%, #3b2c1e 0%, #16100b 80%);
+    }
+    50% {
+      background-image: radial-gradient(circle at 50% 38%, #4d3926 0%, #1b140e 70%);
+    }
+    100% {
+      background-image: radial-gradient(circle at 50% 30%, #3b2c1e 0%, #16100b 80%);
+    }
+  }
+
+  @keyframes platteDrehen {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* === GRUNDLAYOUT (WARMES DUNKELBRAUN) === */
+  body {
+    margin: 0;
+    background-color: #16100b;
+    background-image: radial-gradient(circle at 50% 30%, #3b2c1e 0%, #16100b 80%);
+    background-attachment: fixed;
+    color: #e6dfd5;
+    font-family: 'Georgia', serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    padding-top: 85px; /* Platz für fixierte Navigation */
+    animation: hintergrundPuls 20s infinite ease-in-out;
+  }
+
+  /* === FIXIERTE DROPDOWN-NAVIGATION === */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(26, 19, 13, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 12px 15px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  nav > a,
+  .dropdown-toggle {
+    background: none;
+    border: 1px solid transparent;
+    color: #f1e5ac;
+    font-family: 'Georgia', serif;
+    text-decoration: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  nav > a:hover,
+  .dropdown:hover .dropdown-toggle {
+    color: #d4af37;
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: #241a12;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    z-index: 1100;
+    padding: 6px 0;
+    text-align: left;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content a {
+    display: block;
+    color: #e6dfd5;
+    text-decoration: none;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    transition: all 0.25s ease;
+  }
+
+  .dropdown-content a:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-content a:hover {
+    background: rgba(212, 175, 55, 0.18);
+    color: #f1e5ac;
+    padding-left: 22px;
+  }
+
+  /* === SEKTIONEN & TYPOGRAFIE === */
+  section {
+    padding: 25px 20px 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  section::after {
+    content: "";
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #d4af37, transparent);
+    margin-top: 60px;
+  }
+
+  h1, h2 {
+    color: #f1e5ac;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: geisterGluehen 6s infinite ease-in-out;
+  }
+
+  h3 {
+    color: #d4af37;
+    margin-top: 25px;
+    margin-bottom: 8px;
+  }
+
+  .handschrift {
+    font-family: 'Meddon', cursive;
+    font-size: 2.6rem;
+    color: #5ea39b !important;
+    line-height: 1.5;
+    max-width: 900px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+    margin: 20px 0 10px 0;
+  }
+
+  .multiversum-puls {
+    display: block;
+    margin: 30px 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #d4af37;
+    text-transform: uppercase;
+    animation: deepPulse 6s infinite ease-in-out;
+  }
+
+  .highlight-gold {
+    color: #f1e5ac;
+    font-weight: bold;
+  }
+
+  .reveal { opacity: 0; }
+  .reveal.active { animation: auftauchen 1.8s ease-out forwards; }
+
+  /* === AKKORDEON-BOXEN (<details>) === */
+  details {
+    width: 92%;
+    max-width: 820px;
+    background: rgba(34, 24, 16, 0.72);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 6px;
+    margin: 15px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.06);
+    transition: all 0.4s ease;
+    overflow: hidden;
+  }
+
+  details[open], details:hover {
+    border-color: rgba(212, 175, 55, 0.85);
+    background: rgba(42, 30, 20, 0.85);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(212, 175, 55, 0.12);
+  }
+
+  summary {
+    padding: 20px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    list-style: none;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #f1e5ac;
+    text-align: left;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "◈ "; color: #6fa39c; margin-right: 10px; }
+
+  .inhalt {
+    padding: 20px 30px 35px 30px;
+    color: #e6dfd5;
+    line-height: 1.85;
+    text-align: justify;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .latein-box {
+    margin: 25px 0;
+    border: 1px solid #5ea39b;
+    padding: 20px;
+    background: rgba(94, 163, 155, 0.1);
+    text-align: center;
+    color: #8fd3cb;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.15rem;
+    border-radius: 4px;
+  }
+
+  .addendum-box {
+    color: #f09595;
+    font-size: 0.92rem;
+    border-top: 1px dashed rgba(212, 175, 55, 0.45);
+    padding-top: 15px;
+    margin-top: 25px;
+  }
+
+  /* === SCHALLPLATTEN ANIMATION === */
+  .schallplatte {
+    width: 110px;
+    height: 110px;
+    background: #140e0a;
+    border-radius: 50%;
+    position: relative;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    border: 2px solid #3a2b1d;
+    animation: platteDrehen 4s linear infinite;
+  }
+
+  .schallplatte:hover { animation-play-state: paused; }
+
+  .rillen {
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 30%, rgba(255,255,255,0.05) 31%, rgba(0,0,0,0.4) 40%, rgba(255,255,255,0.04) 50%, rgba(0,0,0,0.6) 70%);
+    border: 1px dashed rgba(212, 175, 55, 0.25);
+  }
+
+  .label-mitte {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #d4af37, #f1e5ac);
+    border-radius: 50%;
+    border: 2px solid #16100b;
+  }
+
+  .label-mitte::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px; height: 6px;
+    background: #16100b;
+    border-radius: 50%;
+  }
+
+  /* === LUPE BILD-EFFEKT === */
+  .lupe-effekt {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: zoom-in;
+    display: block;
+    margin: 25px auto;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+  }
+
+  .lupe-effekt:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.45);
+  }
+
+  /* === FOOTER === */
+  footer {
+    background-color: #140e09;
+    padding: 45px 20px;
+    font-family: 'Arial', sans-serif;
+    color: #c8bfb5;
+    border-top: 2px solid #d4af37;
+    margin-top: 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-column h4 {
+    color: #f1e5ac;
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    font-variant: small-caps;
+    letter-spacing: 1px;
+  }
+
+  .footer-column ul { list-style: none; padding: 0; margin: 0; }
+  .footer-column ul li { margin-bottom: 8px; }
+  .footer-column ul li a { color: #c8bfb5; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .footer-column ul li a:hover { color: #d4af37; }
+
+  .copyright {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    font-size: 0.85rem;
+    color: #9e9488;
+  }
+
+  @media (max-width: 700px) {
+    body { padding-top: 130px; }
+    .handschrift { font-size: 1.9rem; }
+    .inhalt { text-align: left; padding: 15px 20px 25px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AKTUALISIERTE NAVIGATION -->
+<nav>
+  <a href="index.html">Startseite</a>
+
+  <div class="dropdown">
+    <button class="dropdown-toggle">Über Uns ▾</button>
+    <div class="dropdown-content">
+      <a href="vita.html">Vita</a>
+      <a href="about_autoren.html">Über die Autoren</a>
+      <a href="vision.html">Vision</a>
+      <a href="autoren-portal.html">Autoren-Portal</a>
+      <a href="autorenbewerbung.html">Autorenbewerbung</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+  <div class="dropdown">
+    <button class="dropdown-toggle">Bücher &amp; Kataloge ▾</button>
+    <div class="dropdown-content">
+      <a href="katalog.html">Gesamtkatalog</a>
+      <a href="neueuerscheinung.html">Neuerscheinungen</a>
+      <a href="liste_fremden_werken.html">Liste fremder Werke</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-toggle">Extras &amp; Tools ▾</button>
+    <div class="dropdown-content">
+      <a href="rechner.html">Ertrags-Rechner</a>
+      <a href="verschluesseln.html">Verschlüsseln</a>
+      <a href="hyperfantasie_test.html">Hyperfantasie-Test</a>
+      <a href="protocollum.html">Protocollum</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-toggle">Presse &amp; Info ▾</button>
+    <div class="dropdown-content">
+      <a href="presse.html">Presse</a>
+      <a href="sitenverzeichnis.html">Seitenverzeichnis</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-toggle">Rechtliches ▾</button>
+    <div class="dropdown-content">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER-BEREICH -->
+<section>
+  <div class="schallplatte">
+    <div class="rillen"></div>
+    <div class="label-mitte"></div>
+  </div>
+  <div class="handschrift">Elvira Stern-Nachtigal</div>
+  <span class="multiversum-puls">Autoren-Multiversum</span>
+</section>
+
+<!-- HAUPTINHALT IM AKKORDEON-DESIGN -->
+<section class="reveal">
+
+  <details open>
+    <summary>Vita – Willkommen in meiner Welt</summary>
+    <div class="inhalt">
+      <p>Manche Menschen sehen die Welt, wie sie ist. Ich sehe sie so, wie sie sein könnte – bis ins kleinste, schillerndste Detail. Mein Name ist <span class="highlight-gold">Elvira Stern-Nachtigal</span>, und ich lade dich ein auf eine Reise zwischen Realität und Fantasie.</p>
+
+      <h3>Die Magie der Beobachtung</h3>
+      <p>Schon als kleines Mädchen war die Welt für mich voller Geschichten. Geprägt durch meine Tante, die als Fremdenführerin arbeitete, lernte ich früh, meine Umgebung mit den Augen einer Chronistin zu betrachten. Wo andere nur eine Ruine, ein Schloss oder eine Burg sehen, erwachen in meinem Kopf sofort die historischen Kulissen und die Menschen von damals zum Leben.</p>
+      <p>Lange Zeit habe ich dieses Gespür für Details im Hintergrund genutzt, um historische Recherchen zu betreiben und Welten vorzubereiten.</p>
+
+      <h3>Wenn Bilder zu Büchern werden</h3>
+      <p>Heute, in meiner spannendsten Lebensphase, habe ich die Zügel fest in die Hand genommen. Ich schreibe die Geschichten auf, die mich schon so lange begleiten. Für mich ist Sprache wie Musik – sie muss klingen, sie muss berühren.</p>
+      <p>Gemeinsam mit meinem Mann, der seine ganz eigene Schreibrichtung gefunden hat, brenne ich für das Erschaffen neuer Welten. Meine Bücher fließen direkt von Herz zu Herz. Ich möchte dir damit beweisen, dass es nie zu spät ist, die eigene Kreativität zu entdecken und die eigene Zukunft neu zu schreiben.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Die Geister der Region &amp; Die Allianz des Schreibens</summary>
+    <div class="inhalt">
+      <h3>Band IV: Die Geister von St. Barbara (Die Wald-Groteske)</h3>
+      <p><span class="highlight-gold">Das Setting:</span> Die 700 Jahre alte Kapellenruine in Karlsbad-Langensteinbach.</p>
+      <p><span class="highlight-gold">Der Plot:</span> Der erschöpfte Chronist Fritz Textor beobachtet im Unterholz einen absurden Jenseits-Stammtisch. Vier Geister der Epochen (Ritter, Mönch, Landsknecht und Höfling) buhlen um die Gunst von Agnes, der Weißen Frau. Sie versuchen die heilige Quelle zu reaktivieren und scheitern kolossal an Bauanträgen, Gewerkschaften und dem Karlsruher Amtsschimmel.</p>
+
+      <h3>Ergänzungs-Band: Die Geister aus dem Wasserturm (Die Sumpf-Piraten)</h3>
+      <p><span class="highlight-gold">Das Setting:</span> Die feuchte, vom Kurzschluss geplagte Moosgasse in Durlach.</p>
+      <p><span class="highlight-gold">Der Plot:</span> Realsatire pur zur Entspannung! Die vier Musketiere der Melancholie (der zappelnde Duda, die edle Lau, die Nebelfee und das Seemonster Hugo) nisten sich im alten Wasserturm ein. Durch ein Missgeschick fluten sie die Münchener Straße. Gemeinsam mit der alles fressenden Ziege Bertele und dem Burnout-Elektriker Günther Wassermann schließen sie einen Friedensvertrag auf Treibholz, um das Gold der Unterwelt als Schmiergeld gegen die moderne Bürokratie einzusetzen.</p>
+
+      <h3>Die Allianz des Schreibens</h3>
+      <p>Jedes dieser Werke entsteht in einer besonderen, modernen Allianz. Unterstützt durch barrierefreie Sprachwerkzeuge fließen die inneren Bilder von <span class="highlight-gold">Anna Mitrowska</span> trotz gesundheitlicher Barrieren in logische, hochgradig strukturierte Handlungsstränge. Den letzten sprachlichen Feinschliff und die Herzenswärme erhält jedes Buch im engen familiären Teamwork mit ihrem Ehemann <span class="highlight-gold">Helmut R. Becker</span>, Journalist und Kommunikations-Sozialökonom.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Annum 1785 – Publicatio Pacti</summary>
+    <div class="inhalt">
+      <p><em>Signatum in conspectu flabelli apud Carols-Ruhe, die XII. Decembris MDCCXV</em></p>
+
+      <p>Wir thun hiermit kund und zu wissen den Herren Gazetten-Schreibern, den gewinnsüchtigen Buchführern und allem neugierigen Publico:</p>
+
+      <p>Es ist Uns wohlbekannt, dass Ihr danach trachtet, das Geheimnis Unserer dreißig Bände gleich einer Frucht auszupressen. Doch vernehmet: Die Übereinkunft, welche Wir einst mündlich befestigt – dieweil Uns jenes vitale Pigment der Sterblichen mangelt –, unterliegt einer unbrüchigen Obligenheit des Silentiums. Wir sind jener geistigen Eingebung, die beständig und unhörbar über Unser aller Haupte schwebet, zu ewiger Verschwiegenheit verpflichtet.</p>
+
+      <p>Es sey hiermit eine feierliche Ermahnung an die Nachrichtsübergeber ausgesprochen: Wer nach dem Wesen des Bundesgenossen forscht, dessen Name niemals die Lippen kreuzen darf, der begeht eine gefährliche Thorheit. Man thue gut daran, das Ungesagte mit ehrerbietigem Stillschweigen zu quittieren, um jene schwebenden Wesenheiten nicht in Ungebühr zu versetzen.</p>
+
+      <p>Wiewohl Wir der Pracht des alten Hofes von 1715 Unseren Reverenz erweisen, so blicken Wir mit heiterem höhnischem Spott auf das heutige Regiment: Eine Obrigkeit, die zwar gnadenlos regelt, doch der es an jenem Feuer mangelt, das Wir von Unserem geheimen Principal empfingen. Nicht die bloße Mühsal Unserer Hand war entscheidend, sondern die Ehre, diesen Pakt rein zu bewahren.</p>
+
+      <div class="latein-box">
+        „Quod non est in actis, non est in mundo.<br>
+        Silentium est aurum.“
+      </div>
+
+      <div class="addendum-box">
+        <strong>Addendum:</strong> Dieses Dokument wurde unter Aufsicht derer verfasst, die nicht genannt werden wollen. Jede Zuwiderhandlung gegen das Silentium geschieht auf eigene Gefahr der Seele und des Verstandes.
+      </div>
+
+      <a href="wappen-bild.jpg" target="_blank" title="Bild in voller Größe öffnen">
+        <img src="wappen-bild.jpg" class="lupe-effekt" alt="Karlsruhe Wappen Magisch">
+      </a>
+    </div>
+  </details>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-column">
+      <h4>Autoren-Multiversum</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="vita.html">Vita Elvira Stern-Nachtigal</a></li>
+        <li><a href="about_autoren.html">Über die Autoren</a></li>
+        <li><a href="vision.html">Unsere Vision</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Werke &amp; Katalog</h4>
+      <ul>
+        <li><a href="katalog.html">Gesamtkatalog</a></li>
+        <li><a href="neueuerscheinung.html">Neuerscheinungen</a></li>
+        <li><a href="liste_fremden_werken.html">Liste fremder Werke</a></li>
+        <li><a href="presse.html">Pressebereich</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Kontor &amp; Portale</h4>
+      <ul>
+        <li><a href="autoren-portal.html">Autoren-Portal</a></li>
+        <li><a href="autorenbewerbung.html">Autorenbewerbung</a></li>
+        <li><a href="rechner.html">Ertrags-Rechner</a></li>
+        <li><a href="verschluesseln.html">Verschlüsseln</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Rechtliches &amp; Übersicht</h4>
+      <ul>
+        <li><a href="sitenverzeichnis.html">Seitenverzeichnis</a></li>
+        <li><a href="protocollum.html">Protocollum</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; 2026 Anna Mitrowska &amp; Helmut R. Becker. Alle Rechte vorbehalten.
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  function revealOnScroll() {
+    for (let i = 0; i < reveals.length; i++) {
+      const windowHeight = window.innerHeight;
+      const elementTop = reveals[i].getBoundingClientRect().top;
+      if (elementTop < windowHeight - 80) {
+        reveals[i].classList.add('active');
+      }
+    }
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+</script>
+
+</body>
+</html>

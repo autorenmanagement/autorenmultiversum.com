@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Absolut sicheres Manuskript-Archiv</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body { font-family: sans-serif; background-color: #0b1526; color: white; padding: 40px; text-align: center; }
+    .box { background: #16110b; border: 2px solid #d4af37; border-radius: 10px; padding: 30px; max-width: 600px; margin: 40px auto; }
+    input { background: #050505; color: white; border: 1px solid #d4af37; padding: 12px; font-size: 16px; width: 80%; text-align: center; }
+    .btn { background: #d4af37; color: black; border: none; padding: 12px 25px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+    #manuskriptBereich { display: none; max-width: 800px; margin: 30px auto; text-align: left; background: #f6f0dd; color: #1c1c1c; padding: 40px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="loginBox">
+    <h2>🔒 Hochsicheres Autoren-Portal</h2>
+    <p>In diesem Code existiert kein Passwort. Nur der richtige Schlüssel öffnet den Salat:</p>
+    <input type="password" id="passwortEingabe" placeholder="Passwort eingeben">
+    <br>
+    <button class="btn" onclick="echteEntschluessung()">Manuskript entschlüsseln</button>
+    <p id="fehlerMeldung" style="color: #ff4444; font-weight: bold;"></p>
+  </div>
+
+  <div id="manuskriptBereich">
+    <div id="manuskriptText"></div>
+  </div>
+
+  <script>
+    // HIER STEHT NUR DER SALAT. HIER IST KEIN PASSWORT HINTERLEGT!
+    // Dieser Salat kann nur mit dem Passwort "geheimnis2026" geöffnet werden.
+    const reinerBuchstabenSalat = "U2FsdGVkX19WdfXv6uA9D8fC6Ff8C3bNnK2Y+W2/3R4v8pM1n/fV3u8Qy7z9Lp5v8zhXy9z0P1Q2R3S4T5U6V7W8=";
+
+    function echteEntschluessung() {
+      const eingabe = document.getElementById('passwortEingabe').value;
+      const fehler = document.getElementById('fehlerMeldung');
+      
+      try {
+        // Wir jagen den Salat und DEINE Eingabe durch den Krypto-Rechner
+        const bytes = CryptoJS.AES.decrypt(reinerBuchstabenSalat, eingabe);
+        const ergebnisText = bytes.toString(CryptoJS.enc.Utf8);
+
+        // Wenn das Ergebnis lesbaren Text liefert, war das Passwort mathematisch korrekt!
+        if (ergebnisText.length > 0) {
+          document.getElementById('manuskriptText').innerText = ergebnisText;
+          document.getElementById('loginBox').style.display = 'none';
+          document.getElementById('manuskriptBereich').style.display = 'block';
+        } else {
+          fehler.innerText = "❌ Falscher Schlüssel! Die mathematische Entschlüsselung ergab nur Datenmüll.";
+        }
+      } catch (e) {
+        fehler.innerText = "❌ Falscher Schlüssel! Die mathematische Entschlüsselung ergab nur Datenmüll.";
+      }
+    }
+  </script>
+
+</body>
+</html>

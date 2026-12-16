@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsere Werke | VOG ±³ HUB MULTIVERSUM</title>
+    <style>
+        body {
+            background-color: #0c0a07; /* Tiefes Barock-Schwarzbraun */
+            color: #f5f2eb;            /* Cremeweiß für beste Lesbarkeit */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #dfb15b;            /* Edelgold */
+            text-align: center;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .werke-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Abstand zwischen den Büchern */
+        }
+
+        .buch-card {
+            background-color: #14110c; /* Leicht helleres Dunkel für die Boxen */
+            border: 2px solid #dfb15b; /* Goldener Rahmen */
+            border-radius: 4px;
+            padding: 25px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(223, 177, 91, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .buch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(223, 177, 91, 0.2);
+        }
+
+        .buch-details {
+            flex: 1;
+        }
+
+        .buch-titel {
+            color: #dfb15b;
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .buch-untertitel {
+            font-style: italic;
+            color: #a89e8c;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .buch-beschreibung {
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .amazon-button {
+            display: inline-block;
+            background-color: #14110c;
+            color: #dfb15b;
+            border: 2px solid #dfb15b;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        .amazon-button:hover {
+            background-color: #dfb15b;
+            color: #14110c;
+            box-shadow: 0 0 10px #dfb15b;
+        }
+
+        .back-link {
+            margin-top: 5px;
+            color: #dfb15b;
+            text-decoration: none;
+            font-size: 1em;
+            border-bottom: 1px dashed #dfb15b;
+            padding-bottom: 2px;
+        }
+
+        /* Anpassung für kleinere Bildschirme (Mobilgeräte) */
+        @media (max-width: 600px) {
+            .buch-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">◀ Zurück zur Hauptseite</a>
+    <h1>Unsere Werke im Multiversum</h1>
+
+    <div class="werke-container">
+
+        <!-- BUCH 1: EINBRUCH IM LOVECUBE -->
+        <div class="buch-card">
+            <div class="buch-details">
+                <h2 class="buch-titel">Einbruch im Lovecube</h2>
+                <div class="buch-untertitel">Ein Plädoyer für die geistige Freiheit im Alter!</div>
+                <p class="buch-beschreibung">
+                    Wenn der gemeinsame Frühstückstisch nach dreißig Ehejahren zum rituellen Begräbnis der Kommunikation wird, hilft nur die radikale Flucht in die digitale Unendlichkeit! Katherina baut sich eine schallisolierte Festung im Gästezimmer – den LOVECUBE. Während sie dort mit einer unverschämten künstlichen Intelligenz regiert, rüstet ihr eifersüchtiger Ehemann mit dem Hörgerät „Luchsohr Deluxe“ zum analogen Gegenschlag aus. Eine rasiermesserscharfe Gesellschaftssatire voller Biss und feiner Satire!
+                </p>
+                <a href="https://amazon.de" target="_blank" class="amazon-button">Auf Amazon ansehen</a>
+            </div>
+        </div>
+
+        <!-- BUCH 2: ALBKÖNIG -->
+        <div class="buch-card">
+            <div class="buch-details">
+                <h2 class="buch-titel">Albkönig: Alb-könige</h2>
+                <div class="buch-untertitel">Ein literarisches Lese-, Lern- und Mitmachbuch ab 10 Jahren</div>
+                <p class="buch-beschreibung">
+                    Mühlburg im Jahr 1670: Zwischen stolzen Fachwerkhäusern und den wilden Albschleifen wächst der Waisenjunge Anton heran. Er trägt einen Traum in sich: Er will die Sprache der Fische lernen und ihr Reich beschützen! Mit Holunderholz und Mondglas baut er Forscher-Werkzeuge, schleicht wie ein Otter durchs Unterholz und wird zur Legende: dem Albkönig. Jahrhundert später trifft ein gestresster Geschäftsmann am selben Ufer auf einen geheimnisvollen Jungen – eine Begegnung, die die Grenzen der Zeit für immer sprengt. Eine packende Mystery-Erzählung inklusive Naturforscher-Lehrgang!
+                </p>
+                <a href="https://www.amazon.de/dp/B0HDDF93QS" target="_blank" class="amazon-button">Auf Amazon ansehen</a>
+            </div>
+        </div>
+
+        <!-- BUCH 3: DAS GEHEIMNIS DES HAMBACHER FORST -->
+        <div class="buch-card">
+            <div class="buch-details">
+                <h2 class="buch-titel">Das Geheimnis des Hambacher Forst</h2>
+                <div class="buch-untertitel">Ein Naturmärchen von mutigen Tieren und dem Wunder des Waldes.</div>
+                <p class="buch-beschreibung">
+                    Abseits des lauten Menschenstreits existiert im Herzen des Hambacher Forsts ein verborgenes Reich voller Magie und Poesie. Ein erschöpfter Wanderer sinkt in einen tiefen Zauberschlaf und öffnet das geheime Leben des Waldes. Er lauscht den Einflüsterungen des alten Schlosshüters Graf Wilhelm und begegnet dem gütigen Waldhüter Kalle. Ein berührendes Naturmärchen von guten Geistern, mutigen Tieren und dem Zusammenhalt der Natur, das zeigt, dass am Ende nicht der Lärm siegt, sondern die Liebe.
+                </p>
+                <a href="https://amazon.de" target="_blank" class="amazon-button">Auf Amazon ansehen</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

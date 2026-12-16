@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Manuskript-Verschlüsseler für GitHub</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #0b1526; color: white; padding: 40px; text-align: center; }
+    .box { background: #16110b; border: 2px solid #d4af37; border-radius: 10px; padding: 30px; max-width: 700px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    textarea { background: #050505; color: #f6f0dd; border: 1px solid #d4af37; padding: 15px; font-size: 16px; border-radius: 5px; width: 90%; height: 150px; margin-bottom: 20px; font-family: serif; }
+    input { background: #050505; color: white; border: 1px solid #d4af37; padding: 12px; font-size: 16px; border-radius: 5px; width: 50%; margin-bottom: 20px; text-align: center; }
+    .btn { background: #d4af37; color: black; border: none; padding: 12px 25px; font-weight: bold; font-size: 16px; border-radius: 5px; cursor: pointer; }
+    .output-box { background: #050505; border: 1px dashed #00ffcc; color: #00ffcc; padding: 15px; font-family: monospace; font-size: 14px; word-break: break-all; margin-top: 20px; text-align: left; max-height: 150px; overflow-y: auto; user-select: all; }
+     /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed; top: 0; left: 0; width: 100%;
+        background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+        padding: 15px 0; text-align: center; z-index: 1000;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    nav a, .dropdown-toggle { 
+        color: #d4af37; 
+        text-decoration: none; 
+        margin: 0 12px; 
+        font-weight: bold; 
+        font-size: 0.75rem; 
+        text-transform: uppercase; 
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        letter-spacing: 0.5px;
+        transition: color 0.2s ease;
+    }
+
+    nav a:hover, .dropdown:hover .dropdown-toggle { 
+        color: #ffffff; /* Text wird beim Drüberfahren weiß */
+    }
+
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        /* Verhindert die Lücke beim Bewegen der Maus: */
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(0, 0, 0, 0.95);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        padding: 8px 0;
+    }
+
+    .dropdown-content a {
+        color: #d4af37;
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.7rem;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: #ffffff;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    /* --- CONTAINER & SEKTIONEN --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 140px 20px 60px 20px; }
+
+    section {
+        padding: 60px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="back-container">
+        <a href="index.html" class="back-link">◀ Zurück zur Hauptseite</a>
+    </div>
+
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="anna_mitrowska_start.html">Anna Mitrowska</a>
+
+    <!-- 2. WER WIR SIND -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Über Uns ▾</button>
+        <div class="dropdown-content">
+            <a href="werwirsind.html">Wer wir sind</a>
+            <a href="about_as_am.html">About Us</a>
+			
+        </div>
+    </div>
+
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+           <a href="eleonore_nike_start.html">Eleonore Nike</a>
+            <a href="kinderbuch_becker_start.html">Helmut R. Becker</a>
+
+            <a href="autorenverzeichnis.html">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kataloge ▾</button>
+        <div class="dropdown-content">
+         
+            <a href="katalog_auf_amazon_erschien.html">Auf Amazon erschienen</a>
+            
+        </div>
+    </div>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html">Kinderbuch Start</a>
+           
+            <a href="kinderbuch_aufgabe_fragen.html">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html">Lösungen</a>
+             <a href="kinderbuch_geist_auf_bewerung.html">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html">Verschlüsseln</a>
+            <a href="presse.html">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Privacy</a>
+        </div>
+    </div>
+</nav>
+  <div class="box">
+    <h2 style="color:#d4af37; margin-top:0;">🔐 Manuskript in Salat verwandeln</h2>
+    <p>1. Füge hier dein geheimes Manuskript im Klartext ein:</p>
+    <textarea id="klarText" placeholder="Hier die Geschichte reinschreiben oder reinpasten..."></textarea>
+    
+    <p>2. Überlege dir ein geheimes Passwort:</p>
+    <input type="text" id="wunschPasswort" placeholder="Dein geheimes Passwort">
+    <br>
+    <button class="btn" onclick="generiereSalat()">Verschlüsseln & Salat erzeugen</button>
+
+    <div id="ergebnisBereich" style="display:none;">
+      <p style="color:#d4af37; margin-top:25px; font-weight:bold;">3. Kopiere diesen Salat und füge ihn auf deiner Webseite ein:</p>
+      <div class="output-box" id="salatAusgabe"></div>
+      <p style="font-size:12px; color:#aaa; margin-top:5px;">💡 Tipp: Dreifachklick in die Box markiert den gesamten Code zum Kopieren.</p>
+    </div>
+  </div>
+
+  <script>
+    function generiereSalat() {
+      const text = document.getElementById('klarText').value;
+      const pw = document.getElementById('wunschPasswort').value;
+      
+      if(!text || !pw) {
+        alert("Bitte fülle den Text und das Passwort aus!");
+        return;
+      }
+
+      // Verschlüsselung starten
+      const verschluesselt = CryptoJS.AES.encrypt(text, pw).toString();
+      
+      // Ergebnis anzeigen
+      document.getElementById('salatAusgabe').innerText = verschluesselt;
+      document.getElementById('ergebnisBereich').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

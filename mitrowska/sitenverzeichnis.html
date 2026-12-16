@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Konsortium - Systematicum Multiversi</title>
+    <!-- Einbindung der barocken Schriften -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=Georgia&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        /* HAUPT-STYLING (Marmor-Verlauf & Trägheit für den Lichtstrahl) */
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%),
+                linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+            background-attachment: fixed;
+            color: #fff;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 60px 20px 80px 20px;
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* DER WANDERNDE GOLDENE LICHTSTRAHL IM HINTERGRUND */
+        @keyframes moveLight {
+            0%   { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+            50%  { transform: translateX(15%) translateY(15%) rotate(5deg); }
+            100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 42%, 
+                rgba(227, 192, 125, 0.12) 50%, 
+                transparent 58%);
+            pointer-events: none;
+            z-index: 1;
+            animation: moveLight 15s infinite ease-in-out;
+        }
+
+        /* HAUPTTITEL MIT VERLAUFENDER LINIE */
+        h1 {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 3.5em;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.8));
+            letter-spacing: 3px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 2px;
+            margin: 20px auto 0;
+            background: linear-gradient(to right, transparent, #e3c07d, #f9f295, #e3c07d, transparent);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .untertitel {
+            color: #b38b4d;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        /* SEKTIONS-ÜBERSCHRIFTEN */
+        .sektion-titel {
+            color: #cd7f32;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            width: 100%;
+            max-width: 1000px;
+            border-bottom: 1px solid rgba(227, 192, 125, 0.2);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        /* RASTER FÜR DIE SITEMAP-BUTTONS */
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        /* BAROCKE KACHEL-BUTTONS */
+        .sitemap-btn {
+            text-decoration: none;
+            padding: 20px 15px;
+            border: 1px solid #b38b4d;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            color: #e3c07d;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.4;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Unterzeile im Kasten */
+        .sitemap-btn span {
+            color: #888;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            transition: color 0.4s ease;
+        }
+
+        /* Schwebe-Effekt für die Buttons */
+        .sitemap-btn:hover {
+            background: rgba(227, 192, 125, 0.1);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(227, 192, 125, 0.3);
+            border-color: #e3c07d;
+            transform: translateY(-4px);
+        }
+
+        .sitemap-btn:hover span {
+            color: #fff;
+        }
+
+        /* ZURÜCK-BUTTON UNTEN */
+        .back-btn {
+            color: #b38b4d; 
+            text-decoration: none; 
+            font-family: 'Georgia', serif; 
+            font-variant: small-caps; 
+            letter-spacing: 2px; 
+            border: 1px solid #b38b4d; 
+            padding: 12px 30px;
+            margin-top: 60px;
+            background: rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 2;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+
+        /* WEISHEITS-NOTIZ */
+        .note {
+            margin-top: 50px;
+            font-style: italic;
+            color: #555;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            text-align: center;
+            z-index: 2;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Systematicum Multiversi</h1>
+    <div class="untertitel">Inhaltsverzeichnis aller Pfade &amp; Sektionen</div>
+
+    <!-- SEKTION I: DIE EINZEL-HTML DOKUMENTE -->
+    <div class="sektion-titel">I. Chroniken &amp; Kanzleien (Einzel-Seiten)</div>
+    <div class="sitemap-grid">
+        <a href="/archiv.html" class="sitemap-btn">
+            ARCHIVARIUM
+            <span>Das Kern-Archiv</span>
+        </a>
+        <a href="/presse.html" class="sitemap-btn">
+            PUBLICATIO
+            <span>Gazetten-Presse</span>
+        </a>
+        <a href="/pakt.html" class="sitemap-btn" style="border-color: #8b2525; color: #cc6666;">
+            RESCRIPTUM PACTI
+            <span style="color: #664444;">Geheimsache Bund</span>
+        </a>
+        <a href="/register.html" class="sitemap-btn">
+            REGISTRUM
+            <span>Geisterregister</span>
+        </a>
+        <a href="/liste.html" class="sitemap-btn">
+            CATALOGUS
+            <span>Schriften-Liste</span>
+        </a>
+        <a href="/manifest.html" class="sitemap-btn">
+            MANIFESTUM
+            <span>Künstlerische Freyheit</span>
+        </a>
+        <a href="/cyber.html" class="sitemap-btn">
+            CYBER-CHRONIK
+            <span>Epoche 2054</span>
+        </a>
+    </div>
+
+    <!-- SEKTION II: DIE ANKER DER STARTSEITE -->
+    <div class="sektion-titel">II. Ankerpunkte des Haupt-Portals (index.html)</div>
+    <div class="sitemap-grid">
+        <a href="/index.html#home" class="sitemap-btn">
+            PORTAL-ENTREE
+            <span>Home / Start</span>
+        </a>
+        <a href="/index.html#werke" class="sitemap-btn">
+            MOOSBACHER MÄRCHEN
+            <span>Unsere Werke</span>
+        </a>
+        <a href="/index.html#audio" class="sitemap-btn">
+            STIMMEN &amp; WISPERN
+            <span>Audio-Fragmente</span>
+        </a>
+        <a href="/index.html#galerie" class="sitemap-btn">
+            BAROCK-DELTA
+            <span>Bildgalerie</span>
+        </a>
+        <a href="/index.html#ueber" class="sitemap-btn">
+            DIE HÜTER
+            <span>Über Uns</span>
+        </a>
+        <a href="/index.html#formular" class="sitemap-btn">
+            LEX ADMISSIONIS
+            <span>KDP-Dichterbund</span>
+        </a>
+        <a href="/index.html#impressum" class="sitemap-btn">
+            RECHTLICHES
+            <span>Impressum</span>
+        </a>
+    </div>
+
+    <!-- FILOSOPHISCHES ZITAT IM FOOTER -->
+    <div class="note">
+        Die Welt ist ein Schauplatz, auf dem jeder seine Rolle nach eigenem Belieben zu wählen vermag – doch nur derjenige, der das Schweigen beherrscht, überdauert den Vorhang.
+    </div>
+
+    <!-- REPARIERTER ZURÜCK-BUTTON -->
+    <a href="/index.html" class="back-btn">&larr; Zurück zum Hauptportal</a>
+
+    <br><br><hr style="border: 0; border-top: 1px dashed #8b5a2b; width: 100%; max-width: 1000px; margin: 40px 0;"><br>

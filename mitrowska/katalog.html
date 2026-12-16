@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Suchmaschinen-Informationen für das Archiv -->
+    <title>◈ ARCHIVARIUM ◈ | Das geheime Aktenlager des Konsortiums</title>
+    <meta name="description" content="Das offizielle Archivarium des Autoren-Konsortiums. Historische Dokumente, das magische Viereck und die versiegelten Register aus dem Karlsruhe des 17. und 18. Jahrhunderts.">
+    <meta name="keywords" content="Archivarium, Fächer-Chroniken, Geheime Akten, Konsortium Archiv, Sagen Karlsruhe, Historische Dokumente">
+    <meta name="author" content="Victor O. Graph & Helmut U. Becker">
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="canonical" href="https://autoren-multiversum.de">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Georgia', serif;
+            color: #5d4037;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #f4e4bc;
+            font-variant: small-caps;
+            font-size: 3em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #f4e4bc;
+        }
+
+        .subtitle {
+            color: #f4e4bc;
+            font-style: italic;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        /* Das Regal-Raster */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Die Papyrus-Buchbox */
+        .book-box {
+            background-color: #f4e4bc;
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+            border: 2px solid #5d4037;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+        }
+
+        .book-box:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.4);
+            background-color: #f9ecd2;
+        }
+
+        .book-box h3 {
+            margin: 0;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(93, 64, 55, 0.2);
+            padding-bottom: 10px;
+            color: #5d4037;
+        }
+
+        .book-box .meta {
+            font-size: 0.8em;
+            font-style: italic;
+            margin-top: 15px;
+            color: #8b5e3c;
+        }
+
+        .book-box .btn-open {
+            margin-top: 15px;
+            font-size: 0.75em;
+            text-decoration: none;
+            color: #f4e4bc;
+            background: #5d4037;
+            padding: 5px 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Das dunkle Overlay im Hintergrund */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Das eigentliche Pop-up-Fenster */
+        .modal-content {
+            background-color: #f4e4bc;
+            margin: 10% auto;
+            padding: 30px;
+            border: 3px solid #5d4037;
+            width: 70%;
+            max-width: 600px;
+            box-shadow: 0 0 50px rgba(227, 192, 125, 0.2);
+            position: relative;
+            color: #5d4037;
+            text-align: left;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bibliotheca Universalis</h1>
+    <p class="subtitle">Verzeichnis der Werke &amp; Manuskripte</p>
+
+    <!-- Das Raster für die 36 Bücher -->
+    <div class="library-grid" id="archivGrid"></div>
+
+    <!-- Das Pop-up-Fenster für Beschreibungen -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="font-variant: small-caps; margin-top: 0;">Buchtitel</h2>
+            <p id="modalDesc" style="font-style: italic; line-height: 1.6;">
+                Hier steht die Beschreibung des Werkes...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ◈ SCHRITT 1: HIER DIE TEXTE EINTRAGEN (Einfach rechts den Text ändern!)
+        // =========================================================================
+        const bucherDaten = {
+            "VHP Narkose Grimm": "Beschreibung hier eintragen...",
+            "VHP Narkose  Modern": "Beschreibung hier eintragen...",
+            "Medikus Narkose Modern": "Beschreibung hier eintragen...",
+            "Medikus Narkose Märchen": "Beschreibung hier eintragen...",
+            "0Goliat_Narcose": "Beschreibung hier eintragen...",
+            "vdr": "Beschreibung hier eintragen...",
+            "hzg": "Beschreibung hier eintragen...",
+            "Das Dutzend der Stille": "Beschreibung hier eintragen...",
+            "Moosgasse": "Die Akten eines vergessenen Reiches aus dem nassen Grab der Moosgasse.",
+            "Lovecube": "Beschreibung hier eintragen...",
+            "Lastenzinsen-Claud": "Beschreibung hier eintragen...",
+            "Die goldene Hautlinie": "Beschreibung hier eintragen...",
+            "Das Skelett mit Muskeln": "Beschreibung hier eintragen...",
+            "RefugiumAdR": "Beschreibung hier eintragen...",
+            "XYX": "Beschreibung hier eintragen...",
+            "XYZ": "Beschreibung hier eintragen...",
+            "Der Kaufrausch-Code": "Beschreibung hier eintragen...",
+            "Das Phönix im Gehirn": "Beschreibung hier eintragen...",
+            "Vorurteils des Adlers": "Beschreibung hier eintragen...",
+            "Patient im Glück": "Beschreibung hier eintragen...",
+            "Ausgetragen, Kalter_Herd": "Beschreibung hier eintragen...",
+            "Geisterallee": "Beschreibung hier eintragen...",
+            "Geisterkiste": "Beschreibung hier eintragen...",
+            "Geisterplan_WG-Grötzunen": "Beschreibung hier eintragen...",
+            "Geisterplan_KA": "Beschreibung hier eintragen...",
+            "Geisterplan_Mülburg": "Beschreibung hier eintragen...",
+            "Geisterplan Ettlingen": "Beschreibung hier eintragen...",
+            "Geisterplan Durlach": "Beschreibung hier eintragen...",
+            "Theater Mühltonne": "Beschreibung hier eintragen...",
+            "Theater Tagessmutter": "Beschreibung hier eintragen...",
+            "Theater Tribunal": "Beschreibung hier eintragen...",
+            "Inspiratio": "Beschreibung hier eintragen...",
+            "ohnetitelchen": "Beschreibung hier eintragen...",
+            "Albköng": "Beschreibung hier eintragen...",
+            "Hambacher Forst": "Beschreibung hier eintragen...",
+            "Das Spukhaus": "Beschreibung hier eintragen..."
+        };
+
+        // =========================================================================
+        // ◈ SCHRITT 2: AUTOMATISCHER CODE (Bitte nicht verändern)
+        // =========================================================================
+        const grid = document.getElementById('archivGrid');
+        
+        Object.keys(bucherDaten).forEach(titel => {
+            const box = document.createElement('div');
+            box.className = 'book-box';
+            box.onclick = () => openModal(titel);
+            box.innerHTML = `
+                <h3>${titel}</h3>
+                <div class="meta">Manuskript-Register</div>
+                <div><span class="btn-open">Chronik öffnen</span></div>
+            `;
+            grid.appendChild(box);
+        });
+
+        function openModal(titel) {
+            document.getElementById('modalTitle').innerText = titel;
+            document.getElementById('modalDesc').innerText = bucherDaten[titel];
+            document.getElementById('bookModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('bookModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

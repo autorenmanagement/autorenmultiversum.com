@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über Uns |am KPB Edion am KPB Edion am KPB <img src="spmhd.jpg" alt="±³" style="height: 1em; width: auto; vertical-align: middle; display: inline-block; margin: 0 4px;"> – Autorenmultiversum
+ – Autorenmultiversum
+Autorenmultiversum</title>
+    <style>
+        body {
+            background-color: #0c0a07; /* Tiefes Barock-Schwarzbraun */
+            color: #f5f2eb;            /* Cremeweiß */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #dfb15b;            /* Edelgold */
+            text-align: center;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .slogan {
+            font-style: italic;
+            color: #a89e8c;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .multiversum-box {
+            max-width: 850px;
+            width: 100%;
+            background-color: #14110c; /* Leicht helleres Dunkel */
+            border: 2px solid #dfb15b; /* Goldener Rahmen */
+            border-radius: 4px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 15px rgba(223, 177, 91, 0.1);
+            box-sizing: border-box;
+        }
+
+        .autor-titel {
+            color: #dfb15b;
+            font-size: 1.6em;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #dfb15b;
+            padding-bottom: 10px;
+        }
+
+        .autor-untertitel {
+            font-style: italic;
+            color: #a89e8c;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1em;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .back-link {
+            color: #dfb15b;
+            text-decoration: none;
+            font-size: 1em;
+            border-bottom: 1px dashed #dfb15b;
+            padding-bottom: 2px;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+        
+        .back-container {
+            max-width: 850px;
+            width: 100%;
+        }
+
+
+
+    /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed; top: 0; left: 0; width: 100%;
+        background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+        padding: 15px 0; text-align: center; z-index: 1000;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    nav a, .dropdown-toggle { 
+        color: #d4af37; 
+        text-decoration: none; 
+        margin: 0 12px; 
+        font-weight: bold; 
+        font-size: 0.75rem; 
+        text-transform: uppercase; 
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        letter-spacing: 0.5px;
+        transition: color 0.2s ease;
+    }
+
+    nav a:hover, .dropdown:hover .dropdown-toggle { 
+        color: #ffffff; /* Text wird beim Drüberfahren weiß */
+    }
+
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        /* Verhindert die Lücke beim Bewegen der Maus: */
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(0, 0, 0, 0.95);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        padding: 8px 0;
+    }
+
+    .dropdown-content a {
+        color: #d4af37;
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.7rem;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: #ffffff;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    /* --- CONTAINER & SEKTIONEN --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 140px 20px 60px 20px; }
+
+    section {
+        padding: 60px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    </style>
+</head>
+<body>
+<nav>
+    <!-- 1. STARTSEITE -->
+     <a href="anna_mitrowska_start.html">Anna Mitrowska</a>
+
+    <!-- 2. WER WIR SIND -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Über Uns ▾</button>
+        <div class="dropdown-content">
+            <a href="werwirsind.html">Wer wir sind</a>
+           <a href="about_us_am.html">About Us</a>
+             <a href="autorenverzeichnis.html">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+            <a href="anna_mitrowska_start.html">Anna Mitrowska</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kataloge ▾</button>
+        <div class="dropdown-content">
+            <a href="katalog.html">Gesamtkatalog</a>
+            <a href="katalog_gemischt.html">Katalog Gemischt</a>
+            <a href="katalog_im_amazon_erschien.html">Auf Amazon erschienen</a>
+            <a href="katalog_im_lektorat.html">Im Lektorat</a>
+        </div>
+    </div>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html">Kinderbuch Start</a>
+            <a href="kinderbuch_geist_auf_bewerung.html">Geist auf Bewährung</a>
+            <a href="kinderbuch_aufgabe_fragen.html">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html">Lösungen</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html">Verschlüsseln</a>
+            <a href="presse.html">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz_en.html">Privacy (EN)</a>
+        </div>
+    </div>
+</nav>
+
+ <h1>◈ Schriftsteller ◈</h1>
+<p style="font-style: italic; color: #d4af37; margin-bottom: 50px; letter-spacing: 0.5px;">
+    3 Genres | mehrere Projekte | seit 5 Jahren wieder zurück an der Feder
+</p>
+
+<div class="back-container">
+    <a href="index.html" class="back-link">◀ Zurück zur Hauptseite</a>
+</div>
+
+<h1>Wer steckt hinter dem Multiversum?</h1>
+<div class="slogan">„Drei literarische Allianzen – ein unerschöpfliches Multiversum.“</div>
+
+<!-- GESICHT 1: FRAU BECKER & HELMUT R. BECKER -->
+<div class="multiversum-box">
+    <h2 class="autor-titel">Frau Becker & Helmut R. Becker</h2>
+    <div class="autor-untertitel">Die Code-Pädagogin & der Hüter der Naturmärchen</div>
+    <p>
+        Frau Becker bildet das strukturierte, pädagogische Herzstück unseres Verlagszimmers. Mit jahrelanger Erfahrung im Frontalunterricht auch an Gymnasien weiß sie ganz genau, wie die Jugend von heute tickt – besonders ihre absolute Lieblingszielgruppe, die berüchtigte 6. Klasse. Aus dieser einzigartigen Symbiose zwischen präzisen Bits, Bytes und feinfühliger Pädagogik entstehen unsere interaktiven Lernelemente und Forschergeschichten wie der <em>Albkönig</em>.
+    </p>
+    <p>
+        Gemeinsam mit ihrem Ehemann, dem Kinderbuchautor Helmut R. Becker, hat sie über Jahrzehnte hinweg Manuskripte gesammelt. Fünfzehn schwere Jahre lang kämpfte sie an seiner Seite gegen eine chronische, schwere Atemwegserkrankung (Asthma), die ihm das Arbeiten und Atmen raubte. Heute, wo endlich Besserung und tiefes Verständnis eingekehrt sind, bricht das Schweigen. Die beiden bringen Naturmärchen wie den <em>Hambacher Forst</em> und <em>Albkönig</em> ans Licht, um Eltern und Schulen ein wertvolles, analoges Abenteuer zu schenken.
+    </p>
+</div>
+
+<!-- GESICHT 2: ANNA MITROWSKA -->
+<div class="multiversum-box">
+    <h2 class="autor-titel">Anna Mitrowska</h2>
+    <div class="autor-untertitel">Die Allianz des badischen Barocks & die gepanzerte Fantasie</div>
+    <p>
+        Wenn die Geister des badischen Barocks erwachen, betritt sie die Bühne. <strong>Anna Mitrowska</strong> bringt das tiefe, intellektuelle Erbe eines europäischen Künstlerviertels ein: Aufgewachsen im direkten Austausch mit prominenten Schauspielern, Regisseuren und Literaturwissenschaftlern, beherrscht sie die „höhere, bessere Muttersprache“ von Kindesbeinen an. Durch ihren Vater atmete sie zudem jahrelang die Luft des Theaters und des Films. 
+    </p>
+    <p>
+        Ihr Weg zum Schreiben war geprägt von echter Gratwanderung und historischer Zensur hinter dem Eisernen Vorhang – bis hin zu ihrem allerersten Manuskript, das mit 17 Jahren zur Sicherheit der Familie vernichtet wurde, woraufhin sie es komplett aus dem Gedächtnis neu erschuf.
+    </p>
+    <div style="margin-top: 20px; text-align: center;">
+        <img src="am_kpb.jpg" alt="Diplom Dr. Sarc." width="500" height="300" style="max-width: 100%; height: auto; border-radius: 4px;">
+    </div>
+</div>
+
+<!-- GESICHT 3: DANIELLE KRACHTPANTHERBARRE -->
+<div class="multiversum-box">
+    <h2 class="autor-titel">Danielle Krachtpantherbarre</h2>
+    <div class="autor-untertitel">Das Seziermesser der Gesellschaftskritik & die Psychologie des Systems</div>
+    <p>
+        Sie braucht keine historischen Masken oder Geister – sie blickt den Missständen der Moderne direkt und unzensiert ins Gesicht. <strong>Danielle Krachtpantherbarre</strong> wuchs in Warschauer Künstlerkreisen auf, arbeitete erfolgreich in der IT-Welt und fand nach einer schweren Erkrankung ihre neue Heimat in der digitalen Welt. Heute schreibt sie aus ihrer eigenen, barrierefreien Festung heraus gegen die Grenzen des Systems an.
+    </p>
+    <p>
+        Ausgestattet mit einem tiefen Verständnis für die verdeckten Mechanismen von Institutionen, verleiht sie den Werken eine unumstößliche, fachliche Tiefe. Wenn Danielle in modernen Gesellschaftssatiren das medizinische System und seine Verfehlungen anklagt, liefert Krachtpantherbarre den psychologischen Unterbau. Ihre Analysen zeigen hautnah auf, was die moderne Maschinerie mit den Seelen der Betroffenen macht. 
+    </p>
+    <p>
+        Ihre Novellen (u. a. <em>„Einbruch im Lovecube“</em> und <em>„Systemfehler Narkose“</em>) sind literarische Kämpfe von David gegen Goliath – geschrieben von einer Frau, deren geistige Freiheit unbezwingbar ist und die sich, abgehärtet durch eine zensurbehaftete Vergangenheit, heute den Mund nicht mehr verbieten lässt.
+    </p>
+</div>
+
+
+</body>
+</html>

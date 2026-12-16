@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Suchmaschinen-Informationen -->
+    <title>◈ PUBLICATIO ◈ | Offizielle Verlautbarungen & Gazetten-Kanzlei</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <meta name="description" content="Die offizielle Kanzlei des Autoren-Konsortiums für das Publicum und die Presse. Autorisierte Bekanntmachungen und Reskripte bezüglich der Fächer-Chroniken.">
+    <meta name="keywords" content="Presse Konsortium, Offizielle Verlautbarung, Gazetten, Victor O. Graph, Helmut U. Becker, Karlsruhe Mystery">
+    <meta name="author" content="Victor O. Graph & Helmut U. Becker">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://autoren-multiversum.de">
+
+    <!-- Einbindung der korrekten Google Fonts für dein Original-Design -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=Georgia:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% 50%, #1a1510 0%, #050505 100%);
+            background-attachment: fixed;
+            color: #ccc;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            padding-top: 100px; 
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            padding: 15px 0; text-align: center; z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav a { 
+            color: #d4af37; text-decoration: none; margin: 0 12px; 
+            font-weight: bold; font-size: 0.85rem; text-transform: uppercase; 
+            letter-spacing: 1px; transition: color 0.3s ease;
+        }
+        nav a:hover { color: #fff; }
+
+        /* OBERER KASTEN: GOLDENER DOPPELRAHMEN */
+        .verlautbarung-container {
+            border: 2px solid #d4af37;
+            outline: 1px solid #d4af37;
+            outline-offset: -6px;
+            background-color: rgba(10, 10, 10, 0.4);
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        .verlautbarung-container h1 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            font-size: 2.2rem;
+            letter-spacing: 6px;
+            margin: 0 0 10px 0;
+            font-weight: 400;
+        }
+
+        .verlautbarung-container .haupt-titel {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+        }
+
+        .verlautbarung-container .sub-titel {
+            font-family: 'Cinzel', serif;
+            color: #8a6d3b;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .verlautbarung-container .ort-datum {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .verlautbarung-container .ort-datum span {
+            color: #fff;
+        }
+
+        .verlautbarung-container p {
+            color: #e0e0e0;
+            text-align: justify;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+
+        /* JAHRES-BOXEN IM OBEREN KASTEN */
+        .annum-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .annum-box {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 15px 30px;
+            min-width: 200px;
+            background: rgba(5, 5, 5, 0.6);
+        }
+
+        .annum-box .jahr {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .annum-box .label {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* MITTLERER TRENNTEXT */
+        .trenn-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .trenn-text .latein-sub {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #555;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .trenn-text .latein-haupt {
+            font-family: 'Cinzel', serif;
+            color: #8b5a2b;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+        }
+
+        /* UNTERER KASTEN: GESTRICHELTER RAHMEN */
+        .registrum-container {
+            border: 2px dashed rgba(212, 175, 55, 0.3);
+            background-color: rgba(10, 10, 10, 0.4);
+            padding: 40px;
+            max-width: 800px;
+            width: 90%;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+
+        .registrum-container h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .registrum-section {
+            margin-bottom: 25px;
+        }
+
+        .registrum-section .titel-link {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .registrum-section p {
+            color: #b5b5b5;
+            text-align: justify;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .registrum-footer {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #444;
+            font-size: 0.8rem;
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        /* FOOTER & BILD */
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .footer-bild-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .footer-bild-wrapper img {
+            width: 300px;
+            height: auto;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html">Start</a>
+        <a href="archiv.html">Archivarium</a>
+        <a href="presse.html" style="color: #fff; border-bottom: 1px solid #d4af37;">Presse</a>
+        <a href="register.html">Register</a>
+        <a href="liste.html">Liste</a>
+    </nav>
+
+    <!-- OBERER KASTEN (GOLDENER DOPPELRAHMEN) -->
+    <div class="verlautbarung-container">
+        <h1>OFFIZIELLE</h1>
+        <div class="haupt-titel">VERLAUTBARUNG</div>
+        <div class="sub-titel">des autoren-konsortiums vog±³hub</div>
+        
+        <div class="ort-datum">
+            Spruchort: <span>Karlsruhe</span> | Datum: <span>12. März 1989</span>
+        </div>
+
+        <p>
+            Das Autoren-Konsortium gibt hiermit die Freigabe des historischen Aktenbestandes bekannt. 
+            Sämtliche Dokumente und geheime Berichte wurden digitalisiert und stehen im Archivarium für die 
+            Nachwelt zur sicheren Einsicht bereit. Die Unantastbarkeit des Bundes bleibt gewahrt.
+        </p>
+
+        <div class="annum-wrapper">
+            <div class="annum-box">
+                <div class="jahr">ANNUM 1715</div>
+                <div class="label">Curiose Gazetten</div>
+            </div>
+            <div class="annum-box">
+                <div class="jahr">ANNUM 2054</div>
+                <div class="label">Das Manifest der Freiheit</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRENNTEXT ZWISCHEN DEN KÄSTEN -->
+    <div class="trenn-text">
+        <div class="latein-sub">Ex Actis Consortium – Annum 1989</div>
+        <div class="latein-haupt">"QUOD NON EST IN ACTIS, NON EST IN MUNDO. SILENTIUM EST AURUM."</div>
+    </div>
+
+    <!-- UNTERER KASTEN (GESTRICHELTER RAHMEN) -->
+    <div class="registrum-container">
+        <h2>◆ REGISTRUM DEVISE: EXPLICATIO</h2>
+        
+        <div class="registrum-section">
+            <div class="titel-link">[QUOD NON EST IN ACTIS, NON EST IN MUNDO]</div>
+            <p>
+                In den Annalen des Konsortiums besagt dieses eherne Gesetz: Was nicht in unseren geheimen 
+                Akten verzeichnet steht, das existiert nicht in dieser Welt. Nur das geschriebene Wort gebiert 
+                die Realität.
+            </p>
+        </div>
+
+        <div class="registrum-section">
+            <div class="titel-link">[SILENTIUM EST AURUM]</div>
+            <p>
+                Das Schweigen ist unser wertvollster Schatz. Wer die Wahrheit hinter den Zeilen ergründet, ist 
+                an das unbrüchige Siegel der Verschwiegenheit gebunden, auf dass die schwebenden 

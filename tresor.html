@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Schutz vor Suchmaschinen -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Schatzkammer & Archiv | Autoren-Multiversum</title>
+    <style>
+        :root {
+            --bg-darkroom: #EAEFEF;
+            --card-dark: #F7FAFA;
+            --primary-sage: #2C6A72;
+            --accent-terracotta: #3D5A6C;
+            --cream-grey: #182329;
+            --line-muted: #BDCBD0;
+            --btn-gradient: linear-gradient(135deg, #445E6A 0%, #1A3F49 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-darkroom);
+            color: var(--cream-grey);
+            line-height: 1.7;
+        }
+
+        .network-container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0 35px 0;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--primary-sage), transparent);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--cream-grey);
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            font-weight: 700;
+            color: var(--primary-sage);
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: var(--accent-terracotta);
+            margin-top: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .intro-section {
+            background: rgba(44, 106, 114, 0.05);
+            border-left: 4px solid var(--primary-sage);
+            padding: 20px 30px;
+            margin: 35px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1rem;
+        }
+
+        .portal-card {
+            background: rgba(247, 250, 250, 0.85);
+            border: 1px solid var(--line-muted);
+            border-top: 4px solid var(--primary-sage);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 20px rgba(24, 35, 41, 0.06);
+        }
+
+        h2 {
+            color: var(--primary-sage);
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line-muted);
+        }
+
+        .embed-wrapper {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            margin-top: 20px;
+            border: 1px solid var(--line-muted);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .embed-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            color: #FFFFFF;
+            font-weight: bold;
+            text-align: center;
+            background: var(--btn-gradient);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-sage);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--cream-grey);
+            font-size: 0.85rem;
+            opacity: 0.7;
+            border-top: 1px solid var(--line-muted);
+            padding-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="network-container">
+    <a href="index.html" class="back-link">&larr; Zurück zur Startseite</a>
+
+    <header>
+        <h1>Autoren<span>Schatzkammer</span></h1>
+        <div class="tagline">Geschützter Wissensspeicher &bull; Nur für verifizierte Mitglieder</div>
+    </header>
+
+    <div class="intro-section">
+        <strong>Willkommen im inneren Kreis:</strong> Alle hier hinterlegten Leitfäden, Präsentationen und Kompendien unterliegen unserer Schweigegarantie. Bitte gib diesen Zugangscode nicht an Dritte weiter.
+    </div>
+
+    <!-- BEREICH 1: DIE NOTEBOOKLM PRÄSENTATION -->
+    <section class="portal-card">
+        <h2>1. Visuelle Einführung: Das Autoren-Multiversum</h2>
+        <p>Blättere direkt hier durch die 11 Folien unseres Ökosystems – vom 7-W-Fokus bis zum Schutz vor dem Trolligatorterrier.</p>
+        
+        <div class="embed-wrapper">
+            <!-- HIER DEINEN GOOGLE-DRIVE-LINK ZUR PRÄSENTATION EINFÜGEN -->
+            <!-- Wichtig: Am Ende des Google-Drive-Links muss "/preview" statt "/view" stehen! -->
+            <iframe src="https://google.com" allow="autoplay"></iframe>
+        </div>
+    </section>
+
+    <!-- BEREICH 2: DAS SPRACHSCHATZ-KOMPENDIUM -->
+    <section class="portal-card" style="border-top-color: var(--accent-terracotta);">
+        <h2>2. Sprachschatz-Kompendium & Handwerks-Leitfaden</h2>
+        <p>Die Wort-Apotheke, Action Beats, historisches Alltagswissen und der 7-W-Handwerks-Check als direktes Nachschlagewerk.</p>
+        
+        <div class="embed-wrapper" style="height: 650px;">
+            <!-- HIER DEINEN GOOGLE-DRIVE-LINK ZUM KOMPENDIUM EINFÜGEN -->
+            <iframe src="https://google.com"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Autoren-Multiversum &bull; Geschützter Bereich (AES-256 verschlüsselt)</p>
+    </footer>
+</div>
+
+</body>
+</html>

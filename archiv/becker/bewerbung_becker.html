@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissio Codex - Autoren-Multiversum</title>
+    <!-- Einbindung der Premium-Schriftarten -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0c1526;       /* Sattes Kosmos-Blau */
+            --accent-gold: #d4af37;        /* Glänzendes Champagner-Gold */
+            --bg-premium: #fcfbfa;         /* Ultra-helles Museums-Weiß */
+            --text-main: #1c1c1c;          /* Sanftes Schwarz */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-premium);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 1. Die echte dunkle Sprachbar */
+        .lang-bar {
+            background-color: var(--primary-dark);
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .lang-bar button {
+            background: none;
+            border: none;
+            color: #a0a5b0;
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-bar button.active, .lang-bar button:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 2. Der neue 3-Säulen-Banner */
+        .header-banner-3pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            height: 180px;
+            position: relative;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .pillar-barock { background-color: #1a0f05; }
+        .pillar-moderne { background-color: #d4af37; }
+        .pillar-hub { background-color: #fcfbfa; }
+
+        .banner-title-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .banner-title-overlay h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            margin: 0;
+            color: #ffffff;
+            mix-blend-mode: difference; 
+            text-transform: uppercase;
+        }
+
+        /* Zurück-Link */
+        .back-link-container {
+            max-width: 900px;
+            margin: 30px auto 0 auto;
+            padding: 0 25px;
+        }
+
+        .back-link {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-gold);
+        }
+
+        /* 3. Weißer Inhalts-Container */
+        .content-container {
+            background-color: #ffffff;
+            max-width: 900px;
+            margin: 15px auto 60px auto;
+            padding: 45px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(12, 21, 38, 0.04);
+            border: 1px solid rgba(12, 21, 38, 0.02);
+        }
+
+        .content-container h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555555;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        /* Edles Formular-Design */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        section {
+            border: 1px solid rgba(12, 21, 38, 0.06);
+            padding: 30px;
+            border-radius: 6px;
+            background-color: #fafbfc;
+        }
+
+        section h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd0d8;
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Datei-Upload Styling */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #ffffff;
+            border: 1px dashed #cbd0d8;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        /* Checkbox-Stile */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            cursor: pointer;
+            accent-color: var(--accent-gold);
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            color: #444444;
+            line-height: 1.4;
+        }
+
+        /* Sende-Button im Nike/Premium-Stil */
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border: 2px solid var(--primary-dark);
+            padding: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: transparent;
+            color: var(--primary-dark);
+        }
+
+        /* Honeypot Spamschutz unsichtbar machen */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 4. Der echte tiefe dunkle Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #b4b9c4;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--accent-gold);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Sprachbar -->
+    <div class="lang-bar">
+        <button class="active">DE</button>
+        <button>EN</button>
+    </div>
+
+    <!-- 2. 3-Säulen-Banner -->
+    <header class="header-banner-3pillars">
+        <div class="pillar-barock"></div>
+        <div class="pillar-moderne"></div>
+        <div class="pillar-hub"></div>
+        <div class="banner-title-overlay">
+            <h1>Res Publica Litteraria</h1>
+        </div>
+    </header>
+
+    <!-- Zurück-Link außerhalb des Containers -->
+    <div class="back-link-container">
+        <a href="archiv.html" class="back-link">← Zurück zum Archiv</a>
+    </div>
+
+    <!-- 3. Weißer Inhalts-Container -->
+    <main class="content-container">
+
+        <h1>Autoren-Multiversum</h1>
+        <p class="subtitle">Werde Teil unserer Gemeinschaft. Fülle einfach das Formular aus.</p>
+
+        <!-- Das Formular mit Netlify-Funktionen und Spamschutz -->
+        <!-- Das Formular mit Netlify-Funktionen und Spamschutz -->
+        <form name="autoren-bewerbung-v1" method="POST" data-netlify="true" netlify-honeypot="vorgarten" enctype="multipart/form-data">
+            
+            <!-- HONEYPOT FELD: Menschen sehen das nicht, Bots füllen es aus und werden geblockt -->
+            <p class="hidden">
+                <label>Bitte dieses Feld leer lassen: <input name="vorgarten"></label>
+            </p>
+
+            <!-- Sektor 1: Bewerbung -->
+            <section>
+                <h2>1. Bewerbung für Autoren</h2>
+                <label for="motivation">Deine Motivation</label>
+                <textarea id="motivation" name="motivation" rows="4" placeholder="Erzähle uns kurz, warum du schreibst..." required></textarea>
+            </section>
+
+            <!-- Sektor 2: Probetext & Details -->
+            <section>
+                <h2>2. Probetext & Auftrag</h2>
+                <label for="wortanzahl">Wie viele Wörter hat dein Text? (Min. 500)</label>
+                <input type="number" id="wortanzahl" name="wortanzahl" min="500" placeholder="z.B. 1200" required>
+
+                <label for="korrektur">Welche Art der Korrektur wünscht du?</label>
+                <select id="korrektur" name="korrektur_art">
+                    <option value="rechtschreibung">Nur Rechtschreibung & Grammatik</option>
+                    <option value="stil">Stilistisches Lektorat (Ausdruck & Fluss)</option>
+                    <option value="komplett">Komplettprüfung (Inhalt & Form)</option>
+                </select>
+
+                <label for="datei">Probetext hochladen (PDF, Word oder Text)</label>
+                <input type="file" id="datei" name="probetext_datei" required>
+            </section>
+
+            <!-- Sektor 3: Antrag -->
+            <section>
+                <h2>3. Offizieller Antrag</h2>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="antrag" name="aufnahme_antrag" required>
+                    <label for="antrag">Ich beantrage hiermit die Aufnahme in das Autoren-Multiversum und bestätige die Richtigkeit meiner Angaben.</label>
+                </div>
+            </section>
+
+            <!-- Sektor 4: Kontakt -->
+            <section>
+                <h2>4. Kontakt & Absenden</h2>
+                <label for="name">Dein Name / Pseudonym</label>
+                <input type="text" id="name" name="name" placeholder="Wie sollen wir dich nennen?" required>
+
+                <label for="email">Deine E-Mail-Adresse</label>
+                <input type="email" id="email" name="email" placeholder="mail@beispiel.de" required>
+
+                <button type="submit">Jetzt Bewerbung absenden</button>
+            </section>
+
+        </form>
+       
+    </main>
+
+    <!-- 4. Tiefer dunkler Footer -->
+    <footer>
+        <p>&copy; 2026 Autoren-Multiversum – Res Publica Litteraria. Alle Rechte vorbehalten.</p>
+    </footer>
+
+</body>
+</html>

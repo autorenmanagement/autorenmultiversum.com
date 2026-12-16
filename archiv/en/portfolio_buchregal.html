@@ -1,0 +1,668 @@
+<!DOCTYPE html> 
+<html lang="de"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, 
+initial-scale=1.0"> 
+<title>VOG±³ HUB Autoren-Multiversum</title> 
+<!-- GOOGLE FONTS & FONT AWESOME (Icons) --> 
+<link rel="preconnect" href="https://googleapis.com"> 
+<link rel="preconnect" href="https://gstatic.com" 
+crossorigin> 
+<link 
+href="https://googleapis.com/css2?family=Inter:wght@
+400;600&family=Orbitron:wght@700;900&display=swa
+p" rel="stylesheet"> 
+<link rel="stylesheet" href="https://cloudflare.com"> 
+<style> 
+/* 1. VARIABLEN FÜR DEN DARK MODE 
+(Gemütliches, edles Holz/Cyber-Dunkel) */ 
+:root { --hintergrund: #0b0c10; --karten-bg: #131722; --text-hell: #ffffff; --text-grau: #9ca3af; --gold-effekt: #c5a059; --nav-bg: rgba(11, 12, 16, 0.85); --karten-schatten: rgba(197, 160, 89, 0.1); 
+} 
+/* 2. VARIABLEN FÜR DEN LIGHT MODE */ 
+[data-theme="light"] { 
+--hintergrund: #f4f4f7; --karten-bg: #ffffff; --text-hell: #1d1d1f; --text-grau: #68686e; --gold-effekt: #aa7c11; --nav-bg: rgba(244, 244, 247, 0.85); --karten-schatten: rgba(0, 0, 0, 0.05); 
+} 
+/* BASIS-STYLING */ 
+* { 
+margin: 0; 
+padding: 0; 
+box-sizing: border-box; 
+transition: background 0.4s, color 0.4s, border-color 
+0.4s, box-shadow 0.4s; 
+} 
+body { 
+background-color: var(--hintergrund); 
+color: var(--text-hell); 
+font-family: 'Inter', sans-serif; 
+padding: 0 20px 80px 20px; 
+max-width: 1200px; 
+margin: 0 auto; 
+} 
+h1, h2, h3 { 
+font-family: 'Orbitron', sans-serif; 
+} 
+/* STICKY NAVIGATION WITH TOGGLE */ 
+nav { 
+position: sticky; 
+top: 0; 
+background: var(--nav-bg); 
+backdrop-filter: blur(15px); 
+border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+padding: 20px; 
+display: flex; 
+justify-content: space-between; 
+align-items: center; 
+z-index: 1000; 
+margin-bottom: 40px; 
+} 
+.nav-links a { 
+color: var(--text-grau); 
+text-decoration: none; 
+font-weight: 700; 
+margin-right: 20px; 
+} 
+.nav-links a:hover { 
+color: var(--gold-effekt); 
+} 
+.theme-toggle-btn { 
+background: transparent; 
+border: 2px solid var(--gold-effekt); 
+color: var(--gold-effekt); 
+padding: 8px 16px; 
+border-radius: 20px; 
+cursor: pointer; 
+font-family: 'Orbitron', sans-serif; 
+font-weight: 700; 
+font-size: 0.8rem; 
+display: flex; 
+align-items: center; 
+gap: 8px; 
+} 
+.theme-toggle-btn:hover { 
+background: var(--gold-effekt); 
+color: var(--hintergrund); 
+box-shadow: 0 0 10px var(--gold-effekt); 
+} 
+/* HEADER */ 
+.main-title { text-align: center; font-size: 3rem; 
+margin-bottom: 10px; } 
+.subtitle { text-align: center; color: var(--text-grau); 
+margin-bottom: 50px; } 
+/* GENRE REGALE */ 
+.genre-titel { 
+font-size: 1.8rem; 
+margin: 50px 0 25px 0; 
+padding-bottom: 10px; 
+border-bottom: 2px solid var(--gold-effekt); 
+} 
+/* BENTO-GRID NETZWERK */ 
+.bento-netzwerk { 
+display: grid; 
+grid-template-columns: repeat(3, 1fr); 
+gap: 25px; 
+} 
+/* DIE BUCH-KACHELN MIT 3D-EFFEKT & 
+HINTERGRUND-BILD-BEREITSCHAFT */ 
+.buch-kachel { 
+background-color: var(--karten-bg); 
+background-size: cover; 
+background-position: center; 
+border: 1px solid rgba(255, 255, 255, 0.05); 
+border-radius: 20px; 
+padding: 30px; 
+display: flex; 
+flex-direction: column; 
+justify-content: flex-end; 
+min-height: 280px; 
+position: relative; 
+overflow: hidden; 
+box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+/* 3D-Effekt */ 
+transform-style: preserve-3d; 
+transform: perspective(1000px); 
+} 
+/* Dunkler Schleier über dem Hintergrundbild, damit 
+man den Text IMMER perfekt lesen kann */ 
+.buch-kachel::before { 
+content: ''; 
+position: absolute; 
+top: 0; left: 0; right: 0; bottom: 0; 
+background: linear-gradient(to top, rgba(0,0,0,0.85) 
+40%, rgba(0,0,0,0.2) 100%); 
+z-index: 1; 
+transition: opacity 0.4s; 
+} 
+[data-theme="light"] .buch-kachel::before { 
+background: linear-gradient(to top, 
+rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.4) 
+100%); 
+} 
+.buch-kachel:hover { 
+transform: perspective(1000px) rotateX(6deg) 
+rotateY(-6deg) translateY(-5px); 
+box-shadow: 0 15px 35px var(--karten-schatten), 0 
+20px 40px rgba(0,0,0,0.4); 
+border-color: var(--gold-effekt); 
+} 
+/* Text-Inhalt über den Schleier heben */ 
+.kachel-inhalt { 
+position: relative; 
+z-index: 2; 
+transform: translateZ(30px); 
+} 
+.buch-kachel h3 { font-size: 1.3rem; margin-bottom: 
+8px; color: var(--text-hell); } 
+.buch-kachel p { color: var(--text-grau); font-size: 
+0.95rem; line-height: 1.4; } 
+/* Sprach-Markierungen */ 
+.sprach-tag { 
+position: absolute; 
+top: 15px; right: 15px; 
+background: rgba(197, 160, 89, 0.15); 
+border: 1px solid var(--gold-effekt); 
+color: var(--gold-effekt); 
+padding: 4px 8px; border-radius: 6px; 
+font-size: 0.75rem; font-weight: bold; 
+z-index: 3; transform: translateZ(25px); 
+} 
+/* BENTO FORMATE */ 
+.hauptwerk { grid-column: span 2; grid-row: span 2; 
+min-height: 585px; } 
+.hauptwerk h3 { font-size: 2rem; } 
+.breites-werk { grid-column: span 2; } 
+@media (max-width: 900px) { 
+.bento-netzwerk { grid-template-columns: 1fr; } 
+.hauptwerk, .breites-werk { grid-column: span 1; 
+grid-row: span 1; min-height: 280px; } 
+} 
+</style> 
+</head> 
+<body> 
+<nav> 
+<div class="nav-links"> 
+<a href="#">VOG±³ HUB</a> 
+</div> 
+<button class="theme-toggle-btn" id="themeToggle"> 
+<i class="fa-solid fa-moon"></i> <span 
+id="toggleText">Light Mode</span> 
+</button> 
+</nav> 
+
+<h1 class="main-title">Autoren-Multiversum</h1>
+<p class="subtitle">Über 40 literarische Projekte und Visionen</p>
+
+<!-- DIE FILTER-KNÖPFE (Nutzen exakt dein vorhandenes Design) -->
+<div class="controls" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 40px;">
+    <button class="theme-toggle-btn" onclick="filterGenre('Alle')">Alle Genres</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Fiction')">Fiction & Sagas</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Medizin')">Medizin & Schicksale</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Kritik')">Systemkritik</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Komödie')">Komödien</button>
+</div>
+
+<!-- DAS GENERIERTE BENTO-NETZWERK -->
+<!-- Hier drin baut das Skript die Kacheln jetzt völlig automatisch auf! -->
+<div class="bento-netzwerk" id="libraryGrid">
+    <!-- Die Kacheln entstehen automatisch -->
+</div>
+
+<h1 class="main-title">Autoren-Multiversum</h1> 
+<p class="subtitle">Über 40 literarische Projekte und 
+Visionen</p> 
+<!-- 1. FICTION, MÄRCHEN & SAGAS --> 
+<div class="genre-titel">
+🌲
+ Fiction, Märchen & 
+Sagas</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel hauptwerk" 
+style="background-image: url('hambach.webp');"> 
+<div class="kachel-inhalt"> 
+<h3>Der geheime Frieden von Hambach</h3> 
+<p>Ein magisches Natur-Märchen, das die Kämpfer für 
+den Naturschutz und die visionäre Rettung des Waldes 
+würdigt.</p> 
+</div> 
+</div> 
+<div class="buch-kachel" style="background-image: 
+url('moosgasse.webp');"> 
+<span class="sprach-tag">DE | PL | USA</span> 
+<div class="kachel-inhalt"> 
+<h3>Moosgasse</h3> 
+<p>Ein poetisches Märchen über die geheimnisvollen 
+Wassergeister im Durlacher Delta.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Falscher Bahnhof</h3> 
+<p>Eine literarische Hommage an Alice im 
+Wunderland. Gesellschaftskritischer Roman über den 
+Burnout eines Geschäftsmanns.</p> 
+</div> 
+</div> 
+<div class="buch-kachel breites-werk"> 
+<span class="sprach-tag">DE | PL | USA</span> 
+<div class="kachel-inhalt"> 
+<h3>Das Dutzend der Stille</h3> 
+<p>Ein herzerwärmendes Märchen über drei Hunde 
+auf einer abenteuerlichen Reise in Begleitung von 
+Wichteln.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Turnberg</h3> 
+<p>Eine historische Heimatsaga über die „Lex 
+Durlachia Residenz“ im geschichtsträchtigen 
+Baden.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Geisterallee / -kiste / -plan</h3> 
+<p>Eine schaurig-schöne Geisterserie über berühmte 
+badische Persönlichkeiten in der Region Durlach.</p> 
+</div> 
+</div> 
+<div class="buch-kachel breites-werk"> 
+<div class="kachel-inhalt"> 
+<h3>Refugium Au am Rhein mit Karl Wilhelm</h3> 
+<p>Ein faszinierender Roman über den visionären 
+Umbau einer Stadt, geleitet durch den Geist ihres 
+historischen Schöpfers.</p> 
+</div> 
+</div> 
+</div> 
+<!-- 2. MEDIZINISCHE SCHICKSALE --> 
+<div class="genre-titel">
+🩺
+ Medizinische Schicksale & 
+Unbeugsame Tapferkeit</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel breites-werk"> 
+<div class="kachel-inhalt"> 
+<h3>Das Skelett mit Muskeln</h3> 
+<p>Die bewegende Geschichte einer Kämpferin, die 18 
+Operationen überstand. Ein Roman über das reine 
+Überleben.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>VHP Narkose – Grimm & Modern</h3> 
+<p>Ein tiefgründiger Roman über die Schattenseiten 
+und Abgründe einer vermeintlichen medizinischen 
+Hilfestellung.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Medikus Narkose</h3> 
+<p>Ein aufrüttelndes Drama über eine folgenschwere 
+Fehldiagnose mit fatalen Nachteilen für den 
+Patienten.</p> 
+</div> 
+</div> 
+<div class="buch-kachel breites-werk"> 
+<div class="kachel-inhalt"> 
+<h3>Lastenzinsen-Claud</h3> 
+<p>Ein ergreifender Roman über eine schwerkranke 
+Frau, die sich für drei parasitäre Menschen im Umfeld 
+aufopfert.</p> 
+</div> 
+</div> 
+</div> 
+<!-- 3. HOMO SAPIENS --> 
+<div class="genre-titel">
+🧠
+ Homo Sapiens & Das 
+Bewusstsein</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel hauptwerk"> 
+<div class="kachel-inhalt"> 
+<h3>Phönix im Gehirn</h3> 
+<p>Ein Roman über das Phänomen der Wiedergeburt 
+im Geiste nach einer schweren Vergiftung und einer 
+genialen Gehirnregeneration.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Inspiration</h3> 
+<p>Ein literarischer Diskurs über die menschliche 
+Kreativität: Entstehen Erfolge durch fremde Mächte 
+oder eigenes Talent?</p> 
+</div> 
+</div> 
+</div> 
+<!-- 4. GESELLSCHAFTSKRITIK --> 
+<div class="genre-titel">
+⚖
+ Gesellschafts- & 
+Systemkritik</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel breites-werk"> 
+<div class="kachel-inhalt"> 
+<h3>Kalter Herd & Ausgetragen (Zweiteiler)</h3> 
+<p>Band 1 erzählt von einem bitteren Verrat an den 
+Eltern in Armut. Band 2 widmet sich der unerbittlichen 
+Rache.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Profit mit Tragödien</h3> 
+<p>Ein dystopischer Kriminalroman: Nach dem 
+KI-Suizid ihres Kindes ergaunern skrupellose Eltern 
+ungestraft ein Vermögen.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Das Vorurteil des Adlers</h3> 
+<p>Ein tiefgründiger Roman über die unmittelbaren, 
+psychologischen und sozialen Folgen der 
+Migration.</p> 
+</div> 
+</div> 
+<div class="buch-kachel breites-werk"> 
+<div class="kachel-inhalt"> 
+<h3>Zuschauer gegen Goliath</h3> 
+<p>Ein aufrüttelnder System-Protest der Bürger gegen 
+das mächtige ARD-ZDF-GEZ-Komplott.</p> 
+</div> 
+</div> 
+</div> 
+<!-- 5. KOMÖDIEN --> 
+<div class="genre-titel">
+🎭
+ Komödien & 
+Theaterstücke</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Lovecube</h3> 
+<p>Eine moderne Beziehungskomödie über eine Affäre 
+im KI-Chat und einen rasend eifersüchtigen 
+Ehemann.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Der Kaufrausch-Code</h3> 
+<p>Eine furiose Komödie über zwei Schriftsteller, die 
+eine künstliche Intelligenz in den Wahnsinn 
+treiben.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Mühltonne</h3> 
+<p>Eine humorvolle Komödie über einen 
+eskalierenden Nachbarschaftsstreit rund um 
+weggeworfene Dinge.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Tagesmutter</h3> 
+<p>Ein turbulentes Stück über das Verliebtsein, 
+Verlogensein und das Vergeben.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Tribunal</h3> 
+<p>Ein skurriler Wortwechsel mit einer leuchtenden 
+Birne im nächtlichen Garten.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Fredro</h3> 
+<p>Eine klassische Komödie auf der Basis der Stücke 
+des polnischen Dramatikers Aleksander Fredro.</p> 
+</div> 
+</div> 
+</div> 
+<!-- 6. ZUKÜNFTIGE PROJEKTE --> 
+<div class="genre-titel">
+🚀
+ In Planung / Zukünftige 
+Projekte</div> 
+<div class="bento-netzwerk"> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>RB-Schatzkiste (A, B & C)</h3> 
+<p>Eine liebevoll gestaltete Sammlung eigener 
+Kindermärchen.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Die goldene Hautlinie</h3> 
+<p>Ein ästhetischer, erotischer Roman, kunstvoll 
+verwoben mit Texten im Stile Shakespeares.</p> 
+</div> 
+</div> 
+<div class="buch-kachel"> 
+<div class="kachel-inhalt"> 
+<h3>Liberta (Projekt Vivarium Novum)</h3> 
+<p>Ein visionärer Roman über eine völlig neue Ära für 
+die Zoos dieser Welt inmitten der Savanne.</p> 
+</div> 
+</div> 
+<!-- 7. KONTAKTFORMULAR MIT 
+GOLDENEM DESIGN --> 
+<div class="genre-titel">
+✉
+ Projekt starten & 
+Kontakt</div> 
+<div class="kontakt-container"> 
+<!-- WICHTIG: Tausche auch hier "DEINE_FORM_ID" 
+gegen deine Formspree-ID aus --> 
+<form action="https://formspree.io" method="POST" 
+class="kontakt-formular"> 
+<div class="form-gruppe"> 
+<label for="name">Dein Name</label> 
+<input type="text" name="name" id="name" 
+class="gold-input" placeholder="Z. B. Max 
+Mustermann" required> 
+</div> 
+<div class="form-gruppe"> 
+<label for="email">Deine E-Mail</label> 
+<input type="email" name="_replyto" id="email" 
+class="gold-input" placeholder="name@beispiel.de" 
+required> 
+</div> 
+<div class="form-gruppe"> 
+<label for="nachricht">Deine Nachricht</label> 
+<textarea name="message" id="nachricht" 
+class="gold-input" placeholder="Wie kann ich dir 
+helfen?" required></textarea> 
+</div> 
+<button type="submit" class="gold-btn">Nachricht 
+senden</button> 
+</form> 
+</div> 
+<!-- HIER ERGÄNZEN WIR DAS CSS FÜR DAS 
+FORMULAR (Kommt in den <style>-Bereich oben oder 
+einfach hierhin) --> 
+<style> 
+.kontakt-container { 
+display: flex; 
+justify-content: center; 
+margin-top: 30px; 
+margin-bottom: 40px; 
+} 
+.kontakt-formular { 
+max-width: 600px; 
+width: 100%; 
+background-color: var(--karten-bg); 
+/* DEINE ENTSCHEIDENDE GOLDENE LINIE UMS 
+FORMULAR: */ 
+border: 2px solid var(--gold-effekt); 
+padding: 40px; 
+border-radius: 20px; 
+box-shadow: 0 15px 35px var(--karten-schatten); 
+} 
+.form-gruppe { 
+margin-bottom: 25px; 
+display: flex; 
+flex-direction: column; 
+gap: 8px; 
+} 
+.form-gruppe label { 
+font-size: 0.85rem; 
+text-transform: uppercase; 
+letter-spacing: 1px; 
+font-weight: 600; 
+color: var(--text-grau); 
+} 
+.gold-input { 
+width: 100%; 
+background: rgba(0, 0, 0, 0.2); 
+border: 1px solid rgba(255, 255, 255, 0.1); 
+padding: 14px 20px; 
+border-radius: 12px; 
+color: var(--text-hell); 
+font-size: 1rem; 
+font-family: inherit; 
+transition: border-color 0.3s, box-shadow 0.3s; 
+} 
+[data-theme="light"] .gold-input { 
+background: rgba(0, 0, 0, 0.03); 
+border: 1px solid rgba(0, 0, 0, 0.1); 
+} 
+/* Beim Hineinklicken leuchtet der Rahmen golden */ 
+.gold-input:focus { 
+outline: none; 
+border-color: var(--gold-effekt); 
+box-shadow: 0 0 10px var(--karten-schatten); 
+} 
+textarea.gold-input { 
+min-height: 150px; 
+resize: vertical; 
+} 
+/* DER GOLDENE SENDE-BUTTON */ 
+.gold-btn { 
+display: block; 
+width: 100%; 
+background: transparent; 
+color: var(--gold-effekt); 
+border: 2px solid var(--gold-effekt); 
+padding: 14px 24px; 
+border-radius: 12px; 
+font-family: 'Orbitron', sans-serif; 
+font-weight: 700; 
+cursor: pointer; 
+letter-spacing: 1px; 
+transition: background 0.3s, color 0.3s, box-shadow 
+0.3s; 
+} 
+.gold-btn:hover { 
+background: var(--gold-effekt); 
+color: var(--hintergrund); 
+box-shadow: 0 0 15px var(--gold-effekt); 
+} 
+</style> 
+</div> 
+<!-- HIER FOLGT DIE SCHLUSS-LOGIK (SKRIPT & 
+SCHLIESSENDE TAGS) --> 
+<script> 
+const toggleBtn = 
+document.getElementById('themeToggle'); 
+const toggleIcon = toggleBtn.querySelector('i'); 
+const toggleText = 
+document.getElementById('toggleText'); 
+toggleBtn.addEventListener('click', () => { 
+const currentTheme = 
+document.documentElement.getAttribute('data-theme'); 
+if (currentTheme === 'light') { 
+document.documentElement.removeAttribute('data-the
+me'); 
+toggleIcon.className = 'fa-solid fa-moon'; 
+toggleText.innerText = 'Light Mode'; 
+} else { 
+document.documentElement.setAttribute('data-theme', 
+'light'); 
+toggleIcon.className = 'fa-solid fa-sun'; 
+toggleText.innerText = 'Dark Mode'; 
+} 
+}); 
+</script> 
+<script>
+    // DEINE DIGITALE BUCHDATENBANK (Ich habe hier deine echten Buchtitel eingetragen!)
+    const books = [
+        { id: "hambach", titel: "Der geheime Frieden von Hambach", genre: "Fiction", text: "Ein magisches Natur-Märchen, das die Kämpfer für den Naturschutz und die visionäre Rettung des Waldes würdigt.", bild: "hambach.webp", format: "hauptwerk", sprachen: "" },
+        { id: "moosgasse", titel: "Moosgasse", genre: "Fiction", text: "Ein poetisches Märchen über die geheimnisvollen Wassergeister im Durlacher Delta.", bild: "moosgasse.webp", format: "", sprachen: "DE | PL | USA" },
+        { id: "bahnhof", titel: "Falscher Bahnhof", genre: "Fiction", text: "Eine literarische Hommage an Alice im Wunderland. Gesellschaftskritischer Roman über den Burnout eines Geschäftsmanns.", bild: "", format: "", sprachen: "" },
+        { id: "dutzend", titel: "Das Dutzend der Stille", genre: "Fiction", text: "Ein herzerwärmendes Märchen über drei Hunde auf einer abenteuerlichen Reise in Begleitung von Wichteln.", bild: "", format: "breites-werk", sprachen: "DE | PL | USA" },
+        { id: "turnberg", titel: "Turnberg", genre: "Fiction", text: "Eine historische Heimatsaga über die „Lex Durlachia Residenz\" im geschichtsträchtigen Baden.", bild: "", format: "", sprachen: "" },
+        { id: "skelett", titel: "Das Skelett mit Muskeln", genre: "Medizin", text: "Die bewegende Geschichte einer Kämpferin, die 18 Operationen überstand. Ein Roman über das reine Überleben.", bild: "", format: "breites-werk", sprachen: "" },
+        { id: "narkose", titel: "VHP Narkose Grimm & Modern", genre: "Medizin", text: "Ein tiefgründiger Roman über die Schattenseiten und Abgründe einer vermeintlichen medizinischen Hilfestellung.", bild: "", format: "", sprachen: "" },
+        { id: "medikus", titel: "Medikus Narkose", genre: "Medizin", text: "Ein aufrüttelndes Drama über eine folgenschwere Fehldiagnose mit fatalen Nachteilen für den Patienten.", bild: "", format: "", sprachen: "" },
+        { id: "phoenix", titel: "Phönix im Gehirn", genre: "Fiction", text: "Ein Roman über das Phänomen der Wiedergeburt im Geiste nach einer schweren Vergiftung und einer genialen Gehirnregeneration.", bild: "", format: "hauptwerk", sprachen: "" },
+        { id: "herd", titel: "Kalter Herd & Ausgetragen (Zweiteiler)", genre: "Kritik", text: "Band 1 erzählt von einem bitteren Verrat an den Eltern in Armut. Band 2 widmet sich der unerbittlichen Rache.", bild: "", format: "breites-werk", sprachen: "" },
+        { id: "lovecube", titel: "Lovecube", genre: "Komödie", text: "Eine moderne Beziehungskomödie über eine Affäre im KI-Chat und einen rasend eifersüchtigen Ehemann.", bild: "", format: "", sprachen: "" }
+    ];
+
+    // Funktion: Baut die wunderschönen 3D-Kacheln dynamisch zusammen
+    function displayBooks(booksToRender) {
+        const grid = document.getElementById('libraryGrid');
+        grid.innerHTML = ""; // Altes Raster leeren
+
+        booksToRender.forEach(book => {
+            let sprachTagHTML = book.sprachen ? `<span class="sprach-tag">${book.sprachen}</span>` : '';
+            let styleHTML = book.bild ? `style="background-image: url('${book.bild}');"` : '';
+
+            const kachelHTML = `
+                <div class="buch-kachel ${book.format}" ${styleHTML}>
+                    ${sprachTagHTML}
+                    <div class="kachel-inhalt">
+                        <h3>${book.titel}</h3>
+                        <p id="desc-book-${book.id}">${book.text}</p>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += kachelHTML;
+        });
+    }
+
+    // Funktion: Filtern nach Genre
+    function filterGenre(genre) {
+        if (genre === 'Alle') {
+            displayBooks(books);
+        } else {
+            const gefiltert = books.filter(b => b.genre === genre);
+            displayBooks(gefiltert);
+        }
+    }
+
+    // Beim ersten Start alle Bücher laden
+    displayBooks(books);
+
+    // --- DEIN THEME TOGGLE (Dunkel/Hell) ---
+    const toggleBtn = document.getElementById('themeToggle');
+    if (toggleBtn) {
+        const toggleIcon = toggleBtn.querySelector('i');
+        const toggleText = document.getElementById('toggleText');
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                if(toggleIcon) toggleIcon.className = 'fa-solid fa-moon';
+                if(toggleText) toggleText.innerText = 'Light Mode';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                if(toggleIcon) toggleIcon.className = 'fa-solid fa-sun';
+                if(toggleText) toggleText.innerText = 'Dark Mode';
+            }
+        });
+    }
+</script>
+
+</body> 
+</html> 

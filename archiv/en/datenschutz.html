@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung | VOG ±3 HUB Autoren-Multiversum</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+   <style>
+    :root {
+        --bg-gradient: radial-gradient(circle at 50% 50%, #e6cb7b 0%, #d9bc66 60%, #bfa14b 100%);
+        --card-dark: #0f172a;
+        --text-light: #ffffff;
+        --text-muted: #cbd5e1;
+        --gold-accent: #d4af37;
+        --gold-border: rgba(212, 175, 55, 0.4);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.8;
+        color: var(--text-muted);
+        background: var(--bg-gradient);
+        background-attachment: fixed;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+    /* --- SPRACHBAR --- */
+  .lang-bar {
+    background: rgba(15, 23, 42, 0.95);
+    padding: 12px 40px; /* 40px rechts sorgt dafür, dass die Knöpfe nicht am Rand kleben */
+    text-align: right;
+    border-bottom: 1px solid var(--gold-border);
+    position: fixed;
+    top: 0;
+    left: 0;      /* NEU: Zwingt die Leiste, ganz links zu starten */
+    width: 100%;  /* NEU: Zwingt die Leiste, exakt über die gesamte Bildschirmbreite zu gehen */
+    z-index: 1001;
+    box-sizing: border-box; /* Wichtig, damit das Padding die Leiste nicht sprengt */
+}
+    .lang-bar button {
+        background: none;
+        border: none;
+        color: #a0a5b0;
+        cursor: pointer;
+        margin-left: 20px;
+        font-size: 0.9rem;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .lang-bar button.active, .lang-bar button:hover {
+        color: var(--gold-accent);
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+
+    /* KORREKTUR: Erhöhter oberer Rand (140px), damit nichts unter dem fixierten Menü verschwindet */
+    .container {
+        max-width: 900px;
+        margin: 140px auto 60px auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed;
+        top: 45px; /* Platz für Sprachleiste */
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 15px 0;
+        text-align: center;
+        z-index: 1000;
+        border-bottom: 1px solid var(--gold-border);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+    
+    nav a, .dropdown-toggle {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    nav a:hover, .dropdown:hover .dropdown-toggle {
+        color: var(--gold-accent);
+    }
+    
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(15, 23, 42, 0.98);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid var(--gold-border);
+        padding: 8px 0;
+    }
+    
+    .dropdown-content a {
+        color: var(--text-muted);
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.75rem;
+        font-family: 'Poppins', sans-serif;
+        text-transform: none;
+        letter-spacing: 0.5px;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: var(--gold-accent);
+    }
+    
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* KORREKTUR: Überschriften farblich auf das edle Gold-Thema angepasst */
+    h1 {
+        font-family: 'Cinzel', serif;
+        font-size: 2.2rem;
+        color: var(--card-dark); /* Hebt sich perfekt vom goldenen Hintergrund ab */
+        text-align: center;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.5rem;
+        color: var(--card-dark); /* Hebt sich perfekt vom goldenen Hintergrund ab */
+        margin: 40px 0 20px 0;
+        border-bottom: 2px solid var(--gold-border);
+        padding-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.1rem;
+        color: var(--gold-accent);
+        margin: 0 0 15px 0;
+        letter-spacing: 1px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        color: var(--text-light);
+    }
+
+    p strong {
+        color: var(--gold-accent);
+    }
+
+    /* KORREKTUR: Zwingt alle losen Textabschnitte im Container automatisch in die Boxenform, falls kein .legal-box DIV im HTML genutzt wurde */
+    .container > p, .container > h2, .container > h3 {
+        background: var(--card-dark);
+        border: 1px solid var(--gold-border);
+        border-radius: 6px;
+        padding: 20px 30px;
+        margin-bottom: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .legal-box {
+        background: var(--card-dark);
+        border: 1px solid var(--gold-border);
+        border-radius: 6px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 1.8rem; }
+        .legal-box { padding: 20px; }
+        .lang-bar { text-align: center; padding: 12px 10px; }
+        .container { margin-top: 140px; }
+    }
+</style>
+
+</head>
+<body>
+ 
+ 
+
+   
+   
+<!-- SPRACHBAR -->
+<div class="lang-bar">
+    <button onclick="changeLanguage('en')" id="btn-en">English</button>
+    <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+    <button onclick="changeLanguage('de')" id="btn-de" class="active">Deutsch</button>
+</div>
+
+<!-- Navigation -->
+<nav>
+
+    <!-- 1. STARTSEITE -->
+    <a href="eleonore_nike_start.html" id="nav-start">Eleonore Nike</a>
+
+    <!-- 2. WER WIR SIND -->
+    <a href="about_as_en.html" style="color: var(--gold-accent);" id="nav-about">Über Uns</a>
+        
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-authors-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+            <a href="anna_mitrowska_start.html" id="nav-author1">Anna Mitrowska</a>
+            <a href="kinderbuch_becker_start.html" id="nav-author2">Helmut R. Becker</a>
+            <a href="autorenverzeichnis.html" id="nav-authorlist">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <a href="katalog.html" id="nav-catalog">Katalog</a>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-kids-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html" id="nav-kid1">Kinderbuch Start</a>
+            <a href="kinderbuch_aufgabe_fragen.html" id="nav-kid2">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html" id="nav-kid3">Lösungen</a>
+            <a href="kinderbuch_geist_auf_bewerung.html" id="nav-kid4">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-extras-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html" id="nav-extra1">Verschlüesseln</a>
+            <a href="presse.html" id="nav-extra2">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-legal-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html" id="nav-legal1">Impressum</a>
+            <a href="datenschutz.html" id="nav-legal2">Privacy</a>
+        </div>
+    </div>
+</nav>
+<div class="content-container">
+
+        <h1 id="main-title">Datenschutzerklärung</h1>
+
+        <section>
+            <div class="legal-box">
+                <h3 id="sec1-title">I. Verschwiegenheit</h3>
+                <p id="sec1-text">Wir bewahren Eure Daten so treu wie ein Beichtgeheimnis.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 id="sec2-title">II. Erfassung von Daten</h3>
+                <p id="sec2-text1">Unsere Neugier auf Eure digitalen Spuren ist überaus bescheiden.</p>
+                <p id="sec2-text2">Elektronische Depeschen (E-Mails) nutzen wir nur, um Euer Anliegen zu bescheiden.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 id="sec3-title">III. Eure Rechte</h3>
+                <p id="sec3-text">Ihr dürft jederzeit Löschung im Feuer der Vergessenheit verlangen.</p>
+            </div>
+
+            <div class="legal-box" style="border-color: rgba(212, 175, 55, 0.6);">
+                <h3 id="sec4-title">IV. Besondere Bestimmungen für Google AdSense</h3>
+                <p id="sec4-text1">Diese Website nutzt Google AdSense, einen Dienst zum Einbinden von Werbeanzeigen der Google Ireland Limited ("Google"). Google AdSense verwendet sogenannte "Cookies" (Textdateien), die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website ermöglichen.</p>
+                <p id="sec4-text2">Die durch den Cookie erzeugten Informationen über Ihre Benutzung dieser Website und Ausrichtung von Werbeformaten werden an einen Server von Google übertragen und dort gespeichert. Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software verhindern.</p>
+            </div>
+             <div class="legal-box" style="border-color: rgba(212, 175, 55, 0.6);">
+                <h3 id="sec4-title">V. Datenschutz-Dekret (Vom Schutze der Geheimnisse)</h3>
+                <p id="sec4-text1">  Der Schutz deiner Daten im Untergrund ist uns wichtig. Diese Seite dient rein informativen Zwecken. Es werden keine persönlichen Daten von Besuchern aktiv gesammelt, es sei denn, du nimmst per E-Mail Kontakt mit uns auf.<br><br>
+            <strong>Server-Log-Files:</strong>
+.</p>
+                <p id="sec4-text2"> Dein Browser sendet automatisch Informationen an den Server (z.B. IP-Adresse, Uhrzeit). Diese Daten sind technisch notwendig, um die Geister-Wiki stabil anzuzeigen, und werden nicht an Dritte weitergegeben.
+                
+            <strong>Deine Rechte:</strong><br>   Du hast jederzeit das Recht auf Auskunft über deine gespeicherten Daten sowie auf Löschung derselben.<br><br>
+            <span class="handschrift" style="margin-bottom: 10px; font-size: 1.3rem;">"Deine Spuren verwehen im Wind."</span>
+
+</p>
+            </div>
+        </section>
+
+
+  </div>
+   
+
+    <script>
+        const translations = {
+            en: {
+                backLink: "← To the Temple Gate",
+                mainTitle: "Privacy Policy",
+                sec1Title: "I. Confidentiality",
+                sec1Text: "We keep your data as faithfully as a confessional secret.",
+                sec2Title: "II. Data Collection",
+                sec2Text1: "Our curiosity about your digital traces is exceedingly modest.",
+                sec2Text2: "We only use electronic despatches (emails) to reply to your inquiry.",
+                sec3Title: "III. Your Rights",
+                sec3Text: "You may demand deletion in the fire of oblivion at any time.",
+                sec4Title: "IV. Special Provisions for Google AdSense",
+                sec4Text1: "This website uses Google AdSense, a service for integrating advertisements from Google Ireland Limited ('Google'). Google AdSense uses so-called 'cookies' (text files) that are stored on your computer and enable an analysis of the use of the website.",
+                sec4Text2: "The information generated by the cookie about your use of this website and the targeting of advertising formats is transmitted to a Google server and stored there. You can prevent the storage of cookies by adjusting your browser software settings accordingly.",
+                footerLink: "← Back to Startpage"
+            },
+            pl: {
+                backLink: "← Do Bramy Świątyni",
+                mainTitle: "Polityka Prywatności",
+                sec1Title: "I. Poufność",
+                sec1Text: "Przechowujemy Twoje dane tak wiernie, jak tajemnicę spowiedzi.",
+                sec2Title: "II. Gromadzenie Danych",
+                sec2Text1: "Nasza ciekawość Waszych cyfrowych śladów jest niezwykle skromna.",
+                sec2Text2: "Elektroniczne depesze (e-maile) wykorzystujemy wyłącznie do udzielenia odpowiedzi na Twoje zapytanie.",
+                sec3Title: "III. Twoje Prawa",
+                sec3Text: "W każdej chwili możesz zażądać usunięcia swoich danych w ogniu zapomnienia.",
+                sec4Title: "IV. Postanowienia szczególne dotyczące Google AdSense",
+                sec4Text1: "Ta strona internetowa korzysta z usługi Google AdSense, służącej do integracji reklam firmy Google Ireland Limited ('Google'). Google AdSense używa tzw. 'cookies' (plików tekstowych), które są zapisywane na Twoim komputerze i umożliwiają analizę korzystania ze strony internetowej.",
+                sec4Text2: "Informacje generowane przez plik cookie na temat korzystania z tej strony oraz ukierunkowania formatów reklamowych są przesyłane na serwer Google i tam przechowywane. Możesz zapobiec zapisywaniu plików cookie poprzez odpowiednie ustawienie oprogramowania przeglądarki.",
+                footerLink: "← Powrót do strony głównej"
+            },
+            de: {
+                backLink: "← Zum Tempeltor",
+                mainTitle: "Datenschutzerklärung",
+                sec1Title: "I. Verschwiegenheit",
+                sec1Text: "Wir bewahren Eure Daten so treu wie ein Beichtgeheimnis.",
+                sec2Title: "II. Erfassung von Daten",
+                sec2Text1: "Unsere Neugier auf Eure digitalen Spuren ist überaus bescheiden.",
+                sec2Text2: "Elektronische Depeschen (E-Mails) nutzen wir nur, um Euer Anliegen zu bescheiden.",
+                sec3Title: "III. Eure Rechte",
+                sec3Text: "Ihr dürft jederzeit Löschung im Feuer der Vergessenheit verlangen.",
+                sec4Title: "IV. Besondere Bestimmungen für Google AdSense",
+                sec4Text1: "Diese Website nutzt Google AdSense, einen Dienst zum Einbinden von Werbeanzeigen der Google Ireland Limited ('Google'). Google AdSense verwendet sogenannte 'Cookies' (Textdateien), die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website ermöglichen.",
+                sec4Text2: "Die durch den Cookie erzeugten Informationen über Ihre Benutzung dieser Website und Ausrichtung von Werbeformaten werden an einen Server von Google übertragen und dort gespeichert. Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software verhindern.",
+                footerLink: "← Zurück zur Startseite"
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-pl').classList.remove('active');
+            document.getElementById('btn-de').classList.remove('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            document.getElementById('back-link').innerText = translations[lang].backLink;
+            document.getElementById('main-title').innerText = translations[lang].mainTitle;
+            document.getElementById('footer-link').innerText = translations[lang].footerLink;
+
+            document.getElementById('sec1-title').innerText = translations[lang].sec1Title;
+            document.getElementById('sec1-text').innerText = translations[lang].sec1Text;
+            
+            document.getElementById('sec2-title').innerText = translations[lang].sec2Title;
+            document.getElementById('sec2-text1').innerText = translations[lang].sec2Text1;
+            document.getElementById('sec2-text2').innerText = translations[lang].sec2Text2;
+
+            document.getElementById('sec3-title').innerText = translations[lang].sec3Title;
+            document.getElementById('sec3-text').innerText = translations[lang].sec3Text;
+
+            document.getElementById('sec4-title').innerText = translations[lang].sec4Title;
+            document.getElementById('sec4-text1').innerText = translations[lang].sec4Text1;
+            document.getElementById('sec4-text2').innerText = translations[lang].sec4Text2;
+        }
+
+        const userLang = navigator.language || navigator.userLanguage;
+        if(userLang.startsWith('de')) { changeLanguage('de'); }
+        else if(userLang.startsWith('pl')) { changeLanguage('pl'); }
+        else { changeLanguage('en'); }
+    </script>
+</body>
+</html>

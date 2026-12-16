@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archiv – Autorenmultiversum Becker & Nike, VOG ±³ HUB</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --card-bg: #121216;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --teal-accent: #2aa198;
+            --text-main: #e6e6e6;
+            --text-muted: #a0a0a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Kopfleiste mit Zurück-Link & Sprachumschalter */
+        .lang-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(10, 10, 12, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+        }
+
+        .back-link:hover {
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            margin-left: 8px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            transition: all 0.25s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: var(--gold);
+            color: #000;
+            background: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Kopfbereich */
+        header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: radial-gradient(circle at top, #1c1a15 0%, var(--bg-dark) 70%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .brand-tag {
+            letter-spacing: 0.45em;
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            color: var(--gold-light);
+            font-weight: normal;
+            letter-spacing: 0.08em;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-style: italic;
+            max-width: 780px;
+            margin: 0 auto 30px;
+        }
+
+        .gold-line {
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+
+        /* Hauptcontainer */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Verlags-Notiz & Personal */
+        .intro-box {
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto 55px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            background: rgba(18, 18, 22, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            padding: 35px 30px;
+        }
+
+        .intro-box strong {
+            color: var(--gold-light);
+        }
+
+        .staff-list {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        /* Abschnittstitel */
+        .section-heading {
+            text-align: center;
+            color: var(--gold-light);
+            font-size: 1.7rem;
+            font-weight: normal;
+            letter-spacing: 0.06em;
+            margin: 10px 0 35px;
+        }
+
+        /* Die 3 Archiv-Kacheln nebeneinander */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .stage-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 6px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .stage-card h2 {
+            color: var(--gold-light);
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .stage-tagline {
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 20px;
+            font-family: sans-serif;
+        }
+
+        .stage-card p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.02rem;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            display: inline-block;
+            text-align: center;
+            padding: 15px 25px;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Manifest */
+        .manifest-section {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 40px 25px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .manifest-section h3 {
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .manifest-section p {
+            max-width: 750px;
+            margin: 0 auto 20px;
+            color: var(--text-main);
+        }
+
+        .languages {
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kopfleiste -->
+    <div class="lang-bar">
+        <a href="../index.html" class="back-link" id="t-back">← Zurück zur Hauptseite</a>
+        <div>
+            <button class="lang-btn active" onclick="setLanguage('de')" id="btn-de">DE</button>
+            <button class="lang-btn" onclick="setLanguage('pl')" id="btn-pl">PL</button>
+            <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+        </div>
+    </div>
+
+    <header>
+        <span class="brand-tag">• MULTIVERSUM ARCHIV •</span>
+        <h1 id="t-main-title">ARCHIV DES AUTORENMULTIVERSUMS</h1>
+        <p class="subtitle" id="t-subtitle">Die erfolgreiche Geschichte des VOG ±³ HUB, von E. Becker &amp; H.R. Becker sowie Eleonore Nike und † Victor Oliver Graph.</p>
+        <div class="gold-line"></div>
+    </header>
+
+    <main class="container">
+        <!-- Verlagsnotiz & Personal -->
+        <section class="intro-box">
+            <p id="t-intro1">
+                <strong>Verlagsnotiz &amp; Chronik:</strong> Nach der Übernahme des Verlages durch <strong>Kai Axon Wissmann</strong> und <strong>Viktor Kian</strong> kam es zur erfolgreichen Fusion mit der <em>Grauen Eminenz</em>, Verleger <strong>† Victor Oliver Graph</strong> (<em>VOG &amp; Becker</em>). Nach dem Rückzug von Becker entstand daraus der <strong>VOG ±³ HUB Autorenmultiversum</strong> – heute, nach dem Tod von Victor Graph und dem Rückzug von <strong>Eleonore Nike</strong> nach England, weitergeführt von <strong>Anna Mitrowska-Varsovia</strong> &amp; <strong>Danielle Krachtpantherbarre</strong>.
+            </p>
+            <div class="staff-list" id="t-staff">
+                <strong>Das prägende Team &amp; Personal dieser Ära:</strong><br>
+                Plot-Designer: <strong>Jacob zu Asia</strong> &bull;
+                Story-Architect: <strong>E. Becker</strong> &bull;
+                Autor: <strong>Helmut Rainer Becker</strong> &bull;
+                Webdesign: <strong>Von der Beek</strong> &bull;
+                Autorin: <strong>Anna Mitrowska</strong> &bull;
+                Übersetzerinnen: <strong>Eleonore Nike</strong> &amp; <strong>Ella Schimanska</strong> &bull;
+                Multiversum Managerin: <strong>Joanna Elisabeth Beck</strong> &bull;
+                Graue Eminenz / Verleger: <strong>&dagger; Victor Oliver Graph</strong> &bull;
+                Co-Autorin: <strong>Savani von Varke</strong>
+            </div>
+        </section>
+
+        <h2 class="section-heading" id="t-worlds-title">Archiv VOG &amp; HUB Edition – Welten &amp; Chroniken</h2>
+
+        <!-- Die 3 Archiv-Kacheln -->
+        <section class="stages-grid">
+            <!-- 1. H.R. Becker -->
+            <div class="stage-card">
+                <div>
+                    <h2 id="t-hrb-title">H.R. Becker</h2>
+                    <div class="stage-tagline" id="t-hrb-tag">Autor, Wegbegleiter &amp; Werke</div>
+                    <p id="t-hrb-desc">
+                        Erzählungen, Projekte und literarische Beiträge von Helmut Rainer Becker im gemeinsamen Kosmos des Autorenmultiversums.
+                    </p>
+                </div>
+                <a href="becker/index.html" class="btn-gold" id="t-hrb-btn">✦ Zu H.R. Becker</a>
+            </div>
+
+            <!-- 2. Eleonore Nike -->
+            <div class="stage-card">
+                <div>
+                    <h2 id="t-en-title">Eleonore Nike</h2>
+                    <div class="stage-tagline" id="t-en-tag">Literatur, Übersetzung &amp; Texte</div>
+                    <p id="t-en-desc">
+                        Eigene Stimmen, poetische Blickwinkel und ausgewählte Schriften von Eleonore Nike im Rahmen unseres Multiversums.
+                    </p>
+                </div>
+                <a href="en/index.html" class="btn-gold" id="t-en-btn">✦ Zu Eleonore Nike</a>
+            </div>
+
+            <!-- 3. VOG ±3 HUB Geschichte -->
+            <div class="stage-card">
+                <div>
+                    <h2 id="t-vog-title">VOG ±³ HUB Geschichte</h2>
+                    <div class="stage-tagline" id="t-vog-tag">Chronik, Hintergründe &amp; Entwicklung</div>
+                    <p id="t-vog-desc">
+                        Die Geschichte, Meilensteine und vernetzten Strukturen hinter dem VOG ±³ HUB übersichtlich dokumentiert.
+                    </p>
+                </div>
+                <a href="kutschen_raetsel.html" class="btn-gold" id="t-vog-btn">✦ Zum VOG ±³ HUB</a>
+            </div>
+        </section>
+
+        <section class="manifest-section">
+            <h3 id="t-man-title">Warum „Multiversum“?</h3>
+            <p id="t-man-desc">
+                Weil eine einzige Perspektive nicht ausreicht, um diese Welt zu begreifen. Alle Werke aus dem Autorenmultiversum stehen für <strong>100% echte, handgeschriebene Literatur</strong> – mit Ecken, Kanten und Haltung.
+            </p>
+            <div class="languages" id="t-langs">Erhältlich auf Deutsch • Polnisch • Englisch</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© Autorenmultiversum – Archiv &amp; Chronik • Joanna Elisabeth Beck</p>
+        <p style="margin-top: 10px;">
+            <a href="../impressum.html" id="t-imp">Impressum</a> |
+            <a href="../datenschutz.html" id="t-dat">Datenschutz</a>
+        </p>
+    </footer>
+    <script>
+        const translations = {
+            de: {
+                back: "← Zurück zur Hauptseite",
+                mainTitle: "ARCHIV DES AUTORENMULTIVERSUMS",
+                subtitle: "Die erfolgreiche Geschichte des VOG ±³ HUB, von E. Becker & H.R. Becker sowie Eleonore Nike und † Victor Oliver Graph.",
+                intro1: "<strong>Verlagsnotiz &amp; Chronik:</strong> Nach der Übernahme des Verlages durch <strong>Kai Axon Wissmann</strong> und <strong>Viktor Kian</strong> kam es zur erfolgreichen Fusion mit der <em>Grauen Eminenz</em>, Verleger <strong>† Victor Oliver Graph</strong> (<em>VOG &amp; Becker</em>). Nach dem Rückzug von Becker entstand daraus der <strong>VOG ±³ HUB Autorenmultiversum</strong> – heute, nach dem Tod von Victor Graph und dem Rückzug von <strong>Eleonore Nike</strong> nach England, weitergeführt von <strong>Anna Mitrowska-Varsovia</strong> &amp; <strong>Danielle Krachtpantherbarre</strong>.",
+                staff: "<strong>Das prägende Team &amp; Personal dieser Ära:</strong><br>Plot-Designer: <strong>Jacob zu Asia</strong> • Story-Architect: <strong>E. Becker</strong> • Autor: <strong>Helmut Rainer Becker</strong> • Webdesign: <strong>Von der Beek</strong> • Autorin: <strong>Anna Mitrowska</strong> • Übersetzerinnen: <strong>Eleonore Nike</strong> &amp; <strong>Ella Schimanska</strong> • Multiversum Managerin: <strong>Joanna Elisabeth Beck</strong> • Graue Eminenz / Verleger: <strong>† Victor Oliver Graph</strong> • Co-Autorin: <strong>Savani von Varke</strong>",
+                worldsTitle: "Archiv VOG &amp; HUB Edition – Welten &amp; Chroniken",
+                hrbTitle: "H.R. Becker",
+                hrbTag: "Autor, Wegbegleiter &amp; Werke",
+                hrbDesc: "Erzählungen, Projekte und literarische Beiträge von Helmut Rainer Becker im gemeinsamen Kosmos des Autorenmultiversums.",
+                hrbBtn: "✦ Zu H.R. Becker",
+                enTitle: "Eleonore Nike",
+                enTag: "Literatur, Übersetzung &amp; Texte",
+                enDesc: "Eigene Stimmen, poetische Blickwinkel und ausgewählte Schriften von Eleonore Nike im Rahmen unseres Multiversums.",
+                enBtn: "✦ Zu Eleonore Nike",
+                vogTitle: "VOG ±³ HUB Geschichte",
+                vogTag: "Chronik, Hintergründe &amp; Entwicklung",
+                vogDesc: "Die Geschichte, Meilensteine und vernetzten Strukturen hinter dem VOG ±³ HUB übersichtlich dokumentiert.",
+                vogBtn: "✦ Zum VOG ±³ HUB",
+                manTitle: "Warum „Multiversum“?",
+                manDesc: "Weil eine einzige Perspektive nicht ausreicht, um diese Welt zu begreifen. Alle Werke aus dem Autorenmultiversum stehen für <strong>100% echte, handgeschriebene Literatur</strong> – mit Ecken, Kanten und Haltung.",
+                langs: "Erhältlich auf Deutsch • Polnisch • Englisch",
+                imp: "Impressum",
+                dat: "Datenschutz"
+            },
+            pl: {
+                back: "← Powrót do strony głównej",
+                mainTitle: "ARCHIWUM AUTORENMULTIVERSUM",
+                subtitle: "Historia sukcesu VOG ±³ HUB, E. Beckera i H.R. Beckera oraz Eleonore Nike i † Victora Olivera Grapha.",
+                intro1: "<strong>Nota wydawnicza i kronika:</strong> Po przejęciu wydawnictwa przez <strong>Kaia Axona Wissmanna</strong> i <strong>Viktora Kiana</strong> doszło do udanej fuzji z <em>Szarą Eminencją</em>, wydawcą <strong>† Victorem Oliverem Graphem</strong> (<em>VOG &amp; Becker</em>). Po wycofaniu się Beckera powstał <strong>VOG ±³ HUB Autorenmultiversum</strong> – dziś, po śmierci Victora Grapha i wyjeździe <strong>Eleonore Nike</strong> do Anglii, prowadzony przez <strong>Annę Mitrowską-Varsovię</strong> i <strong>Danielle Krachtpantherbarre</strong>.",
+                staff: "<strong>Zespół i współpracownicy tej epoki:</strong><br>Plot-Designer: <strong>Jacob zu Asia</strong> • Story-Architect: <strong>E. Becker</strong> • Autor: <strong>Helmut Rainer Becker</strong> • Webdesign: <strong>Von der Beek</strong> • Autorka: <strong>Anna Mitrowska</strong> • Tłumaczki: <strong>Eleonore Nike</strong> i <strong>Ella Schimanska</strong> • Menedżerka Multiversum: <strong>Joanna Elisabeth Beck</strong> • Szara Eminencja / Wydawca: <strong>† Victor Oliver Graph</strong> • Współautorka: <strong>Savani von Varke</strong>",
+                worldsTitle: "Archiwum Edycji VOG &amp; HUB – Światy i Kroniki",
+                hrbTitle: "H.R. Becker",
+                hrbTag: "Autor, towarzysz drogi i dzieła",
+                hrbDesc: "Opowiadania, projekty oraz teksty literackie Helmuta Rainera Beckera we wspólnym kosmosie Autorenmultiversum.",
+                hrbBtn: "✦ Do H.R. Beckera",
+                enTitle: "Eleonore Nike",
+                enTag: "Literatura, przekłady i teksty",
+                enDesc: "Własne głosy, poetyckie spojrzenia oraz wybrane pisma Eleonore Nike w ramach naszego Multiversum.",
+                enBtn: "✦ Do Eleonore Nike",
+                vogTitle: "VOG ±³ HUB Historia",
+                vogTag: "Kronika, tło i rozwój",
+                vogDesc: "Historia, kamienie milowe oraz powiązane struktury stojące za projektem VOG ±³ HUB.",
+                vogBtn: "✦ Do VOG ±³ HUB",
+                manTitle: "Dlaczego „Multiversum“?",
+                manDesc: "Ponieważ jedna perspektywa nie wystarczy, by pojąć ten świat. Wszystkie dzieła z Autorenmultiversum to <strong>w 100% prawdziwa, ręcznie pisana literatura</strong> – z charakterem i pazurem.",
+                langs: "Dostępne po niemiecku • po polsku • po angielsku",
+                imp: "Nota prawna",
+                dat: "Ochrona danych"
+            },
+            en: {
+                back: "← Back to Main Page",
+                mainTitle: "ARCHIVE OF AUTORENMULTIVERSUM",
+                subtitle: "The remarkable history of VOG ±³ HUB, E. Becker & H.R. Becker, as well as Eleonore Nike and † Victor Oliver Graph.",
+                intro1: "<strong>Publishing Note &amp; Chronicle:</strong> Following the takeover of the publishing house by <strong>Kai Axon Wissmann</strong> and <strong>Viktor Kian</strong>, a successful merger took place with the <em>Gray Eminence</em>, publisher <strong>† Victor Oliver Graph</strong> (<em>VOG &amp; Becker</em>). After Becker's withdrawal, this evolved into **VOG ±³ HUB Autorenmultiversum** – today, following Victor Graph's passing and **Eleonore Nike's** move to England, carried forward by **Anna Mitrowska-Varsovia** &amp; **Danielle Krachtpantherbarre**.",
+                staff: "<strong>Key Team &amp; Contributors of This Era:</strong><br>Plot Designer: <strong>Jacob zu Asia</strong> • Story Architect: <strong>E. Becker</strong> • Author: <strong>Helmut Rainer Becker</strong> • Web Design: <strong>Von der Beek</strong> • Author: <strong>Anna Mitrowska</strong> • Translators: <strong>Eleonore Nike</strong> &amp; <strong>Ella Schimanska</strong> • Multiverse Manager: <strong>Joanna Elisabeth Beck</strong> • Gray Eminence / Publisher: <strong>† Victor Oliver Graph</strong> • Co-Author: <strong>Savani von Varke</strong>",
+                worldsTitle: "Archive VOG &amp; HUB Edition – Worlds &amp; Chronicles",
+                hrbTitle: "H.R. Becker",
+                hrbTag: "Author, Companion &amp; Works",
+                hrbDesc: "Stories, projects, and literary contributions by Helmut Rainer Becker within the shared cosmos of the Autorenmultiversum.",
+                hrbBtn: "✦ Visit H.R. Becker",
+                enTitle: "Eleonore Nike",
+                enTag: "Literature, Translation &amp; Texts",
+                enDesc: "Distinct voices, poetic viewpoints, and selected writings by Eleonore Nike as part of our multiverse.",
+                enBtn: "✦ Visit Eleonore Nike",
+                vogTitle: "VOG ±³ HUB History",
+                vogTag: "Chronicle, Background &amp; Evolution",
+                vogDesc: "The history, milestones, and interconnected structures behind the VOG ±³ HUB clearly documented.",
+                vogBtn: "✦ Visit VOG ±³ HUB",
+                manTitle: "Why “Multiversum”?",
+                manDesc: "Because a single perspective is never enough to grasp this world. Every work from the Autorenmultiversum stands for <strong>100% genuine, human-crafted literature</strong> – full of edges, corners, and attitude.",
+                langs: "Available in German • Polish • English",
+                imp: "Legal Notice",
+                dat: "Privacy Policy"
+            }
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            document.getElementById('t-back').innerHTML = t.back;
+            document.getElementById('t-main-title').innerHTML = t.mainTitle;
+            document.getElementById('t-subtitle').innerHTML = t.subtitle;
+            document.getElementById('t-intro1').innerHTML = t.intro1;
+            document.getElementById('t-staff').innerHTML = t.staff;
+            document.getElementById('t-worlds-title').innerHTML = t.worldsTitle;
+            document.getElementById('t-hrb-title').innerHTML = t.hrbTitle;
+            document.getElementById('t-hrb-tag').innerHTML = t.hrbTag;
+            document.getElementById('t-hrb-desc').innerHTML = t.hrbDesc;
+            document.getElementById('t-hrb-btn').innerHTML = t.hrbBtn;
+            document.getElementById('t-en-title').innerHTML = t.enTitle;
+            document.getElementById('t-en-tag').innerHTML = t.enTag;
+            document.getElementById('t-en-desc').innerHTML = t.enDesc;
+            document.getElementById('t-en-btn').innerHTML = t.enBtn;
+            document.getElementById('t-vog-title').innerHTML = t.vogTitle;
+            document.getElementById('t-vog-tag').innerHTML = t.vogTag;
+            document.getElementById('t-vog-desc').innerHTML = t.vogDesc;
+            document.getElementById('t-vog-btn').innerHTML = t.vogBtn;
+            document.getElementById('t-man-title').innerHTML = t.manTitle;
+            document.getElementById('t-man-desc').innerHTML = t.manDesc;
+            document.getElementById('t-langs').innerHTML = t.langs;
+            document.getElementById('t-imp').innerHTML = t.imp;
+            document.getElementById('t-dat').innerHTML = t.dat;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothek Sortierung & Filter</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0b1526;
+      color: white;
+      padding: 40px;
+    }
+    h1 { text-align: center; color: #ffcc00; }
+
+    /* Die Steuerungs-Zentrale (Knöpfe) */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .btn {
+      background-color: #1a2f4c;
+      color: white;
+      border: 1px solid #ffcc00;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background-color: #ffcc00; color: #0b1526; }
+    
+    /* Das Raster (Grid) für deine Buch-Quadrate/Fenster */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    /* Das Design einer einzelnen Buch-Karte */
+    .book-card {
+      background-color: #1a2f4c;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-card h3 { margin-top: 0; color: #ffcc00; }
+    .genre-tag {
+      background: rgba(255,255,255,0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .date-info { font-size: 12px; color: #aaa; margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>Die Multiversum-Bibliothek</h1>
+<h1 class="main-title">Die Multiversum-Bibliothek</h1>
+<p class="subtitle">Über 40 literarische Projekte und Visionen</p>
+
+<!-- 1. DIE FILTER-KNÖPFE (Im edlen Stil deiner Seite) -->
+<div class="controls" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 40px;">
+    <button class="theme-toggle-btn" onclick="filterGenre('Alle')">Alle Genres</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Fiction')">Fiction & Sagas</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Medizin')">Medizin & Schicksale</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Kritik')">Systemkritik</button>
+    <button class="theme-toggle-btn" onclick="filterGenre('Komödie')">Komödien</button>
+</div>
+
+<!-- 2. DAS DIGITALE BUCHREGAL -->
+<!-- Hier drinnen baut Python/JavaScript die 3D-Kacheln automatisch auf! -->
+<div class="bento-netzwerk" id="libraryGrid">
+    <!-- Die Kacheln entstehen automatisch -->
+</div>
+
+  <!-- FILTER & SORTIERUNG (Die Knöpfe für deine Kunden) -->
+  <div class="controls">
+    <!-- Genre Filter -->
+    <button class="btn" onclick="filterGenre('Alle')">Alle Genres</button>
+    <button class="btn" onclick="filterGenre('Krimi')">🕵️‍♂️ Krimi</button>
+    <button class="btn" onclick="filterGenre('Romantik')">❤️ Romantik</button>
+    <button class="btn" onclick="filterGenre('Sci-Fi')">🚀 Sci-Fi</button>
+    
+    <!-- Sortierung -->
+    <button class="btn" style="border-color: #00ffcc;" onclick="sortBooks('titel')">Sortieren nach Titel (A-Z)</button>
+    <button class="btn" style="border-color: #00ffcc;" onclick="sortBooks('datum')">Sortieren nach Erscheinen</button>
+  </div>
+
+  <!-- Hier drin werden die Buch-Fenster von JavaScript automatisch erzeugt -->
+  <div class="library-grid" id="libraryGrid"></div>
+
+ <script>
+    // DEINE BUCH-DATENBANK (Hier kommen später alle 22+ Projekte rein!)
+    const books = [
+        { id: "hambach", titel: "Der geheime Frieden von Hambach", genre: "Fiction", text: "Ein magisches Natur-Märchen über den Naturschutz.", bild: "hambach.webp", format: "hauptwerk", sprachen: "" },
+        { id: "moosgasse", titel: "Moosgasse", genre: "Fiction", text: "Ein poetisches Märchen über Wassergeister.", bild: "moosgasse.webp", format: "", sprachen: "DE | PL | USA" },
+        { id: "skelett", titel: "Das Skelett mit Muskeln", genre: "Medizin", text: "Die bewegende Geschichte einer Kämpferin nach 18 Operationen.", bild: "", format: "breites-werk", sprachen: "" },
+        { id: "herd", titel: "Kalter Herd & Ausgetragen", genre: "Kritik", text: "Ein packender Zweiteiler über bitteren Verrat und Rache.", bild: "", format: "breites-werk", sprachen: "" },
+        { id: "lovecube", titel: "Lovecube", genre: "Komödie", text: "Eine moderne Beziehungskomödie über eine Affäre im KI-Chat.", bild: "", format: "", sprachen: "" }
+    ];
+
+    // Funktion: Baut die 3D-Kacheln live auf der Seite zusammen
+    function displayBooks(booksToRender) {
+        const grid = document.getElementById('libraryGrid');
+        grid.innerHTML = ""; // Altes Regal leeren
+
+        booksToRender.forEach(book => {
+            // Sprach-Tag vorbereiten, falls vorhanden
+            let sprachTagHTML = book.sprachen ? `<span class="sprach-tag">${book.sprachen}</span>` : '';
+            
+            // Hintergrundbild vorbereiten, falls vorhanden
+            let styleHTML = book.bild ? `style="background-image: url('${book.bild}');"` : '';
+
+            // Das HTML-Bento-Stück zusammenbauen
+            const kachelHTML = `
+                <div class="buch-kachel ${book.format}" ${styleHTML}>
+                    ${sprachTagHTML}
+                    <div class="kachel-inhalt">
+                        <h3>${book.titel}</h3>
+                        <p id="desc-book-${book.id}">${book.text}</p>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += kachelHTML;
+        });
+    }
+
+    // Funktion: Filtern nach Genre-Knopf
+    function filterGenre(genre) {
+        if (genre === 'Alle') {
+            displayBooks(books);
+        } else {
+            const gefiltert = books.filter(b => b.genre === genre);
+            displayBooks(gefiltert);
+        }
+    }
+
+    // Beim ersten Laden direkt alle Kacheln anzeigen
+    displayBooks(books);
+
+    // --- DEIN VORHANDENER THEME TOGGLE (Dunkel/Hell) ---
+    const toggleBtn = document.getElementById('themeToggle');
+    if (toggleBtn) {
+        const toggleIcon = toggleBtn.querySelector('i');
+        const toggleText = document.getElementById('toggleText');
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                if(toggleIcon) toggleIcon.className = 'fa-solid fa-moon';
+                if(toggleText) toggleText.innerText = 'Light Mode';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                if(toggleIcon) toggleIcon.className = 'fa-solid fa-sun';
+                if(toggleText) toggleText.innerText = 'Dark Mode';
+            }
+        });
+    }
+</script>
+
+
+</body>
+</html>

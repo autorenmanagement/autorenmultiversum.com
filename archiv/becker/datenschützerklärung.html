@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOG³ HUB - Legal & Privacy</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+      <style>
+        :root {
+            --primary-dark: #0c1526;       /* Dein exaktes sattes Kosmos-Blau */
+            --accent-gold: #d4af37;        /* Dein glänzendes Champagner-Gold */
+            --bg-premium: #fcfbfa;         /* Ultra-helles Museums-Weiß */
+            --text-main: #1c1c1c;          /* Sanftes Schwarz */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-premium);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 1. Die echte dunkle Sprachbar */
+        .lang-bar {
+            background-color: var(--primary-dark);
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .lang-bar button {
+            background: none;
+            border: none;
+            color: #a0a5b0;
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-bar button.active, .lang-bar button:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 2. Grauer/Dunkler Titel-Gürtel */
+        /* Der neue 3-Säulen-Banner */
+        .header-banner-3pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* Exakt 3 gleich breite Säulen */
+            height: 180px; /* Angenehme Höhe für den Titel */
+            position: relative;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Säule 1: Barock */
+        .pillar-barock {
+            background-color: #1a0f05;
+        }
+
+        /* Säule 2: Moderne */
+        .pillar-moderne {
+            background-color: #d4af37;
+        }
+
+        /* Säule 3: Hub */
+        .pillar-hub {
+            background-color: #fcfbfa; 
+        }
+
+        /* Der Titel, der absolut über allen drei Säulen schwebt */
+        .banner-title-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .banner-title-overlay h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            margin: 0;
+            color: #ffffff;
+            mix-blend-mode: difference; 
+            text-transform: uppercase;
+        }
+
+        /* Zurück-Link */
+        .back-link-container {
+            max-width: 1100px;
+            margin: 30px auto 0 auto;
+            padding: 0 25px;
+        }
+
+        .back-link {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* 3. Weißer Inhalts-Container */
+        .content-container {
+            background-color: #ffffff;
+            max-width: 1100px;
+            margin: 15px auto 60px auto;
+            padding: 45px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(12, 21, 38, 0.04);
+            border: 1px solid rgba(12, 21, 38, 0.02);
+            overflow-wrap: break-word; /* RETTUNG: Zwingt Text, im Kasten zu bleiben */
+        }
+
+        /* Spalten-Layout */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #444444;
+            margin-bottom: 15px;
+            overflow-wrap: break-word; /* RETTUNG: Zwingt lange Wörter zum Umbruch */
+        }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Fiktions-Kasten */
+        .notice-box {
+            background-color: var(--bg-premium);
+            border-left: 4px solid var(--accent-gold);
+            padding: 25px;
+            margin-top: 45px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .notice-box strong {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* 4. Der echte tiefe dunkle Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #b4b9c4;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--accent-gold);
+            font-size: 0.9rem;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- 1. Deine originale Sprach-Bar -->
+    <div class="lang-bar">
+        <button onclick="changeLanguage('en')" id="btn-en">English</button>
+        <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+        <button onclick="changeLanguage('de')" id="btn-de" class="active">Deutsch</button>
+    </div>
+
+    <!-- 2. Header Gürtel -->
+      <!-- 2. Der neue 3-Säulen-Gürtel -->
+    <header class="header-banner-3pillars">
+        <div class="pillar-barock"></div>
+        <div class="pillar-moderne"></div>
+        <div class="pillar-hub"></div>
+        
+        <!-- Der Text schwebt mittig über allen drei Farben -->
+        <div class="banner-title-overlay">
+            <h1 id="page-title">Datenschutz</h1>
+        </div>
+    </header>
+
+
+    <!-- Zurück zur Hauptseite -->
+    <div class="back-link-container">
+        <a href="index.html" class="back-link" id="back-btn">&#9664; Zurück zur Hauptseite</a>
+    </div>
+<div class="content-container">
+  
+    
+<h1 id="ds-main-title">DATENSCHUTZERKLÄRUNG</h1>
+
+<main class="ds-container">
+    <!-- I. Verschwiegenheit -->
+    <div class="multiversum-box">
+        <h2 id="ds-sec1-title">I. Verschwiegenheit</h2>
+        <p id="ds-sec1-text">Wir bewahren Eure Daten so treu wie ein Beichtgeheimnis.</p>
+    </div>
+
+    <!-- II. Erfassung von Daten -->
+    <div class="multiversum-box">
+        <h2 id="ds-sec2-title">II. Erfassung von Daten</h2>
+        <p id="ds-sec2-text1">Unsere Neugier auf Eure digitalen Spuren ist überaus bescheiden.</p>
+        <p id="ds-sec2-text2">Elektronische Depeschen (E-Mails) nutzen wir nur, um Euer Anliegen zu bescheiden.</p>
+    </div>
+
+    <!-- III. Eure Rechte -->
+    <div class="multiversum-box">
+        <h2 id="ds-sec3-title">III. Eure Rechte</h2>
+        <p id="ds-sec3-text">Ihr dürft jederzeit Löschung im Feuer der Vergessenheit verlangen.</p>
+    </div>
+
+    <!-- IV. Besondere Bestimmungen für Google AdSense -->
+    <div class="multiversum-box">
+        <h2 id="ds-sec4-title">IV. Besondere Bestimmungen für Google AdSense</h2>
+        <p id="ds-sec4-text1">Diese Website nutzt Google AdSense, einen Dienst zum Einbinden von Werbeanzeigen der Google Ireland Limited ('Google'). Google AdSense verwendet sogenannte 'Cookies' (Textdateien), die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website ermöglichen.</p>
+        <p id="ds-sec4-text2">Die durch den Cookie erzeugten Informationen über Ihre Benutzung dieser Website und Ausrichtung von Werbeformaten werden an einen Server von Google übertragen und dort gespeichert. Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software verhindern.</p>
+    </div>
+   <p>Unsere Neugier auf Eure digitalen Spuren ist überaus bescheiden...</p>
+</div>
+    <!-- ================= JAVASCRIPT SPRACH-STEUERUNG ================= -->
+    <script>
+        const translations = {
+            de: {
+                "ds-main-title": "DATENSCHUTZERKLÄRUNG",
+                "ds-sec1-title": "I. Verschwiegenheit",
+                "ds-sec1-text": "Wir bewahren Eure Daten so treu wie ein Beichtgeheimnis.",
+                "ds-sec2-title": "II. Erfassung von Daten",
+                "ds-sec2-text1": "Unsere Neugier auf Eure digitalen Spuren ist überaus bescheiden.",
+                "ds-sec2-text2": "Elektronische Depeschen (E-Mails) nutzen wir nur, um Euer Anliegen zu bescheiden.",
+                "ds-sec3-title": "III. Eure Rechte",
+                "ds-sec3-text": "Ihr dürft jederzeit Löschung im Feuer der Vergessenheit verlangen.",
+                "ds-sec4-title": "IV. Besondere Bestimmungen für Google AdSense",
+                "ds-sec4-text1": "Diese Website nutzt Google AdSense, einen Dienst zum Einbinden von Werbeanzeigen der Google Ireland Limited ('Google'). Google AdSense verwendet sogenannte 'Cookies' (Textdateien), die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website ermöglichen.",
+                "ds-sec4-text2": "Die durch den Cookie erzeugten Informationen über Ihre Benutzung dieser Website und Ausrichtung von Werbeformaten werden an einen Server von Google übertragen und dort gespeichert. Sie können die Speicherung der Cookies durch eine entsprechende Einstellung Ihrer Browser-Software verhindern."
+            },
+            en: {
+                "ds-main-title": "PRIVACY POLICY",
+                "ds-sec1-title": "I. Confidentiality",
+                "ds-sec1-text": "We guard your data as faithfully as the seal of confession.",
+                "ds-sec2-title": "II. Collection of Data",
+                "ds-sec2-text1": "Our curiosity regarding your digital tracks is exceedingly modest.",
+                "ds-sec2-text2": "Electronic dispatches (e-mails) are used solely to attend to your requests.",
+                "ds-sec3-title": "III. Your Rights",
+                "ds-sec3-text": "You may at any time demand erasure in the fires of oblivion.",
+                "ds-sec4-title": "IV. Special Provisions for Google AdSense",
+                "ds-sec4-text1": "This website uses Google AdSense, a service for integrating advertisements provided by Google Ireland Limited ('Google'). Google AdSense uses so-called 'cookies' (text files) that are stored on your computer and enable an analysis of the use of the website.",
+                "ds-sec4-text2": "The information generated by the cookie about your use of this website and the targeting of advertising formats is transmitted to a Google server and stored there. You can prevent the storage of cookies by selecting the appropriate settings on your browser software."
+            },
+            pl: {
+                "ds-main-title": "POLITYKA PRYWATNOŚCI",
+                "ds-sec1-title": "I. Poufność",
+                "ds-sec1-text": "Strzeżemy Waszych danych tak wiernie, jak tajemnicy spowiedzi.",
+                "ds-sec2-title": "II. Gromadzenie Danych",
+                "ds-sec2-text1": "Nasza ciekawość Waszych cyfrowych śladów jest niezwykle skromna.",
+                "ds-sec2-text2": "Elektroniczne depesze (e-maile) wykorzystujemy wyłącznie do załatwiania Waszych spraw.",
+                "ds-sec3-title": "III. Wasze Prawa",
+                "ds-sec3-text": "W każdej chwili możecie zażądać usunięcia danych w ogniu zapomnienia.",
+                "ds-sec4-title": "IV. Postanowienia Szczególne dot. Google AdSense",
+                "ds-sec4-text1": "Ta strona korzysta z usługi Google AdSense, służącej do integracji reklam, dostarczanej przez Google Ireland Limited ('Google'). Google AdSense używa tzw. 'cookies' (ciasteczek), czyli plików tekstowych zapisywanych na Waszym komputerze, które umożliwiają analizę korzystania ze strony.",
+                "ds-sec4-text2": "Informacje generowane przez ciasteczka na temat korzystania z tej strony oraz dopasowania formatów reklamowych są przesyłane na serwer Google i tam przechowywane. Możecie zablokować zapisywanie ciasteczek poprzez odpowiednie ustawienia w oprogramowaniu przeglądarki."
+            }
+        };
+
+        function changeLanguage(lang) {
+            for (let id in translations[lang]) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = translations[lang][id];
+                }
+            }
+            document.querySelectorAll('.lang-bar button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById('btn-' + lang);
+            if (activeBtn) activeBtn.classList.add('active');
+            document.documentElement.lang = lang;
+        }
+
+        window.onload = function() {
+            changeLanguage('de');
+        };
+    </script>
+

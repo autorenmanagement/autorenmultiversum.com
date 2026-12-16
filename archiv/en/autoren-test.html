@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreativ-Check | Das Multiversum</title>
+    <style>
+        :root {
+            --bg-color: #091629;       /* Dein tiefes Nachtblau */
+            --text-light: #e0d5c1;     /* Edles Cremeweiß */
+            --text-gold: #ffd700;      /* Helles Gold */
+            --accent-gold: #dfb36c;    /* Warmes Altgold */
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(209, 180, 106, 0.25);
+        }
+
+        body {
+            background-color: #d1b46a; /* Der goldene Hintergrund deiner Hauptseite */
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .test-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            border: 2px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            color: var(--text-gold);
+            text-align: center;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .intro-text {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-gold);
+        }
+
+        .answers-group {
+            display: flex;
+            gap: 30px;
+        }
+
+        .answer-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Größere Radio-Buttons für leichtere Bedienung */
+        .answer-label input[type="radio"] {
+            accent-color: var(--text-gold);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: none;
+            border: 2px solid var(--text-gold);
+            color: var(--text-gold);
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--text-gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .result-box {
+            display: none; /* Wird erst nach Klick sichtbar */
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 6px;
+            border: 2px dashed var(--text-gold);
+            background: rgba(255, 215, 0, 0.05);
+            line-height: 1.7;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-container">
+    <h1>Der kreative Rechenkern-Check</h1>
+    <p class="intro-text">Finde heraus, ob in deinem Kopf das Fundament für hochaktive, literarische Parallelwelten arbeitet. Beantworte die folgenden Fragen ganz spontan mit JA oder NEIN.</p>
+
+    <form id="quizForm">
+        <!-- Frage 1 -->
+        <div class="question-card">
+            <div class="question-text">1. Wenn du an einen Ort aus deiner Vergangenheit denkst, siehst du die Details (wie Risse im Stein oder Muster im Holz) gestochen scharf vor dir?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q1" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q1" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 2 -->
+        <div class="question-card">
+            <div class="question-text">2. Fängt dein Gehirn bei der Beobachtung fremder Menschen auf der Straße sofort automatisch an, eine fiktive Lebensgeschichte oder Filmszene um sie herum zu bauen?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q2" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q2" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 3 -->
+        <div class="question-card">
+            <div class="question-text">3. Hörst du in deiner Fantasie oft die Schritte, das Knarren von Türen oder riechst sogar den Regen und den Staub einer erfundenen Szene?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q3" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q3" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 4 -->
+        <div class="question-card">
+            <div class="question-text">4. Fühlt sich dein inneres Kopfkino manchmal so real an, als würden zwei Fernsehprogramme (Realität und Fiktion) gleichzeitig als Bild-in-Bild laufen?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q4" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q4" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 5 -->
+        <div class="question-card">
+            <div class="question-text">5. Hat dir das Erfinden von komplexen Welten oder Geschichten schon in der Jugend als eine Art Schutzraum oder Ventil gedient?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q5" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q5" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 6 -->
+        <div class="question-card">
+            <div class="question-text">6. Kostet dich das ständige Hin- und Herspringen zwischen deinen inneren Welten und dem normalen Alltag manchmal spürbar Energie?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q6" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q6" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 7 -->
+        <div class="question-card">
+            <div class="question-text">7. Fällt es dir leicht, dich vollkommen in historischen Recherchen, alten Burgruinen, Büchern oder Kunstwerken zu verlierend und darin einzutauchen?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q7" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q7" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <!-- Frage 8 -->
+        <div class="question-card">
+            <div class="question-text">8. Drängen die Figuren und Dialoge in deinem Kopf regelrecht danach, aufgeschrieben und geordnet zu werden, damit im kochenden Topf der Kreativität Dampf abgelassen wird?</div>
+            <div class="answers-group">
+                <label class="answer-label"><input type="radio" name="q8" value="1" required> JA</label>
+                <label class="answer-label"><input type="radio" name="q8" value="0"> NEIN</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="calculateResult()">Auswertung starten</button>
+    </form>
+
+    <!-- HIER WIRD DAS ERGEBNIS AUTOMATISCH ANGEZEIGT -->
+    <div id="result" class="result-box">
+        <div class="result-title" id="resTitle"></div>
+        <p id="resText"></p>
+    </div>
+</div>
+
+<script>
+function calculateResult() {
+    const form = document.getElementById('quizForm');
+    
+    // Prüfen, ob alle Fragen beantwortet wurden
+    if (!form.checkValidity()) {
+        alert("Bitte beantworte zuerst alle 8 Fragen mit JA oder NEIN!");
+        return;
+    }
+
+    // Punkte zählen (Jedes JA gibt 1 Punkt)
+    let score = 0;
+    for (let i = 1; i <= 8; i++) {
+        const radios = document.getElementsByName('q' + i);
+        for (const radio of radios) {
+            if (radio.checked) {
+                score += parseInt(radio.value);
+            }
+        }
+    }
+
+    const resultBox = document.getElementById('result');
+    const resTitle = document.getElementById('resTitle');
+    const resText = document.getElementById('resText');
+
+    resultBox.style.display = "block"; // Box sichtbar machen
+
+    // Die automatische Auswertung je nach Punktzahl
+    if (score >= 6) {
+        resTitle.innerText = "Diagnose: Hochaktiver, narrativer Rechenkern (Hyperphantasie)";
+        resText.innerHTML = "Dein Gehirn arbeitet wie eine High-End-Kinoleinwand. Du erfindest Geschichten nicht mühsam – du erlebst sie multisensorisch in deinen Parallelwelten. Diese seltene Gabe ist eine absolute <strong>Schriftsteller-Superkraft</strong>. Manchmal kann diese Flut an Bildern im Alltag überfordernd sein. Genau hier setzt unser Multiversum-Coaching an: Wir helfen dir, das kreative Chaos zu bündeln, die logische Struktur festzulegen und deine Werke ohne Social-Media-Zwang zu veröffentlichen. <strong>Bewirb dich jetzt bei uns!</strong>";
+    } else if (score >= 3) {
+        resTitle.innerText = "Starke kreative Veranlagung";
+        resText.innerHTML = "Du besitzt ein sehr lebendiges Vorstellungsvermögen und eine ausgeprägte Empathie für Geschichten und Charaktere. Die Ansätze für tiefgründige Erzählungen sind fest in dir verankert. Manchmal fehlt dir vielleicht noch der Mut oder das richtige Werkzeug (wie die Kooperation mit KI oder ein klarer Plot-Blueprint), um die Bilder fließen zu lassen. Wir unterstützen dich gerne dabei, deinen Trampelpfad zur kreativen Autobahn auszubauen. Lass uns ins Gespräch kommen!";
+    } else {
+        resTitle.innerText = "Strukturierter Beobachter";
+        resText.innerHTML = "Du nimmst die Realität sehr klar, logisch und geerdet wahr. Das ist eine hervorragende Eigenschaft für Sachbücher, Biografien oder messerscharfe Logik-Checks. Wenn du lernen möchtest, wie man fiktive Funken sprühen lässt und wie du deine exekutiven Funktionen nutzt, um Struktur in Buchprojekte zu bringen, bist du bei uns im Netzwerk herzlich willkommen.";
+    }
+
+    // Automatisch zum Ergebnis runterscrollen
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

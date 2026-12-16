@@ -1,0 +1,68 @@
+{
+  "autoren": [
+    {
+      "id": "e-becker",
+      "name": "E. Becker",
+      "rolle_de": "Story-Architect",
+      "text_de": "Hier kannst du die deutsche Biografie für E. Becker einfügen."
+    },
+    {
+      "id": "h-becker",
+      "name": "Helmut R. Becker",
+      "rolle_de": "Autor und Lektor",
+      "text_de": "Hier kannst du die deutsche Biografie für Helmut Rainer Becker einfügen."
+    },
+    {
+      "id": "vdb",
+      "name": "J.B. von der Beek",
+      "rolle_de": "Webdesign & Webentwicklung",
+      "text_de": "Wir bieten professionelles Webdesign und Web Development an. Webdesign beinhaltet die visuelle Gestaltung (Farbkonzepte, Typografie, UX). Web Development beinhaltet die technische Umsetzung mit HTML, CSS und JavaScript."
+    },
+    {
+      "id": "graph",
+      "name": "Victor O. Graph",
+      "rolle_de": "Co Autor",
+      "text_de": "Eine tiefgründige Gesellschaftskritik über die totale Vernetzung und den Verlust der echten, analogen Geheimnisse."
+    },
+    {
+      "id": "jacob",
+      "name": "Asia Jacob",
+      "rolle_de": "Plot-Designer",
+      "text_de": "Er bestimmt das Plot-Modell, plant Cliffhanger, Wendepunkte und Krisen, steuert das Erzähltempo, vermeidet Logikfehler und erstellt detaillierte Kapitel-Blueprints."
+    },
+    {
+      "id": "mitrowska",
+      "name": "Anna Mitrowska",
+      "rolle_de": "Autor",
+      "text_de": "Hier kannst du die deutsche Biografie für Anna Mitrowska einfügen."
+    },
+    {
+      "id": "nike",
+      "name": "Eleonore Nike",
+      "rolle_de": "Autor",
+      "text_de": "Eine rasant-sarkastische Liebeskomödie im Zeitalter der Künstlichen Intelligenz. Was passiert, wenn der Algorithmus die Gefühle übernimmt?"
+    },
+    {
+      "id": "szymanska",
+      "name": "Ella Szymanska",
+      "rolle_de": "Übersetzerin",
+      "text_de": "Hier kannst du den deutschen Text für die Übersetzerin Ella Szymanska einfügen."
+    },
+    {
+      "id": "varke",
+      "name": "Savani von Varke",
+      "rolle_de": "Co Autor",
+      "text_de": "Hier kannst du den deutschen Text für Savani von Varke einfügen."
+    },
+    {
+      "id": "beck",
+      "name": "Joanna Elisabeth Beck",
+      "rolle_de": "Multiversum managerin",
+      "rolle_en": "Multiverse Manager",
+      "rolle_pl": "Menedżer Uniwersum",
+      "text_de": "Hier kannst du den Vorstellungstext für unsere Multiversum-Managerin Joanna Elisabeth Beck einfügen.",
+      "text_en": "Here you can insert the English introduction for our Multiverse Manager Joanna Elisabeth Beck.",
+      "text_pl": "Tutaj możesz wstawić polski tekst wprowadzający dla naszej menedżerki uniwersum Joanny Elisabeth Beck."
+    }
+  ]
+}

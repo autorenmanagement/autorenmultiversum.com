@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoren-Multiversum: Exklusiver Farb-Vergleich</title>
+  <style>
+    /* 1. DIE ZENTRALE FARB- UND DESIGNSTEUERUNG */
+    :root {
+        --bg-dark: #0b1528;           /* Tiefes, edles Nachtblau */
+        --box-blue: #0f172a;          /* Dunkle Boxen für die Knöpfe */
+        --gold-accent: #c5a880;       /* Euer wunderschönes Verlags-Gold */
+        --gold-border: rgba(197, 168, 128, 0.4);
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+    }
+
+    /* 2. DER GESAMTE SEITEN-HINTERGRUND (Jetzt perfekt dunkel!) */
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        font-family: 'Poppins', system-ui, sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+
+    .container {
+        max-width: 800px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* TYPOGRAFIE & ÜBERSCHRIFTEN */
+    h1 {
+        font-family: 'Cinzel', serif;
+        color: var(--text-light);
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 0 0 15px rgba(197, 168, 128, 0.3);
+        letter-spacing: -0.5px;
+        text-align: center;
+    }
+
+    .untertitel, .subtitle {
+        color: var(--gold-accent);
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    /* 3. DER HAUPT-CONTAINER FÜR DEN BILD-SLIDER */
+    .slider-container {
+        position: relative;
+        width: 800px;                 /* Perfekte PC-Breite für deine Bilder */
+        height: 800px;                /* Absolut quadratisch */
+        max-width: 100%;              /* Automatische Handy-Schranke! */
+        margin: 0 auto 40px auto;     /* Zentriert mit Abstand nach unten */
+        border-radius: 24px;
+        overflow: hidden;             /* Schneidet abgerundete Ecken sauber ab */
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        border: 1px solid var(--gold-border);
+        user-select: none;
+    }
+
+    /* DIE BILDER-LAYERS */
+    .bild {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .bild img {
+        width: 950px;                 /* Entspricht exakt der PC-Breite */
+        height: 500px;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Das obere Bild (Farbe), das weggeschoben wird */
+    .bild-farbe {
+        width: 50%;                   /* Startet genau in der Mitte */
+        overflow: hidden;
+        z-index: 2;
+    }
+
+    /* DER UNSICHTBARE SCHIEBEREGLER */
+    .range-regler {
+        position: absolute;
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        cursor: ew-resize;            /* Links-Rechts-Pfeil als Mauszeiger */
+        outline: none;
+        margin: 0;
+    }
+
+    /* DIE LEUCHTENDE GOLDENE TRENNLINIE */
+    .trennlinie {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 4px;
+        background: var(--gold-accent);
+        z-index: 5;
+        pointer-events: none;
+        box-shadow: 0 0 15px var(--gold-accent);
+    }
+
+    /* Der runde Button auf der Gold-Linie */
+    .trennlinie::after {
+        content: '↔';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        background: var(--box-blue);
+        border: 2px solid var(--gold-accent);
+        color: var(--gold-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* 4. DIE 6 RÄTSEL-KNÖPFE GUTER LOOK */
+    .grid-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 40px;
+        width: 100%;
+    }
+
+    .raetsel-btn {
+        background-color: var(--box-blue);
+        border: 1px solid var(--gold-border);
+        color: var(--text-light);
+        padding: 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .raetsel-btn:hover {
+        border-color: var(--gold-accent);
+        background-color: rgba(197, 168, 128, 0.1);
+        transform: translateY(-2px);
+    }
+
+    /* DAS DYNAMISCHE INTERAKTIONS-FENSTER */
+    .reaktions-box {
+        display: none;
+        background: #1e293b;
+        border: 2px solid #ef4444;    /* Alarm-Rot für falsche Antworten */
+        padding: 25px;
+        border-radius: 8px;
+        max-width: 500px;
+        margin: 20px auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+
+    .reaktions-box.erfolg {
+        border-color: #10b981;        /* Grün für das unerschütterliche Wesen! */
+    }
+
+    .reaktions-box h3 {
+        margin-top: 0;
+        font-family: 'Cinzel', serif;
+        letter-spacing: 1px;
+    }
+
+    .reaktions-box p {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        line-height: 1.5;
+    }
+
+    .zurueck-link {
+        display: inline-block;
+        margin-top: 30px;
+        color: var(--gold-accent);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        border-bottom: 1px solid transparent;
+        transition: all 0.3s;
+    }
+
+    .zurueck-link:hover {
+        border-color: var(--gold-accent);
+        letter-spacing: 1px;
+    }
+
+    /* 5. DYNAMISCHE SMARTPHONE-SCHRANKE FÜR ALLES */
+    @media (max-width: 850px) {
+        .slider-container {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;      /* Behält das Quadrat auf dem Handy */
+        }
+        .bild img {
+            width: 100%;
+            height: 100%;
+        }
+        .grid-buttons {
+            grid-template-columns: 1fr; /* Knöpfe auf dem Handy untereinander */
+        }
+    }
+</style>
+
+</head>
+<body>
+
+    <h1>Multiversum Farb-Enthüllung</h1>
+    <p class="untertitel">Bewege den Regler, um die gedruckte Version mit dem farbigen Original zu vergleichen.</p>
+
+    <div class="slider-container">
+        
+        <!-- Unten: Die gedruckte Schwarz-Weiß-Version -->
+        <div class="bild bild-sw">
+            <img src="autoren-multiversum-logo1.png" alt="Buchdruck SW">
+        </div>
+
+        <!-- Oben: Das exklusive Farbbild -->
+        <div class="bild bild-farbe" id="farbeBlock">
+            <img src="autoren-multiversum-logo2.png" alt="Original Farbe">
+        </div>
+
+        <!-- Die leuchtende Linie, die sich mitbewegt -->
+        <div class="trennlinie" id="linie"></div>
+
+        <!-- Der unsichtbare HTML-Regler von 0 bis 100 Prozent -->
+        <input type="range" min="0" max="100" value="50" class="range-regler" id="regler">
+
+    </div>
+
+
+
+<div class="container">
+    <h1>Wohin fährt die Kutsche?</h1>
+    <div class="subtitle">Und wer hält dort wirklich das Steuer in der Hand?</div>
+
+    <!-- Die 6 Knöpfe -->
+    <div class="grid-buttons">
+        <button class="raetsel-btn" onclick="zeigeAntwort(1)">1. Ein geheimes KI-Forschungsteam flieht vor dem Algorithmus.</button>
+        <button class="raetsel-btn" onclick="zeigeAntwort(2)">2. Das furchtlose Detektiv-Trio jagt einen Buchstabendieb.</button>
+        <button class="raetsel-btn" onclick="zeigeAntwerp_fehler_vermeiden(3)">3. Ein reicher Geschäftsmann reist per Burnout ins Wunderland.</button>
+        <button class="raetsel-btn" onclick="zeigeAntwort(4)">4. Ein polnisches Sonderkommando sucht nach alten Geheimakten.</button>
+        <button class="raetsel-btn" onclick="zeigeAntwort(5)">5. Es ist ein kosmisches Nest aus 10 eigenständigen Weltklasse-Autoren.</button>
+       <button class="raetsel-btn" onclick="zeigeAntwort(6)">6. Ein unerschütterliches Wesen steuert 9 Facetten seiner eigenen Fantasie.</button>
+
+    </div>
+
+    <!-- Das magische Reaktions-Fenster -->
+    <div id="antwortBox" class="reaktions-box">
+        <h3 id="antwortTitel">SYSTEM-WARNUNG</h3>
+        <p id="antwortText">Hier steht die Reaktion.</p>
+    </div>
+
+    <br>
+    <a href="welten.html" class="zurueck-link">◀ Weiter zur VOG±HUB Geschichte</a>
+</div>
+
+<script>
+    // Funktion für die Tipp-Fehler-Vermeidung beim Knopf 3
+    function zeigeAntwerp_fehler_vermeiden(nr) { zeigeAntwort(nr); }
+
+    function zeigeAntwort(nummer) {
+        const box = document.getElementById('antwortBox');
+        const titel = document.getElementById('antwortTitel');
+        const text = document.getElementById('antwortText');
+
+        // Erstmal Box anzeigen
+        box.style.display = 'block';
+        box.classList.remove('erfolg'); // Rote Warnung als Standard
+
+        switch(nummer) {
+            case 1:
+                titel.innerText = "❌ FEHLER-CODE: COCAIN_404";
+                text.innerHTML = "<strong>Falsch!</strong> Das Pferd auf dem Dach hört zwar Brahms über moderne Kopfhörer, aber die KI hat hier gar nichts zu melden. Der Saugroboter tanzt zwar weiter, aber die Kutsche fährt woanders hin!";
+                break;
+            case 2:
+                titel.innerText = "❌ SYSTEM-ALARM: DETEKTIV_SPERRE";
+                text.innerHTML = "<strong>Knapp daneben!</strong> Die Detektiv-Zentrale hat zwar eine Sondergenehmigung für den Schreibtischtresor erteilt, aber die Ermittler-Akten bleiben für dieses Gespann geschlossen. Versuchen Sie es auf einem anderen Tab!";
+                break;
+            case 3:
+                titel.innerText = "❌ FEHLER: BAHNHOF_VERPASST";
+                text.innerHTML = "<strong>Irrweg!</strong> Hier liegt kein Geschäftsmann im Heubett. Das schlafende Pferd hat ein offizielles 'DO NOT DISTURB'-Schild umgehängt. Sie stehen am falschen Bahnhof!";
+                break;
+            case 4:
+                titel.innerText = "❌ KOMMUNIQUE: PACTI_DENIED";
+                text.innerHTML = "<strong>Meldung abgelehnt!</strong> Das polnische Siegel wurde zwar gesichtet, aber Anna Mitrowska hat diese Akte persönlich verschlüsselt. Kein Durchgang für unbefugte Leser!";
+                break;
+            case 5:
+                titel.innerText = "❌ FEHLER: PERSÖNLICHKEITS_VERWECHSLUNG";
+                text.innerHTML = "<strong>Die Illusion ist perfekt!</strong> Es sieht aus wie ein riesiges, internationales Konsortium aus 10 klugen Köpfen... aber die Digi-Schlange weiß es im Hintergrund besser. Schauen Sie noch einmal ganz genau hin!";
+                break;
+               case 6:
+    box.classList.add('erfolg'); // Wird grün!
+    titel.innerText = "✨ ZUGRIFF ERLAUBT: DAS WESEN DES MULTIVERSUMS";
+    text.innerHTML = "<strong>🔥 VOLLE 101% HYPERFANTASIE ERREICHT!</strong><br><br>Sie haben das Herzstück des Multiversums berührt. Ein unerschütterliches Wesen steuert 9 Facetten seiner eigenen Fantasie durch die Weltgeschichte. Ist es ein Schutzengel? Ein kosmischer Geist? Oder ein außerirdischer Drahtzieher aus einem fremden Universum?<br><br>Die Wahrheit bleibt ein tiefes Geheimnis bis zur Entdeckung der wahren Geschichte! Willkommen im wahren VOG³ HUB, wo die Grenzen der Realität verschwimmen.";
+    break;
+
+        }
+
+        // Scrollt automatisch zum Antwortfenster, damit man es sieht
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+</script>
+  <!-- DIE MINI-STEUERUNG (Macht den Effekt live) -->
+    <script>
+        const regler = document.getElementById('regler');
+        const farbeBlock = document.getElementById('farbeBlock');
+        const linie = document.getElementById('linie');
+
+        regler.addEventListener('input', (e) => {
+            const wert = e.target.value;
+            
+            // Ändert die Breite des Farbbildes
+            farbeBlock.style.width = wert + '%';
+            
+            // Verschiebt die Trennlinie exakt an dieselbe Stelle
+            linie.style.left = wert + '%';
+        });
+    </script>
+</body>
+</html>
+
+    <!-- DIE MINI-STEUERUNG (Macht den Effekt live) -->
+    <script>
+        const regler = document.getElementById('regler');
+        const farbeBlock = document.getElementById('farbeBlock');
+        const linie = document.getElementById('linie');
+
+        regler.addEventListener('input', (e) => {
+            const wert = e.target.value;
+            
+            // Ändert die Breite des Farbbildes
+            farbeBlock.style.width = wert + '%';
+            
+            // Verschiebt die Trennlinie exakt an dieselbe Stelle
+            linie.style.left = wert + '%';
+        });
+    </script>
+
+</body>
+</html>

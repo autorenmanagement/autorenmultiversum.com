@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presseportal &amp; Medien - Autoren-Multiversum</title>
+  
+  <!-- Einbindung der edlen Tempel-Schriftarten -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Das originale, exakte Farbkonzept Ihrer Unterseiten */
+      --bg-gradient: radial-gradient(circle at 50% 50%, #e6cb7b 0%, #d9bc66 60%, #bfa14b 100%);
+      --card-dark: #0f172a; /* Tiefdunkles Blau Ihrer Buch-Karten */
+      --text-light: #ffffff;
+      --text-muted: #cbd5e1;
+      --gold-accent: #d4af37; /* Warmes Gold */
+      --gold-border: rgba(212, 175, 55, 0.4);
+      --headline-dark: #17120a; /* Dunkles Gold-Braun für freistehende Titel */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.8;
+      color: var(--text-muted);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      max-width: 1000px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      /* KORREKTUR: Großer Innenabstand nach oben, damit der Text unter dem fixierten Menü anfängt */
+      padding: 160px 20px 40px 20px; 
+    }
+
+    /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed;
+        top: 45px; /* Platz für Sprachleiste */
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 15px 0;
+        text-align: center;
+        z-index: 1000;
+        border-bottom: 1px solid var(--gold-border);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+    
+    nav a, .dropdown-toggle {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    nav a:hover, .dropdown:hover .dropdown-toggle {
+        color: var(--gold-accent);
+    }
+    
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(15, 23, 42, 0.98);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid var(--gold-border);
+        padding: 8px 0;
+    }
+    
+    .dropdown-content a {
+        color: var(--text-muted);
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.75rem;
+        font-family: 'Poppins', sans-serif;
+        text-transform: none;
+        letter-spacing: 0.5px;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: var(--gold-accent);
+    }
+    
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* --- HAUPT-CONTAINER --- */
+    .container {
+        max-width: 900px;
+        margin: 40px auto; 
+        padding: 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* --- DIE ABSOLUTE RETTUNG FÜR DEN DATENSCHUTZ-TEXT --- */
+    /* KORREKTUR: Dieser Code schnappt sich jeden losen Absatz und jede Überschrift auf der Datenschutzseite, */
+    /* packt sie automatisch in die edle, schmale Kastenform (max 900px) und färbt den Kasten dunkelblau. */
+    body > h1, body > h2, body > h3, body > p, .legal-box {
+        max-width: 900px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box;
+    }
+
+    /* Verwandelt deine losen Textblöcke (I., II., III. etc.) automatisch in die eleganten dunklen Kisten */
+    body > p, .legal-box {
+        background: var(--card-dark) !important;
+        border: 1px solid var(--gold-border) !important;
+        border-radius: 6px;
+        padding: 25px 35px;
+        margin-top: 10px;
+        margin-bottom: 30px !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        color: var(--text-light) !important;
+        text-align: left; /* Sorgt für perfekten Lesefluss */
+    }
+
+    /* Passt die Überschriften (I. Verschwiegenheit etc.) an den Stil an */
+    body > h1, body > h2, body > h3 {
+        font-family: 'Cinzel', serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-align: left;
+    }
+
+    body > h1 {
+        font-size: 2.2rem;
+        color: var(--headline-dark);
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    body > h2 {
+        font-size: 1.5rem;
+        color: var(--headline-dark);
+        margin-top: 50px;
+        border-bottom: 2px solid var(--gold-border);
+        padding-bottom: 8px;
+    }
+
+    body > h3 {
+        font-size: 1.1rem;
+        color: var(--gold-accent);
+        margin-top: 30px;
+        margin-bottom: 5px;
+    }
+
+    p strong {
+        color: var(--gold-accent);
+    }
+
+    /* Header-Bereich */
+    .presse-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .presse-header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      color: var(--headline-dark);
+      letter-spacing: 3px;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+    }
+    .presse-header p {
+      color: #4a3e14;
+      font-style: italic;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    /* Sektionen im Stil Ihrer Inhalts-Karten */
+    .presse-section {
+      background: var(--card-dark);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .presse-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--gold-accent);
+      margin-top: 0;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--gold-border);
+      padding-bottom: 10px;
+    }
+    .presse-section p {
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+
+    /* Download-Liste Optimierung */
+    .download-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .download-list li {
+      margin-bottom: 15px;
+      padding-left: 25px;
+      position: relative;
+    }
+    .download-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--gold-accent);
+    }
+    .download-list a {
+      color: var(--gold-accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .download-list a strong {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .download-list a:hover {
+      color: #ffffff;
+    }
+    .download-list a:hover strong {
+      color: var(--gold-accent);
+    }
+
+    /* Pressekontakt Zentrierung */
+    .contact-box {
+      text-align: center;
+    }
+    .contact-box p strong {
+      color: var(--gold-accent);
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    /* Alphabet- und Autorensuche */
+    .alphabet-row {
+      display: flex;
+      align-items: flex-start;
+      margin-top: 60px;
+      margin-bottom: 60px;
+      border-top: 2px solid var(--headline-dark);
+      padding-top: 25px;
+    }
+    .alphabet-letter {
+      font-family: 'Cinzel', serif;
+      font-size: 80px;
+      line-height: 0.8;
+      color: var(--headline-dark);
+      min-width: 150px;
+    }
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      width: 100%;
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--headline-dark);
+      letter-spacing: 1px;
+    }
+
+    /* SCROLL-EFFEKT CORE */
+    .fade-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .fade-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Anpassungen für Smartphones */
+    @media (max-width: 768px) {
+      .presse-header h1 { font-size: 1.8rem; }
+      .alphabet-row { flex-direction: column; }
+      .alphabet-letter { font-size: 60px; margin-bottom: 20px; }
+      .authors-grid { grid-template-columns: 1fr; gap: 15px; }
+      body { padding: 160px 15px 40px 15px; }
+      .presse-section { padding: 20px; }
+    }
+</style>
+
+</head>
+<body>
+
+ <body>
+
+<!-- Navigation ganz nach oben setzen -->
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="eleonore_nike_start.html" id="nav-start">Eleonore Nike</a>
+
+    <!-- 2. WER WIR SIND -->
+    <a href="about_as_en.html" style="color: var(--gold-accent);" id="nav-about">Über Uns</a>
+        
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-authors-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+            <a href="anna_mitrowska_start.html" id="nav-author1">Anna Mitrowska</a>
+            <a href="kinderbuch_becker_start.html" id="nav-author2">Helmut R. Becker</a>
+            <a href="autorenverzeichnis.html" id="nav-authorlist">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <a href="katalog.html" id="nav-catalog">Katalog</a>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-kids-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html" id="nav-kid1">Kinderbuch Start</a>
+            <a href="kinderbuch_aufgabe_fragen.html" id="nav-kid2">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html" id="nav-kid3">Lösungen</a>
+            <a href="kinderbuch_geist_auf_bewerung.html" id="nav-kid4">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-extras-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html" id="nav-extra1">Verschlüesseln</a>
+            <a href="presse.html" id="nav-extra2">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-legal-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html" id="nav-legal1">Impressum</a>
+            <a href="datenschutz.html" id="nav-legal2">Privacy</a>
+        </div>
+    </div>
+</nav>
+
+
+  <!-- Hauptüberschrift -->
+  <header class="presse-header">
+    <h1>Presseportal</h1>
+    <p>Willkommen im Medienbereich des VOG ±³ HUB Autoren-Multiversums</p>
+  </header>
+
+  <main>
+    <!-- Bereich 1: Über das Autoren-Team -->
+    <section class="presse-section fade-scroll">
+      <h2>Fakten &amp; Hintergrund</h2>
+      <p>
+        Das VOG ±³ HUB Autoren-Multiversum ist ein literarisches und mythologisches Projekt unter der kreativen Leitung von Anna Mitrowska und Helmut R. Becker. Unsere Werke verbinden fundierte wissenschaftliche Expertisen aus Medizin, Informatik, Wirtschaft und Kunst mit tiefgründiger Fiktion und familiärer Theatertradition.
+      </p>
+    </section>
+
+    <!-- Bereich 2: Pressematerialien (Downloads) -->
+    <section class="presse-section fade-scroll">
+      <h2>Presse-Kits &amp; Downloads</h2>
+      <p>Hier finden Sie hochauflösendes Bildmaterial und Informationen zur honorarfreien Verwendung im Rahmen der Berichterstattung:</p>
+      <ul class="download-list">
+        <li>
+          <a href="downloads/vog_hub_siegel_hq.zip"><strong>Offizielles Hauptsiegel (HQ)</strong> (.ZIP / Enthält Art-Déco-Logos)</a>
+        </li>
+        <li>
+          <a href="downloads/autorenportraets.zip"><strong>Autorenporträts</strong> (.ZIP / Bildmaterial Anna Mitrowska &amp; Autoren-Team)</a>
+        </li>
+        <li>
+          <a href="downloads/leseprobe_ewiges_gruen.pdf"><strong>Presse-Information &amp; Leseprobe:</strong> „Der Herzschlag des ewigen Grüns" (.PDF)</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bereich 3: Pressekontakt -->
+    <section class="presse-section contact-box fade-scroll">
+      <h2>Direkter Pressekontakt</h2>
+      <p>Für Interviewanfragen, Rezensionsexemplare oder Bildwünsche wenden Sie sich bitte an:</p>
+      <p style="margin-top: 20px;">
+        <strong>Autoren-Multiversum c/o Joanna Beck</strong><br>
+        Weltzienstraße 9<br>
+        76135 Karlsruhe
+      </p>
+      <p style="margin-top: 15px;">
+        <span style="color: var(--text-muted);">Telefon: </span><a href="tel:072198614607" style="text-decoration: none; color: var(--gold-accent);">0721-98614607</a><br>
+        <span style="color: var(--text-muted);">E-Mail: </span><a href="mailto:artbecko@web.de" style="text-decoration: none; color: var(--gold-accent);">artbecko@web.de</a>
+      </p>
+    </section>
+
+    <!-- Optional: Das Bücherregal des Multiversums -->
+    <section class="presse-section fade-scroll" style="margin-top: 50px;">
+      <h2 style="text-align: center; border-bottom: none; margin-bottom: 0;">◆ Das Bücherregal des Multiversums ◆</h2>
+      <!-- Hier können Sie bei Bedarf Ihre Buch-Boxen einfügen -->
+    </section>
+  </main>
+
+  <!-- Zurück-Link ganz unten -->
+  <div class="back-nav" style="margin-top: 50px; margin-bottom: 50px;">
+    <a href="index.html">&larr; Zurück zur Startseite</a>
+  </div>
+
+  <!-- JAVASCRIPT FÜR DEN EINGEBAUTEN SCROLL-EFFEKT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".fade-scroll");
+      animatedElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

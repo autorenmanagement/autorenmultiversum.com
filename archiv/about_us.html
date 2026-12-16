@@ -1,0 +1,346 @@
+<!-- 
+========================================================================
+⚠️ URHEBERRECHTS-WARNUNG / COPYRIGHT NOTICE ⚠️
+Dieses digitale Archiv ist das geistige Eigentum von beckpost (Histaminikus).
+========================================================================
+-->
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über uns | VOG ±³ HUB Autoren-Multiversum</title>
+    <meta name="description" content="Hinter den Kulissen des Kollektives VOG ±³ HUB. Erfahren Sie mehr über Anna Mitrowska, Helmut R. Becker und die Philosophie des Cubes.">
+    <meta name="author" content="Anna Mitrowska & Helmut R. Becker">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon-Einbindung -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Externe Schriften korrekt laden -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=Meddon&display=swap" rel="stylesheet">
+
+    <style>
+        @keyframes hintergrundPuls {
+            0% { background-image: radial-gradient(circle at 50% 30%, #1d1611 0%, #050505 75%); }
+            50% { background-image: radial-gradient(circle at 50% 38%, #261e16 0%, #050505 65%); }
+            100% { background-image: radial-gradient(circle at 50% 30%, #1d1611 0%, #050505 75%); }
+        }
+
+        body {
+            margin: 0;
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% 30%, #1a1510 0%, #050505 70%);
+            background-attachment: fixed;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            animation: hintergrundPuls 20s infinite ease-in-out;
+        }
+
+         /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed; top: 0; left: 0; width: 100%;
+        background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+        padding: 15px 0; text-align: center; z-index: 1000;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    nav a, .dropdown-toggle { 
+        color: #d4af37; 
+        text-decoration: none; 
+        margin: 0 12px; 
+        font-weight: bold; 
+        font-size: 0.75rem; 
+        text-transform: uppercase; 
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        letter-spacing: 0.5px;
+        transition: color 0.2s ease;
+    }
+
+    nav a:hover, .dropdown:hover .dropdown-toggle { 
+        color: #ffffff; /* Text wird beim Drüberfahren weiß */
+    }
+
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        /* Verhindert die Lücke beim Bewegen der Maus: */
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(0, 0, 0, 0.95);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        padding: 8px 0;
+    }
+
+    .dropdown-content a {
+        color: #d4af37;
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.7rem;
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: #ffffff;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    /* --- CONTAINER & SEKTIONEN --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 140px 20px 60px 20px; }
+
+    section {
+        padding: 60px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+        .container {
+            max-width: 900px;
+            margin: 120px auto 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .art-deco-box {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 40px;
+            margin-bottom: 40px;
+            background: rgba(10, 10, 10, 0.6);
+            border-radius: 4px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            text-align: left;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #f1e5ac;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        strong {
+            color: #f1e5ac;
+        }
+
+        .trenner {
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            margin: 40px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: #d4af37; }
+    </style>
+</head>
+<body>
+  <div class="back-container">
+        <a href="index.html" class="back-link">◀ Zurück zur Hauptseite</a>
+    </div>
+
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="anna_mitrowska_start.html">Anna Mitrowska</a>
+
+    <!-- 2. WER WIR SIND -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Über Uns ▾</button>
+        <div class="dropdown-content">
+            <a href="werwirsind.html">Wer wir sind</a>
+            <a href="about_as_am.html">About Us</a>
+			
+        </div>
+    </div>
+
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+           <a href="eleonore_nike_start.html">Eleonore Nike</a>
+            <a href="kinderbuch_becker_start.html">Helmut R. Becker</a>
+
+            <a href="autorenverzeichnis.html">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kataloge ▾</button>
+        <div class="dropdown-content">
+         
+            <a href="katalog_auf_amazon_erschien.html">Auf Amazon erschienen</a>
+            
+        </div>
+    </div>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html">Kinderbuch Start</a>
+           
+            <a href="kinderbuch_aufgabe_fragen.html">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html">Lösungen</a>
+             <a href="kinderbuch_geist_auf_bewerung.html">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html">Verschlüsseln</a>
+            <a href="presse.html">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Privacy</a>
+        </div>
+    </div>
+</nav>
+
+    <div class="container">
+        
+        <h1>◈ Über das Multiversum ◈</h1>
+        <p style="font-style: italic; color: #d4af37; margin-bottom: 50px;">Die Symbiose aus 40 Jahren Expertise, familiärer Tradition und literarischer Vielfalt.</p>
+
+        <!-- Box 1: Das Kollektiv -->
+        <div class="art-deco-box">
+            <h2>Wer wir sind: Das Kollektiv VOG ±³ HUB</h2>
+            <p>Hinter dem Namen <strong>VOG ±³ HUB</strong> steht kein gewöhnliches Autoren-Duo, sondern ein lebendiges, interdisziplinäres Multiversum. Gegründet und geleitet von der Karlsruher Autorin <strong>Anna Mitrowska</strong>, deren kreative DNA tief in der familiären Theatertradition und der Filmwelt verwurzelt ist, bricht dieses Kollektiv bewusst aus dem klassischen Rahmen traditioneller Literatur aus.</p>
+            <p>Unterstützt durch das fachliche Lektorat des Ehepaars <strong>E. Becker & Helmut R. Becker</strong> (Experten für Sozialpädagogik und Kommunikationswesen), verbinden wir erzählerische Leidenschaft mit unerschütterlicher, wissenschaftlicher Tiefe.</p>
+        </div>
+
+        <div class="trenner"></div>
+        <!-- Box 2: Vog HuB -->
+        <div class="art-deco-box">
+        <!-- FUSIONS-ERKLÄRUNG (VOG & HUB) -->
+<div style="background-color: rgba(13, 10, 7, 0.4); padding: 25px; border-radius: 8px; border-left: 4px solid #b8860b; margin-top: 30px;">
+  <h3 style="font-family: 'Cinzel', serif; color: #d4af37; font-size: 1.3rem; margin-top: 0; margin-bottom: 15px; letter-spacing: 1px;">
+    Die Evolution unseres Kollektivs
+  </h3>
+  <p style="margin: 0; line-height: 1.6; color: #f1e5ac; font-size: 1.05rem;">
+    Das Autoren-Multiversum ist aus einer starken Partnerschaft entstanden. Die frühere Firma <strong>VOG &amp; HUB</strong> – geprägt durch das kreative Schaffen von <strong>Viktor Oliver Graf</strong> (VOG) und seinem bewährten Netzwerk (HUB) – wurde vollständig mit dem Autoren-Multiversum fusioniert. Der bewährte „HUB“ ist nun fest integriert, um gemeinsam neue literarische Welten zu erschließen.
+  </p>
+</div>
+
+           
+        </div>
+
+        <div class="trenner"></div>
+
+        <!-- Box 3: Das Fundament -->
+        <div class="art-deco-box">
+            <h2>Das Fundament: Erfahrung im VOG &plusmn;&sup3; HUB &bull; </h2>
+            <p>Unsere Geschichten entstehen nicht im luftleeren Raum. Sie sind das Destillat aus vier Jahrzehnten intensiven Studiums, tiefer Lebenserfahrung und unermüdlicher Arbeit. Jedes Werk greift auf ein echtes, tief verwurzeltes Insider-Wissen zurück, das sich in vier fundamentale Dimensionen aufteilt:</p>
+            <ul>
+                <li><strong>Medizin & Pflegepersonal:</strong> Die Basis für unsere aufrüttelnden Schicksalsromane und messerscharfen Systemkritiken. Hier wird die Realität seziert.</li>
+                <li><strong>Informatik & Daten-Nexus:</strong> Für die präzise, technologische Strukturierung und Logik hinter komplexen Zeitlinien und dystopischen Welten.</li>
+                <li><strong>Wirtschaft & Finanzen:</strong> Fundiertes Hintergrundwissen aus Betriebswirtschaft und Rechnungswesen verleiht unseren Welten eine unerschütterliche Realität.</li>
+                <li><strong>Angewandte Grafik & Kunstmalerei:</strong> Unter der gestalterischen Leitung von <strong>Joanna Elisabeth Beck</strong> entstehen die haptischen, visuellen Cover-Designs, die jede Geschichte zu einem fühlbaren Unikat machen.</li>
+            </ul>
+        </div>
+
+        <div class="trenner"></div>
+
+        <!-- Box 4: Philosophie -->
+        
+        <div class="art-deco-box">
+        <!-- UNSERE PHILOSOPHIE BOX -->
+<div style="background-color: rgba(13, 10, 7, 0.4); padding: 35px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.3); font-family: 'Poppins', sans-serif; color: #f1e5ac;">
+
+  <h2 style="font-family: 'Cinzel', serif; font-size: 1.5rem; color: #d4af37; margin-top: 0; margin-bottom: 25px; letter-spacing: 1px; text-transform: uppercase;">
+    Unsere Philosophie: Freiheit durch Vielfalt
+  </h2>
+
+  <p style="line-height: 1.6; font-size: 1.05rem; margin-bottom: 20px;">
+    Warum nutzen wir Pseudonyme wie <strong>E. Becker &amp; Helmut R. Becker</strong>? und  <strong>Anna Mitrowska & Savani von Varske</strong>, <strong> </strong> oder das Autorenteam <strong>Eleonore Nike &amp; Victor Oliver Graph (VOG)</strong>? Weil ein einziges Menschenleben zu kurz ist, um nur eine einzige Facette der Welt zu zeigen. Unsere Pseudonyme sind keine Täuschung, sondern die verschiedenen Seiten unseres „Cubes“ – unseres schützenden Würfels der Kreativität.
+  </p>
+
+  <p style="line-height: 1.6; font-size: 1.05rem; margin-bottom: 30px;">
+    Ob ein zauberhaftes Naturmärchen, eine historische Heimatsaga aus Karlsruhe, ein packendes Geister-Drama mit krimineller Energie oder eine bissige, systemkritische KI-Komödie: Jedes Werk entspringt derselben Quelle und erscheint unter unserem gemeinsamen Qualitätssiegel.
+  </p>
+
+  <p style="font-style: italic; font-size: 1.1rem; text-align: center; color: #d4af37; line-height: 1.5; margin: 0; padding: 0 10px;">
+    „Wir schreiben nicht, um in eine Schublade zu passen. Wir bauen den Cube für alle, die genau wie wir aus dem Rahmen fallen.“
+  </p>
+
+</div>
+
+          
+        </div>
+
+        <a href="index.html" class="back-link">← Zurück zur Startseite</a>
+    </div>
+
+</body>
+</html>

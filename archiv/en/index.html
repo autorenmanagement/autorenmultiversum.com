@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesellschaftskritik & KI-Komödie | Autoren-Multiversum</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <!-- Krypto-Bibliothek für das geheime Manuskript-Fach -->
+  <script src="https://cloudflare.com"></script>
+
+  <style>
+    /* --- DESIGN-SYSTEM: SCHIMMERNDES GOLD & TIEFE HIGHLIGHTS --- */
+    :root {
+      --gold-primary: #d4af37;
+      --gold-light: #f1e5ac;
+      --bg-card: #0c1526;           /* Sattes Edelstahl-Blau für Karten */
+      --gold-line: rgba(212, 175, 55, 0.4);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      /* Der schimmernde Goldhintergrund für perfekte Schatten */
+      background: radial-gradient(circle at 50% 30%, #f5e9b8 0%, #e6c667 35%, #d4af37 65%, #917013 100%);
+      background-attachment: fixed;
+      color: #16110b; /* Dunkler Text für optimale Lesbarkeit auf Gold */
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      animation: goldSchimmern 15s infinite ease-in-out;
+    }
+
+    @keyframes goldSchimmern {
+      0% { background: radial-gradient(circle at 50% 30%, #f5e9b8 0%, #e6c667 35%, #d4af37 65%, #917013 100%); }
+      50% { background: radial-gradient(circle at 65% 45%, #fbf3cc 0%, #ecd07a 40%, #c59f2a 70%, #80610c 100%); }
+      100% { background: radial-gradient(circle at 50% 30%, #f5e9b8 0%, #e6c667 35%, #d4af37 65%, #917013 100%); }
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      color: #16110b;
+      text-align: center;
+    }
+
+    /* --- MENÜBARRE --- */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(12, 21, 38, 0.95); backdrop-filter: blur(12px);
+      padding: 20px 0; text-align: center; z-index: 1000;
+      border-bottom: 2px solid var(--gold-primary);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    }
+    nav a {
+      color: var(--gold-primary); text-decoration: none; margin: 0 20px;
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s ease;
+    }
+    nav a:hover { color: var(--gold-light); text-shadow: 0 0 10px var(--gold-light); }
+
+    /* --- CONTAINER & SEKTIONEN --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 140px 20px 60px 20px; }
+    
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    /* --- RETRO-FEHLERMELDUNG (REPARIERT) --- */
+    .retro-window {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 360px; background: #c0c0c0; color: black;
+      border: 3px solid; border-color: #fff #808080 #808080 #fff;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.7); z-index: 9999;
+      font-family: 'Courier New', monospace; text-align: left;
+    }
+    .retro-title { background: #000080; color: white; padding: 6px 10px; font-weight: bold; font-size: 13px; }
+    .retro-body { padding: 20px; font-size: 14px; }
+    .retro-btn {
+      background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff;
+      padding: 8px 20px; cursor: pointer; font-weight: bold; display: block; margin: 15px auto 0 auto;
+    }
+    .retro-btn:active { border-color: #808080 #fff #fff #808080; }
+
+    /* --- CYBER-BIBLIOTHEK (KARTEN-HINTERGRÜNDE) --- */
+    .controls {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;
+      margin-bottom: 40px; background: rgba(12, 21, 38, 0.95);
+      padding: 15px; border-radius: 8px; border: 2px solid var(--gold-primary);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .btn {
+      background-color: #03060d; color: white; border: 1px solid var(--gold-primary);
+      padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: 'Cinzel', serif;
+      font-weight: bold; transition: all 0.3s ease;
+    }
+    .btn:hover { background-color: var(--gold-primary); color: #03060d; box-shadow: 0 0 15px rgba(212,175,55,0.4); }
+
+    .library-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 40px; perspective: 1000px;
+    }
+
+    /* Die tiefblauen Boxen werfen auf dem neuen Goldhintergrund phänomenale Schatten! */
+    .book-card {
+      background: linear-gradient(135deg, var(--bg-card), #050b14);
+      border: 2px solid rgba(212, 175, 55, 0.3); border-radius: 8px;
+      padding: 30px; min-height: 250px; display: flex; flex-direction: column;
+      justify-content: space-between; transform-style: preserve-3d;
+      color: #ffffff;
+      transition: transform 0.1s ease, border-color 0.3s ease, box-shadow 0.3s ease; cursor: pointer;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+    }
+    .book-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.6), 0 0 20px rgba(212,175,55,0.2);
+    }
+    .card-content { transform: translateZ(40px); }
+    .card-footer { transform: translateZ(25px); }
+    .book-card h3 { margin-top: 0; color: var(--gold-light); border-bottom: 1px solid var(--gold-line); padding-bottom: 10px; text-align: left; font-family: 'Cinzel', serif; }
+    .genre-tag { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); border: 1px solid var(--gold-primary); padding: 4px 10px; border-radius: 4px; font-size: 11px; text-transform: uppercase; }
+    .date-info { font-size: 12px; color: #8fa0bc; margin-top: 8px; }
+
+    /* --- AUTOREN-TRESOR --- */
+	
+    .crypto-box {
+      background: linear-gradient(135deg, var(--bg-card), #050b14); 
+      border: 2px solid var(--gold-primary);
+      border-radius: 8px; padding: 40px; max-width: 600px; margin: 40px auto;
+      text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      color: #ffffff;
+    }
+    .crypto-box input {
+      background: #03060d; color: white; border: 1px solid var(--gold-primary);
+      padding: 12px; font-size: 16px; border-radius: 4px; width: 80%; text-align: center; margin-bottom: 20px;
+    }
+    #manuskriptBereich {
+      display: none; max-width: 800px; margin: 40px auto;
+      background: #f6f0dd; color: #1c1c1c; padding: 40px; border-radius: 8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6); text-align: left;
+    }
+    .audio-btn {
+      background: #03060d; color: var(--gold-primary); border: 2px solid var(--gold-primary);
+      padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif;
+    }
+    .audio-btn.playing { background: #900; color: white; border-color: #900; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. RETRO-WARNHINWEIS (HIER FUNKTIONIERT DAS WEGKLICKEN JETZT PERFEKT) -->
+  <div class="retro-window" id="computerFehler">
+    <div class="retro-title">⚠️ SYSTEM-WARNUNG: KI_LIEBE.EXE</div>
+    <div class="retro-body">
+      <p style="margin-top:0;">Ihr Browser hat soeben eine Überdosis Realität geladen.</p>
+      <p><strong>Fehler-Code:</strong> ZU_VIELE_GEFÜHLE_404</p>
+      <button class="retro-btn" onclick="schliesseFehler()">Mit Humor fortfahren</button>
+    </div>
+	
+  </div>
+  
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html">← Zum Tempeltor</a>
+    <a href="#bibliothek">Cyber-Regal</a>
+    <a href="#tresor">Autoren-Tresor</a>
+  </nav>
+
+  <div class="container">
+    
+    <!-- TITEL DER WELT -->
+    <!-- HEADER DER BLAUEN WELT -->
+<div style="text-align: center; margin-bottom: 50px; font-family: 'Poppins', sans-serif;">
+  <h1 style="font-size: 2.8rem; margin-bottom: 5px; color: #0d0a07; font-weight: bold;">
+    Gesellschaft, Satire &amp; KI
+  </h1>
+  
+</div>
+
+    <div style="text-align: center; margin-bottom: 60px;">
+           <p style="color: #4a3600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; font-weight: bold;">Die moderne Säule des Multiversums</p>
+    </div>
+
+    <!-- SEKTION 1: HOLOGRAPHISCHE BIBLIOTHEK -->
+    <section id="bibliothek">
+      <h2 style="margin-bottom: 30px;">Die Cyber-Bibliothek</h2>
+      
+      <div class="controls">
+        <button class="btn" onclick="filterGenre('Alle')">Alle Werke</button>
+        <button class="btn" onclick="filterGenre('Komödie')">🤖 KI-Komödie</button>
+        <button class="btn" onclick="filterGenre('Kritik')">📉 Gesellschaft</button>
+        <button class="btn" style="border-color: #00ffcc;" onclick="sortBooks('titel')">A-Z</button>
+        <button class="btn" style="border-color: #00ffcc;" onclick="sortBooks('datum')">Erscheinungsdatum</button>
+      </div>
+
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- SEKTION 2: GESICHERTES PORTAL -->
+    <section id="tresor" style="border-bottom: none;">
+      <h2 style="margin-bottom: 30px;">Gesichertes Manuskript-Archiv</h2>
+      
+      <div class="crypto-box" id="loginBox">
+        <p style="margin-top:0; color: #8fa0bc; font-weight: bold;">Geben Sie das diktiersichere Passwort ein, um Arbeits-Entwürfe freizuschalten:</p>
+        <input type="text" id="passwortEingabe" placeholder="Schlüssel eingeben oder diktieren...">
+        <br>
+        <button class="btn" onclick="entschluessleManuskript()">Portal öffnen</button>
+        <p id="fehlerMeldung" style="color: #ff4444; margin-top: 15px; font-weight: bold;"></p>
+      </div>
+
+      <div id="manuskriptBereich">
+        <button class="audio-btn" id="vorleseBtn" onclick="toggleSpeech()">🔊 Text vorlesen starten</button>
+        <hr style="border:0; border-top:1px solid rgba(0,0,0,0.1); margin:20px 0;">
+        <div id="manuskriptText"></div>
+      </div>
+    </section>
+	    <!-- SEKTION 3: ÜBER DIE AUTOREN (AKKORDEON IM HIGH-TECH-LOOK) -->
+    <section id="autoren" style="border-bottom: none; padding-top: 40px;">
+      <h2 style="margin-bottom: 30px;">Das Ermittler-Team</h2>
+      
+      <div class="accordion-wrapper">
+        <!-- Box 1: Anna Mitrowska -->
+        <details class="mystery-box">
+          <summary>◈ Anna Mitrowska</summary>
+          <div class="accordion-content">
+            <p><strong>Anna Mitrowska</strong> bringt die scharfe, gesellschaftskritische Perspektive in das Duo ein. Mit einem feinen Gespür für die Absurditäten der modernen digitalen Welt und die Verstrickungen der Künstlichen Intelligenz erweckt sie Charaktere zum Leben, die zwischen Koks, Liebe und Algorithmen die Balance suchen.</p>
+          </div>
+        </details>
+
+        <!-- Box 2: Savani von Varske -->
+        <details class="mystery-box">
+          <summary>◈ Savani von Varske</summary>
+          <div class="accordion-content">
+            <p><strong>Savani von Varske</strong> ist die Meisterin des feinsinnigen Humors und des Sarkasmus. Ihre Geschichten sezieren die moderne Gesellschaft mit einem Augenzwinkern und rasanter Slapstick-Energie. Wenn Informatik auf pure menschliche Emotionen trifft, sorgt sie für die unvorhersehbaren Wendungen.</p>
+          </div>
+        </details>
+
+        <!-- Box 3: Lektor Becker -->
+        <details class="mystery-box">
+          <summary>◈ Lektor Becker</summary>
+          <div class="accordion-content">
+            <p>Als das unbestechliche Auge im Hintergrund sorgt <strong>Lektor Becker</strong> dafür, dass der rote Faden in den komplexen Welten des Multiversums niemals reißt. Er feilt an den Nuancen, um die perfekte Balance zwischen Gesellschaftskritik und humorvoller Komödie zu garantieren.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- HIER DIE STYLES FÜR DAS MODERNE AKKORDEON -->
+    <style>
+      .accordion-wrapper {
+        max-width: 800px;
+        width: 100%;
+        margin: 20px auto 0 auto;
+      }
+
+      /* Die tiefblauen Boxen passen sich perfekt an deine Cyber-Karten an */
+      .mystery-box {
+        background: linear-gradient(135deg, var(--bg-card), #050b14) !important;
+        border: 2px solid rgba(212, 175, 55, 0.3) !important;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        transition: all 0.4s ease;
+        overflow: hidden;
+      }
+
+      .mystery-box[open], .mystery-box:hover {
+        border-color: var(--gold-primary) !important;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.15);
+      }
+
+      summary {
+        padding: 20px 25px;
+        font-size: 1.2rem;
+        font-family: 'Cinzel', serif;
+        color: var(--gold-light) !important;
+        cursor: pointer;
+        outline: none;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        user-select: none;
+      }
+
+      summary::-webkit-details-marker { display: none; }
+
+      summary::after {
+        content: "▼";
+        color: var(--gold-primary);
+        font-size: 0.9rem;
+        transition: transform 0.4s ease;
+      }
+
+      .mystery-box[open] summary::after {
+        transform: rotate(-180deg);
+      }
+
+      .accordion-content {
+        padding: 5px 35px 30px 35px;
+        color: #e0e6f0; /* Leicht helleres Cyber-Weißblau für hervorragenden Kontrast */
+        line-height: 1.8;
+        font-size: 15px;
+        border-top: 1px solid var(--gold-line);
+        animation: aufgleiten 0.5s ease-out forwards;
+        text-align: left;
+      }
+
+      @keyframes aufgleiten {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+
+
+  </div>
+
+  <script>
+    // 1. Schließen-Funktion für das graue Fenster
+    function schliesseFehler() {
+      document.getElementById('computerFehler').style.display = 'none';
+    }
+
+    // 2. Deine JavaScript-Datenbank
+    const books = [
+      { titel: "Liebe, Kokain & Algorithmen", autor: "Eleonore Nike", genre: "Komödie", datum: "2026-11-14", text: "Eine rasant-sarkastische Liebeskomödie im Zeitalter der Künstlichen Intelligenz. Was passiert, wenn der Algorithmus die Gefühle übernimmt?" },
+      { titel: "Das gläserne Netzwerk", autor: "Vo Graph", genre: "Kritik", datum: "2026-10-05", text: "Eine tiefgründige Gesellschaftskritik über die totale Vernetzung und den Verlust der echten, analogen Geheimnisse." },
+      { titel: "Herzschlag aus Ziffern", autor: "Eleonore Nike", genre: "Komödie", datum: "2026-12-20", text: "Wenn eine künstliche Intelligenz versucht, die menschliche Romantik zu erlernen – Slapstick und Informatik pur." }
+    ];
+
+    let currentGenre = 'Alle';
+
+    function displayBooks(booksToRender) {
+      const grid = document.getElementById('libraryGrid');
+      grid.innerHTML = ""; 
+
+      booksToRender.forEach(book => {
+        const formattedDate = book.datum.split('-').reverse().join('.');
+        const cardHTML = `
+          <div class="book-card" onmousemove="js3DEffect(event, this)" onmouseleave="reset3DEffect(this)">
+            <div class="card-content">
+              <h3>${book.titel}</h3>
+              <p style="font-style: italic; color: var(--gold-primary); margin-bottom: 10px;">von ${book.autor}</p>
+              <p>${book.text}</p>
+            </div>
+            <div class="card-footer">
+              <span class="genre-tag">${book.genre}</span>
+              <div class="date-info">Erscheint: ${formattedDate}</div>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += cardHTML;
+      });
+    }
+
+    // 3D-Kipp-Hologramm-Effekt
+    function js3DEffect(e, card) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      card.style.transform = `perspective(1000px) rotateX(${-y / 15}deg) rotateY(${x / 15}deg)`;
+    }
+
+    function reset3DEffect(card) {
+      card.style.transition = "transform 0.5s ease";
+      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+      setTimeout(() => { card.style.transition = "transform 0.1s ease"; }, 500);
+    }
+
+    // Filtern & Sortieren
+    function filterGenre(genre) {
+      currentGenre = genre;
+      if (genre === 'Alle') displayBooks(books);
+      else displayBooks(books.filter(b => b.genre === genre));
+    }
+
+    function sortBooks(criteria) {
+      let booksToSort = currentGenre === 'Alle' ? [...books] : books.filter(b => b.genre === currentGenre);
+      if (criteria === 'titel') booksToSort.sort((a, b) => a.titel.localeCompare(b.titel));
+      else if (criteria === 'datum') booksToSort.sort((a, b) => new Date(b.datum) - new Date(a.datum));
+      displayBooks(booksToSort);
+    }
+
+    // --- SECURE WORKFLOW FOR MANUSCRIPTS ---
+    const geheimeBotschaft = "Bravo! Das System läuft fehlerfrei. Das Manuskript zu 'Liebe, Kokain & Algorithmen' wurde erfolgreich dekomprimiert. Starten Sie das Vorlesen für die Korrekturarbeit.";
+    let unverschluesselterText = geheimeBotschaft;
+    let sprichtGerade = false;
+
+    function entschluessleManuskript() {
+      let eingabe = document.getElementById('passwortEingabe').value;
+      const fehler = document.getElementById('fehlerMeldung');
+      
+      let bereinigtesPasswort = eingabe.trim().toLowerCase().replace(/[\s.,\/#!$%\^&\*;:{}=\-_`~()]/g, "");
+      
+      if (bereinigtesPasswort === "karlsruhe2026") {
+        document.getElementById('manuskriptText').innerText = unverschluesselterText;
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('manuskriptBereich').style.display = 'block';
+      } else {
+        fehler.innerText = "❌ Zugriff verweigert. System-Schlüssel fehlerhaft.";
+      }
+    }
+
+    function toggleSpeech() {
+      const btn = document.getElementById('vorleseBtn');
+      if (sprichtGerade) {
+        window.speechSynthesis.cancel();
+        sprichtGerade = false;
+        btn.classList.remove('playing');
+        btn.innerHTML = "🔊 Text vorlesen starten";
+      } else {
+        const sprachAusgabe = new SpeechSynthesisUtterance(unverschluesselterText);
+        sprachAusgabe.lang = 'de-DE';
+        sprachAusgabe.onend = function() {
+          sprichtGerade = false;
+          btn.classList.remove('playing');
+          btn.innerHTML = "🔊 Text vorlesen starten";
+        };
+        window.speechSynthesis.speak(sprachAusgabe);
+        sprichtGerade = true;
+        btn.classList.add('playing');
+        btn.innerHTML = "🛑 Vorlesen stoppen";
+      }
+    }
+
+    // Startbefehl
+    displayBooks(books);
+	
+	    // --- DER RETRO-INFORMATIK-SCHERZ (3-STUFIGES POP-UP) ---
+    let fehlerStufe = 1;
+
+    function schliesseFehler() {
+      const titel = document.querySelector('.retro-title');
+      const bodyText = document.querySelector('.retro-body p');
+      const btn = document.querySelector('.retro-btn');
+
+      if (fehlerStufe === 1) {
+        // SCHRITT 2: Das zweite Fenster ploppt auf
+        titel.innerText = "🚨 ALGORITHMUS-OVERLOAD: REBOOT!";
+        bodyText.innerHTML = "<strong>Achtung:</strong> Klicke nicht noch einmal, sonst verliebt sich die KI in dein Smartphone.";
+        btn.innerText = "Trotzdem klicken";
+        fehlerStufe = 2;
+      } 
+      else if (fehlerStufe === 2) {
+        // SCHRITT 3: Das letzte, freche Fenster
+        titel.innerText = "🛸 VERBINDUNG ZUM MULTIVERSUM...";
+        bodyText.innerHTML = "Letzte Warnung: Du verlässt jetzt die Realität. Willkommen in der Welt von Liebe, Koks & Algorithmen!";
+        btn.innerText = "Ich bin bereit! (Schließen)";
+        fehlerStufe = 3;
+      } 
+      else {
+        // Erst jetzt schließt sich das Fenster komplett
+        document.getElementById('computerFehler').style.display = 'none';
+      }
+    }
+
+  </script>
+
+</body>
+</html>

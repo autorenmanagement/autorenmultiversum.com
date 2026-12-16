@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vereins-Team | Cyber-Bibliothek</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #d1b46a;       /* Das edle, matte Gold im Hintergrund */
+            --card-bg: #091629;        /* Das tiefe Nachtblau/Schwarz der Karten */
+            --line-color: #d1b46a;     /* Goldene Akzentlinien */
+            --text-light: #ffffff;     /* Weißer Text für Kontrast */
+            --text-gold: #e2c98a;      /* Hellgold für Autoren/Kategorien */
+        }
+
+       body {
+    margin: 0;
+    padding-top: 130px; /* KORREKTUR: 'px' hinzugefügt und auf top beschränkt */
+    background-color: var(--bg-color);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+
+
+        /* --- SPRACHBAR (Identisch mit Mutterseite) --- */
+        .lang-bar {
+            background-color: var(--card-bg);
+            padding: 120px 130px;
+            text-align: right;
+            border-bottom: 1px solid rgba(209, 180, 106, 0.3);
+        }
+
+        .lang-bar button {
+            background: none;
+            border: none;
+            color: #a0a5b0;
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-bar button.active, .lang-bar button:hover {
+            color: var(--text-gold);
+            text-shadow: 0 0 10px rgba(226, 201, 138, 0.4);
+        }
+
+        .container {
+            overflow-x: hidden;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            text-align: center;
+            color: #000000;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #333333;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(209, 180, 106, 0.3);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--line-color);
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            padding: 25px 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* --- GOLDENE, TANZENDE BUCHSTABEN --- */
+        .letter-title {
+            font-family: 'Cinzel', serif;
+            font-size: 60px;
+            font-weight: 700;
+            width: 100px;
+            line-height: 1;
+            margin: 0;
+            color: var(--text-gold);
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-60px) scale(0.5) rotate(-25deg);
+        }
+
+        .letter-title.bounce-in {
+            animation: fallAndBounce 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes fallAndBounce {
+            0% { opacity: 0; transform: translateY(-80px) scale(0.4) rotate(-30deg); }
+            60% { opacity: 1; transform: translateY(15px) scale(1.1) rotate(10deg); }
+            80% { transform: translateY(-8px) scale(0.95) rotate(-5deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        .accordion-header:hover .letter-title.bounce-in {
+            animation: hoverDance 0.5s ease infinite alternate;
+        }
+
+        @keyframes hoverDance {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-12px) scale(1.05) rotate(6deg); }
+        }
+
+        .names-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            flex-grow: 1;
+            color: var(--text-light);
+        }
+
+        .names-preview span {
+            color: var(--text-gold);
+        }
+
+        .icon {
+            font-size: 16px;
+            color: var(--text-gold);
+            transition: transform 0.3s ease;
+            padding-right: 10px;
+        }
+
+        .icon::before {
+            content: "▼";
+        }
+
+        .accordion-item.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-box {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .profile {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border: 1px solid rgba(209, 180, 106, 0.15);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            font-family: 'Cinzel', serif;
+            color: var(--text-light);
+        }
+
+        .profile .role {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-gold);
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .profile p {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b0c2de;
+            flex-grow: 1;
+        }
+
+        .genre-label {
+            border: 1px solid var(--text-gold);
+            align-self: flex-start;
+            color: var(--text-gold);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            letter-spacing: 1.5px;
+            border-radius: 2px;
+            margin-top: auto;
+        }
+/* --- COMPACT GOLD NAV --- */
+.lang-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgb(15, 23, 42);
+    text-align: right;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    z-index: 1001; /* Liegt ganz oben */
+    height: 45px;
+}
+
+nav {
+    position: absolute;
+    top: 45px; /* Rutscht genau unter die 45px hohe Sprachleiste */
+    left: 0;
+    width: 100%;
+    background: rgb(15, 23, 42);
+    padding: 15px 0;
+    text-align: center;
+    z-index: 1000;
+    border-bottom: 1px solid var(--gold-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+nav a, .dropdown-toggle {
+    color: var(--text-gold);
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Cinzel', serif;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+nav a:hover, .dropdown:hover .dropdown-toggle {
+    color: var(--gold-accent);
+}
+
+/* --- DROPDOWN LOGIK --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    /* KORREKTUR: Padding und Margin-Hacks entfernt, damit Flexbox sauber bleibt */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: rgba(15, 23, 42, 0.98);
+    min-width: 240px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid var(--gold-border);
+    padding: 8px 0;
+    margin-top: 10px; /* Visueller Abstand nach unten */
+}
+
+/* NEU: Die unsichtbare Brücke, die das Schließen beim Hovern verhindert */
+.dropdown-content::before {
+    content: '';
+    position: absolute;
+    top: -12px; /* Schließt die 10px Lücke + 2px Puffer nach oben */
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: transparent; /* Unsichtbar, fängt aber die Maus ab */
+}
+
+.dropdown-content a {
+    color: var(--text-muted);
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    margin: 0;
+    font-size: 0.75rem;
+    font-family: 'Poppins', sans-serif;
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+.dropdown-content a:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--gold-accent);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+#genre-vdb {
+    display: inline-block;
+    color: #c5a880;          /* Dein edles Gold */
+    border: 1px solid #c5a880; /* Goldener Rahmen */
+    padding: 10px 20px;
+    text-decoration: none;   /* Entfernt den typischen Link-Unterstrich */
+    cursor: pointer;
+}
+
+#genre-vdb:hover {
+    background-color: #c5a880; /* Button füllt sich mit Gold beim Drüberfahren */
+    color: #0b1528;            /* Schrift wird dunkelblau */
+}
+
+
+    </style>
+</head>
+<body>
+
+ <!-- SPRACHBAR -->
+<div class="lang-bar">
+    <button onclick="changeLanguage('en')" id="btn-en">English</button>
+    <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+    <button onclick="changeLanguage('de')" id="btn-de" class="active">Deutsch</button>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="eleonore_nike_start.html" id="nav-start">Eleonore Nike</a>
+
+    <!-- 2. WER WIR SIND -->
+    <a href="about_as_en.html"  id="nav-about">Über Uns</a>
+        
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle"style="color: var(--gold-accent);" id="nav-authors-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+            <a href="anna_mitrowska_start.html" id="nav-author1">Anna Mitrowska</a>
+            <a href="kinderbuch_becker_start.html" id="nav-author2">Helmut R. Becker</a>
+            <a href="autorenverzeichnis.html" id="nav-authorlist">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <a href="katalog.html" id="nav-catalog">Katalog</a>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-kids-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html" id="nav-kid1">Kinderbuch Start</a>
+            <a href="kinderbuch_aufgabe_fragen.html" id="nav-kid2">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html" id="nav-kid3">Lösungen</a>
+            <a href="kinderbuch_geist_auf_bewerung.html" id="nav-kid4">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-extras-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html" id="nav-extra1">Verschlüesseln</a>
+            <a href="presse.html" id="nav-extra2">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-legal-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html" id="nav-legal1">Impressum</a>
+            <a href="datenschutz.html" id="nav-legal2">Privacy</a>
+        </div>
+    </div>
+</nav>
+    <div class="container">
+        <div class="section-title" id="main-title">Gesellschaft, Satire & Kinderbücher</div>
+        <div class="section-subtitle" id="main-subtitle">Die moderne Säule des Multiversums</div>
+
+      <!-- BUCHSTABE A -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">A</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-jacob">Plot-Designer</span>: <span>Jacob zu Asia </span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Jacob zu Asia </h3>
+                        <span class="role" id="role-jacob">Plot-Designer</span>
+                        <p id="desc-jacob">id="desc-jacob">Er bestimmt das Plot-Modell, plant Cliffhanger, Wendepunkte und Krisen, steuert das Erzähltempo, vermeidet Logikfehler und erstellt detaillierte Kapitel-Blueprints.</p>
+                <p id="desc-jacob-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-jacob-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-jacob-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-jacob-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-jacob">Gesellschaftskritik mit Geistern</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>  
+
+
+       <!-- BUCHSTABE B -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">B</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-e-becker">Story-Architect</span>: <span>E. Becker</span></div>
+                    <div><span id="prev-role-h-becker">Autor</span>: <span>Helmut Rainer Becker</span></div>
+                    <div><span id="prev-role-vdb">Webdesign</span>: <span>Von der Beek</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>E. Becker</h3>
+                        <span class="role" id="role-e-becker">Story-Architect</span>
+                        <p id="desc-e-becker">id="desc-e-becker">Hier kannst du die deutsche Biografie für E. Becker einfügen.</p>
+                <p id="desc-e-becker-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-e-becker-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-e-becker-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-e-becker-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-e-becker">Kinderbücher</div>
+                    </div>
+                    <div class="profile">
+                        <h3>Helmut R. Becker</h3>
+                        <span class="role" id="role-h-becker">Autor und Lektor</span>
+                        <p id="desc-h-becker">id="desc-h-becker">Hier kannst du die deutsche Biografie für Helmut Rainer Becker einfügen.</p>
+                <p id="desc-h-becker-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-h-becker-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-h-becker-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-h-becker-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-h-becker">Kinderbücher</div>
+                    </div>
+                    <div class="profile">
+                        <h3>Joe von der Beek</h3>
+                        <span class="role" id="role-vdb">Webdesign & Webentwicklung</span>
+                        <p id="desc-vdb">id="desc-vdb">Wir bieten professionelles Webdesign und Web Development an. Webdesign beinhaltet die visuelle Gestaltung (Farbkonzepte, Typografie, UX). Web Development beinhaltet die technische Umsetzung mit HTML, CSS und JavaScript.</p>
+                <p id="desc-vdb-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-vdb-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-vdb-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-vdb-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <a href="#portfolio-vdb" class="genre-label" id="genre-vdb">PORTFOLIO ANSEHEN</a>
+
+
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUCHSTABE G -->
+     
+
+       
+
+        <!-- BUCHSTABE M -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">M</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-mitrowska">Autor</span>: <span>Anna Mitrowska</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Anna Mitrowska</h3>
+                        <span class="role" id="role-mitrowska">Autor</span>
+                        <p id="desc-mitrowska">id="desc-mitrowska">none.</p>
+                <p id="desc-mitrowska-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-mitrowska-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-mitrowska-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-mitrowska-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-mitrowska">Krimi & Mystery Baden</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUCHSTABE N -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">N</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-nike">Übersetzerin</span>: <span>Eleonore Nike</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Eleonore Nike</h3>
+                        <span class="role" id="role-nike">Autor</span>
+                        <p id="desc-nike">id="desc-nike">Eine rasant-sarkastische Liebeskomödie im Zeitalter der Künstlichen Intelligenz. Was passiert, wenn der Algorithmus die Gefühle übernimmt?</p>
+                <p id="desc-nike-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-nike-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-nike-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-nike-pl" style="display:none;">Polskie tłumaczenie wkrótce...<br><br><p>Für den amerikanischen Markt vollbringt Ellen Nike eine literarische Maßarbeit, die weit über das bloße Dolmetschen hinausgeht. Ihre größte Herausforderung besteht darin, Geschichten für die Kultur von North Dakota zu adaptieren – eine Region, die durch weite Landschaften, tiefe Traditionen und eine ganz eigene Mentalität geprägt ist.<br> Ihre größte Herausforderung besteht darin, Geschichten für die Kultur von North Dakota zu adaptieren – eine Region, die durch weite Landschaften, tiefe Traditionen und eine ganz eigene Mentalität geprägt ist.In den drei Kern-Genres, die sie betreut, muss sie dabei völlig unterschiedliche kulturelle Hürden bewältigen:Im historischen Roman prallen Welten aufeinander. Regionale europäische Hierarchien oder Jahrhunderte alte Adelsstrukturen sind im Mittleren Westen der USA gänzlich unbekannt. Ellen Nike übersetzt nicht nur Sprache, sie übersetzt Geschichte. Sie baut Brücken, damit die historischen Verflechtungen für die Leser in North Dakota greifbar und logisch werden.<br><br>Im Gesellschaftsroman steht sie vor der Aufgabe, die Mentalität umzudeuten. Deutsche Sitten, europäische Gesellschaftskritik oder subtiler, regionaler Humor zünden in den USA nicht ohne Anpassung. Sie muss die soziale Kritik so verpacken, dass sie das amerikanische Wertegefühl, den dortigen Gemeinschaftssinn und die lokalen Bräuche widerspiegelt, ohne den Kern der Aussage zu verfälschen.<br><br>Im Familiendrama oder Kinderbuch zeigt sich schließlich die universelle Wahrheit ihrer Arbeit. Während das Setting an die Weite und den Alltag von North Dakota angepasst werden muss, bleibt eine Konstante weltweit unberührt: Das Wesen der Kinder. Ihre Verspieltheit, ihre unschuldige Neugier und ihre unbeschwerte Art sind hüben wie drüben absolut identisch.Ellen Nike schafft es meisterhaft, diese Brücke zu schlagen – sie bewahrt die Seele der erfundenen Charaktere und erweckt sie in einer neuen Heimat zum Leben.</p>
+                        <div class="genre-label" id="genre-nike">Gesellschaftskritik & Komödie</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUCHSTABE S -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">S</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-szymanska">Übersetzerin</span>: <span>Ella Schimanska</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Ella Szymanska (Aussprache Schimanska)</h3>
+                        <span class="role" id="role-szymanska">Übersetzerin</span>
+                        <p id="desc-szymanska">id="desc-szymanska">Hier kannst du den deutschen Text für die Übersetzerin Ella Szymanska einfügen.</p>
+                <p id="desc-szymanska-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-szymanska-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-szymanska-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-szymanska-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-szymanska">Übersetzung</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      
+<!-- BUCHSTABE B (Joanna Elisabeth Beck) -->
+
+<div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+        <div class="letter-title">B</div>
+        <div class="names-preview">
+            <div><span id="prev-role-beck">Multiversum Managerin</span>: <span>Joanna Elisabeth Beck</span></div>
+        </div>
+        <div class="icon"></div>
+    </div>
+    <div class="accordion-content">
+        <div class="profile-box">
+            <div class="profile">
+                <h3>Joanna Elisabeth Beck</h3>
+                <span class="role" id="role-beck">Multiversum Managerin</span>
+              
+                <p id="desc-beck-en" style="display:none;">Here you can insert the English introduction for our Multiverse Manager Joanna Elisabeth Beck.</p>
+                <p id="desc-beck-pl" style="display:none;">Tutaj możesz wstawić polski tekst wprowadzający dla naszej menedżerki uniwersum Joanny Elisabeth Beck.
+                <p id="desc-beck-en" style="display:none;">Creativity Knows No BarriersIn the past, I worked as a graphic designer and illustrator. Today, my hands are unfortunately working against me – the price for countless miles on a motorcycle in the wind, endless hours typing at the PC, and heavy work in the garden. My joints are on strike, and drawing by hand has become impossible due to the shaking.But my imagination cannot be stopped. To bring our book projects to life, I have learned to rescue myself digitally. I create shaky rough sketches and use the AI program Gemini as my tool. I direct the system with my ideas and artistic experience until the design perfectly matches my vision.I no longer type – I dictate. I no longer draw by hand – I guide the digital paintbrush. The result is 100% my art, translated into a new era..</p>
+                <p id="desc-beck-pl" style="display:none;">Kreatywność nie zna barierW przeszłości pracowałam jako graficzka i ilustratorka. Dziś moje ręce niestety odmawiają posłuszeństwa – to rachunek za tysiące kilometrów przejechanych motocyklem na wietrze, niezliczone godziny spędzone przed komputerem i ciężką pracę w ogrodzie. Moje stawy strajkują, a rysowanie odręczne stało się niemożliwe z powodu drżenia dłoni.Moja wyobraźnia nie daje się jednak zatrzymać. Aby powołać do życia nasze projekty książkowe, nauczyłam się szukać ratunku w technologii cyfrowej. Tworzę niepewne, surowe szkice i używam programu AI Gemini jako mojego narzędzia. Kieruję systemem za pomocą moich pomysłów i artystycznego doświadczenia tak długo, aż projekt dokładnie odzwierciedli moją wizję.Już nie piszę na klawiaturze – dyktuję. Nie rysuję ręką – kieruję cyfrowym pędzlem. Wynik to w stu procentach moja sztuka, tylko przełożona na nowe czasy..
+                
+                <!-- Versteckte Sprachfelder für Python -->
+                <p id="desc-beck-en" style="display:none;">Creativity Knows No BarriersIn the past, I worked as a graphic designer and illustrator. Today, my hands are unfortunately working against me – the price for countless miles on a motorcycle in the wind, endless hours typing at the PC, and heavy work in the garden. My joints are on strike, and drawing by hand has become impossible due to the shaking.But my imagination cannot be stopped. To bring our book projects to life, I have learned to rescue myself digitally. I create shaky rough sketches and use the AI program Gemini as my tool. I direct the system with my ideas and artistic experience until the design perfectly matches my vision.I no longer type – I dictate. I no longer draw by hand – I guide the digital paintbrush. The result is 100% my art, translated into a new era.</p>
+                <p id="desc-beck-pl" style="display:none;">Kreatywność nie zna barierW przeszłości pracowałam jako graficzka i ilustratorka. Dziś moje ręce niestety odmawiają posłuszeństwa – to rachunek za tysiące kilometrów przejechanych motocyklem na wietrze, niezliczone godziny spędzone przed komputerem i ciężką pracę w ogrodzie. Moje stawy strajkują, a rysowanie odręczne stało się niemożliwe z powodu drżenia dłoni.Moja wyobraźnia nie daje się jednak zatrzymać. Aby powołać do życia nasze projekty książkowe, nauczyłam się szukać ratunku w technologii cyfrowej. Tworzę niepewne, surowe szkice i używam programu AI Gemini jako mojego narzędzia. Kieruję systemem za pomocą moich pomysłów i artystycznego doświadczenia tak długo, aż projekt dokładnie odzwierciedli moją wizję.Już nie piszę na klawiaturze – dyktuję. Nie rysuję ręką – kieruję cyfrowym pędzlem. Wynik to w stu procentach moja sztuka, tylko przełożona na nowe czasy..</p>
+                
+                <div class="genre-label">Management</div>
+            </div>
+        </div>
+    </div>
+</div>
+       
+
+        <!-- BUCHSTABE G -> JETZT ALS KREUZ-SYMBOL -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <!-- HIER GEÄNDERT: Das edle Kreuz-Symbol eingefügt -->
+                <div class="letter-title">†</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-graph">Graue Eminenz-Verleger</span>: <span>Victor Oliver Graph</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Victor O. Graph</h3>
+                        <span class="role" id="role-graph">Co Autor</span>
+                        <!-- HIER AUCH DIE DOPPELTEN/KAPUTTEN ZEILEN IM TEXT BEREINIGT: -->
+                        <p id="desc-graph">Eine tiefgründige Gesellschaftskritik über die totale Vernetzung und den Verlust der echten, analogen Geheimnisse.</p>
+                        <p id="desc-graph-en" style="display:none;">English translation coming soon...</p>
+                        <p id="desc-graph-pl" style="display:none;">Polskie tłumaczenie wkrótce...</p>
+                        <div class="genre-label" id="genre-graph">Gesellschaftskritik</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+ <!-- BUCHSTABE V -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">V</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-varke">Co Autor</span>: <span>Savani von Varke</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Savani von Varke</h3>
+                        <span class="role" id="role-varke">Co Autor (im Ruhestand)</span>
+                        <p id="desc-varke">hat Deutschland verlassen.</p>
+                        <p id="desc-varke-en" style="display:none;">English translation coming soon...</p>
+                        <p id="desc-varke-pl" style="display:none;">Polskie tłumaczenie wkrótce...</p>
+                        <div class="genre-label" id="genre-varke">Medizin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <!-- ARCHIVIERTES MATERIAL (BECKER) - VISUELL HINTENANGESTELLT -->
+        <div class="accordion-item" style="opacity: 0.35; filter: grayscale(100%); border: 1px solid rgba(255,255,255,0.1);">
+            <div class="accordion-header" onclick="toggleAccordion(this)" style="cursor: pointer;">
+                <!-- Neutrale Archiv-Box statt Name oder stolzer Buchstabe -->
+                <div class="letter-title" style="font-size: 1.2rem; color: #888;">🗎</div>
+                <div class="names-preview">
+                    <div style="color: #888;"><span id="prev-role-becker">Archivbestand</span>: <span>H. R. Becker</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box" style="background: rgba(0,0,0,0.4);">
+                    <div class="profile">
+                        <h3 style="color: #aaa;">H. R. Becker</h3>
+                        <span class="role" id="role-becker" style="color: #666; font-style: italic;">Ehemaliger Co-Autor (Inaktiv)</span>
+                        <p id="desc-becker" style="color: #888;">Frühere Beiträge zu den Kinderbuch-Welten und gemeinsamen Märchen-Fragmenten.</p>
+                        <div class="genre-label" id="genre-becker" style="background: #333; color: #777; border: 1px solid #444;">Archiv</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+ <!-- ********************************************************************** -->
+   <!-- BUCHSTABE N -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">N</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-varke">Autor</span>: <span>None</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>None</h3>
+                        <span class="role" id="role-varke">Autor</span>
+                        <p id="desc-varke">id="desc-varke">None.</p>
+                <p id="desc-varke-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-varke-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-varke-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-varke-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-varke">None</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+   <!-- BUCHSTABE N -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <div class="letter-title">N</div>
+                <div class="names-preview">
+                    <div><span id="prev-role-graph">Neuer Mitglied</span>: <span>Dein Name</span></div>
+                </div>
+                <div class="icon"></div>
+            </div>
+            <div class="accordion-content">
+                <div class="profile-box">
+                    <div class="profile">
+                        <h3>Vorname, Name</h3>
+                        <span class="role" id="role-graph">Autor</span>
+                        <p id="desc-graph">id="desc-graph">.</p>
+                <p id="desc-graph-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-graph-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                <p id="desc-graph-en" style="display:none;">English translation coming soon...</p>
+                <p id="desc-graph-pl" style="display:none;">Polskie tłumaczenie wkrótce...
+                        <div class="genre-label" id="genre-graph">Gesellschaftskritik</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTORENSUCHE ANZEIGE -->
+        <section style="max-width: 850px; margin: 60px auto; text-align: center; padding: 20px;">
+            <h3 id="search-title" style="font-family: 'Cinzel', serif; font-size: 1.6rem; color: #17120a; margin-top: 0; margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold;">
+                Wir erweitern das Multiversum: Autoren gesucht!
+            </h3>
+            <p id="search-p1" style="color: #3b2f0c; font-size: 1.05rem; margin-bottom: 20px; line-height: 1.8;">
+                Unser kreativer „Cube“ wächst ständig weiter. Um die Facetten unseres Multiversums noch bunter zu gestalten, sucht das Team von <strong>VOG³ HUB</strong> Verstärkung in den Genres, die wir selbst noch nicht bespielen.
+            </p>
+            <p id="search-p2" style="font-size: 1.1rem; font-weight: bold; color: #17120a; margin-bottom: 20px; font-family: 'Cinzel', serif; letter-spacing: 1px;">
+                Schreiben Sie leidenschaftliche Liebesromane oder fesselnde, klassische Krimis?
+            </p>
+            <p id="search-p3" style="color: #3b2f0c; font-size: 1.05rem; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+                Wenn Sie nicht in starre Schubladen passen wollen, eine hohe Qualität schätzen und Teil unseres unabhängigen Autoren-Teams werden möchten, freuen wir uns auf Ihre Vorstellung und Textproben!
+            </p>
+            <a href="mailto:artbecko@web.de?subject=Bewerbung als Autor für das Multiversum" id="search-btn" style="display: inline-block; background: #17120a; color: #e6cb7b; text-decoration: none; padding: 14px 30px; font-size: 1rem; font-weight: bold; font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; border: 1px solid #17120a; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;" onmouseover="this.style.transform='scale(1.03)'; this.style.background='#3b2f0c';" onmouseout="this.style.transform='scale(1)'; this.style.background='#17120a';">
+                Jetzt Kontakt aufnehmen
+            </a>
+        </section>
+<!-- Hier beginnt Joes Portfolio-Bereich -->
+<div id="portfolio-vdb" style="margin-top: 50px; padding: 40px; border: 1px solid #c5a880; background-color: #0b1528;">
+    
+    <h2 style="color: #c5a880; font-family: serif; text-align: center; margin-bottom: 30px;">
+        DIGITALE BÜHNENBILDER & WEBDESIGN
+    </h2>
+    
+    <p style="color: #ffffff; text-align: center; max-width: 800px; margin: 0 auto 40px auto; line-height: 1.6;">
+        Hinter jedem großen Werk steht eine visuelle Identität. Joe von der Beek konzipiert und programmiert maßgeschneiderte Webauftritte, die Geschichten im digitalen Raum fühlbar machen.
+    </p>
+
+    <!-- Die drei Kern-Angebote von Joe -->
+    <div style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+        
+        <!-- Angebot 1 -->
+        <div style="flex: 1; min-width: 250px; padding: 20px; background-color: #112240; border-radius: 4px;">
+            <h3 style="color: #c5a880;">1. UI/UX & Layout-Design</h3>
+            <p style="color: #cccccc; font-size: 14px; line-height: 1.5;">
+                Visuelle Konzeption, harmonische Farbwelten und maßgeschneiderte Typografie. Perfekt abgestimmt auf die Atmosphäre Ihres Projekts.
+            </p>
+        </div>
+
+        <!-- Angebot 2 -->
+        <div style="flex: 1; min-width: 250px; padding: 20px; background-color: #112240; border-radius: 4px;">
+            <h3 style="color: #c5a880;">2. Web Development</h3>
+            <p style="color: #cccccc; font-size: 14px; line-height: 1.5;">
+                Saubere technische Umsetzung mit HTML, CSS und JavaScript. Barrierefrei, responsiv für Smartphones und blitzschnell geladen.
+            </p>
+        </div>
+
+        <!-- Angebot 3 -->
+        <div style="flex: 1; min-width: 250px; padding: 20px; background-color: #112240; border-radius: 4px;">
+            <h3 style="color: #c5a880;">3. CMS & WordPress</h3>
+            <p style="color: #cccccc; font-size: 14px; line-height: 1.5;">
+                Pflegeleichte Systeme, damit Sie Ihre Inhalte und Bücher später ohne Programmierkenntnisse selbst verwalten können.
+            </p>
+        </div>
+
+    </div>
+    
+</div>
+
+    </div>
+
+  <script>
+    // 1. Akkordeon-Logik (Öffnen/Schließen)
+    function toggleAccordion(header) {
+        const item = header.parentElement;
+        const content = item.querySelector('.accordion-content');
+        
+        document.querySelectorAll('.accordion-item').forEach(el => {
+            if (el !== item) {
+                el.classList.remove('active');
+                el.querySelector('.accordion-content').style.maxHeight = null;
+            }
+        });
+
+        item.classList.toggle('active');
+        if (item.classList.contains('active')) {
+            content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+            content.style.maxHeight = null;
+        }
+    }
+
+    // 2. Scroll-Erkennung für fallende Buchstaben
+    const observerOptions = { root: null, threshold: 0.1, rootMargin: "0px 0px -40px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const letter = entry.target.querySelector('.letter-title');
+            if (entry.isIntersecting) {
+                letter.classList.add('bounce-in');
+            } else {
+                letter.classList.remove('bounce-in');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.accordion-item').forEach(item => {
+        observer.observe(item);
+    });
+
+    // =========================================================================
+    // 3. HIER WAR DER WURM: DAS REPARIERTE DREISPRACHIGE ÜBERSETZUNGSSYSTEM
+    // =========================================================================
+    
+    const translations = {
+        en: {
+            mainTitle: "Society, Satire & Children's Books",
+            mainSubtitle: "The modern pillar of the multiverse",
+            searchTitle: "Expanding the Multiverse: Authors Wanted!",
+            searchP1: "Our creative 'Cube' is constantly growing. The VOG³ HUB team is looking for reinforcement.",
+            searchP2: "Do you write passionate romance novels or gripping crime fiction?",
+            searchP3: "If you want to become part of our independent authors' team, get in touch!",
+            searchBtn: "Get in touch now"
+        },
+        pl: {
+            mainTitle: "Społeczeństwo, Satyra & Książki dla Dzieci",
+            mainSubtitle: "Nowoczesny filar multiwersum",
+            searchTitle: "Rozszerzamy Multiwersum: Poszukujemy Autorów!",
+            searchP1: "Nasz kreatywny „Cube” stale rośnie. Zespół VOG³ HUB poszukuje wsparcia.",
+            searchP2: "Piszesz pełne pasji romanse lub wciągające kryminały?",
+            searchP3: "Jeśli chcesz stać się częścią naszego zespołu autorskiego, czekamy na Ciebie!",
+            searchBtn: "Skontaktuj się teraz"
+        },
+        de: {
+            mainTitle: "Gesellschaft, Satire & Kinderbücher",
+            mainSubtitle: "Die moderne Säule des Multiversums",
+            searchTitle: "Wir erweitern das Multiversum: Autoren gesucht!",
+            searchP1: "Unser kreativer „Cube“ wächst ständig weiter. Das Team von VOG³ HUB sucht Verstärkung.",
+            searchP2: "Schreiben Sie leidenschaftliche Liebesromane oder fesselnde Krimis?",
+            searchP3: "Wenn Sie Teil unseres unabhängigen Autoren-Teams werden möchten, freuen wir uns auf Sie!",
+            searchBtn: "Jetzt Kontakt aufnehmen"
+        }
+    };
+
+    function changeLanguage(lang) {
+        // A) Knöpfe aktivieren
+        document.querySelectorAll('.lang-bar button').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById('btn-' + lang);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        // B) Überschriften und Bewerbungstexte umschalten
+        if (translations[lang]) {
+            document.getElementById('main-title').innerText = translations[lang].mainTitle;
+            document.getElementById('main-subtitle').innerText = translations[lang].mainSubtitle;
+            document.getElementById('search-title').innerText = translations[lang].searchTitle;
+            document.getElementById('search-p1').innerHTML = translations[lang].searchP1;
+            document.getElementById('search-p2').innerText = translations[lang].searchP2;
+            document.getElementById('search-p3').innerText = translations[lang].searchP3;
+            document.getElementById('search-btn').innerText = translations[lang].searchBtn;
+        }
+
+        // C) Alle 10 Autorenboxen umschalten
+        const roles = ['e-becker', 'h-becker', 'vdb', 'graph', 'jacob', 'mitrowska', 'nike', 'szymanska', 'varke', 'beck'];
+        
+        roles.forEach(r => {
+            // Rollen-Übersetzungen (Beispielhaft für Joanna, falls keine Liste da ist)
+            if (document.getElementById('role-' + r)) {
+                if (r === 'beck') {
+                    if (lang === 'de') document.getElementById('role-beck').innerText = "Multiversum managerin";
+                    if (lang === 'en') document.getElementById('role-beck').innerText = "Multiverse Manager";
+                    if (lang === 'pl') document.getElementById('role-beck').innerText = "Menedżer Uniwersum";
+                }
+            }
+            
+            // Beschreibungen umschalten (Ein- und Ausblenden der Python-Sprachfelder)
+            if (document.getElementById('desc-' + r)) {
+                if (lang === 'de') {
+                    document.getElementById('desc-' + r).style.display = 'block';
+                    if(document.getElementById('desc-' + r + '-en')) document.getElementById('desc-' + r + '-en').style.display = 'none';
+                    if(document.getElementById('desc-' + r + '-pl')) document.getElementById('desc-' + r + '-pl').style.display = 'none';
+                } else if (lang === 'en') {
+                    if (document.getElementById('desc-' + r + '-en')) {
+                        document.getElementById('desc-' + r).style.display = 'none';
+                        document.getElementById('desc-' + r + '-en').style.display = 'block';
+                        if(document.getElementById('desc-' + r + '-pl')) document.getElementById('desc-' + r + '-pl').style.display = 'none';
+                    }
+                } else if (lang === 'pl') {
+                    if (document.getElementById('desc-' + r + '-pl')) {
+                        document.getElementById('desc-' + r).style.display = 'none';
+                        if(document.getElementById('desc-' + r + '-en')) document.getElementById('desc-' + r + '-en').style.display = 'none';
+                        document.getElementById('desc-' + r + '-pl').style.display = 'block';
+                    }
+                }
+            }
+        });
+    }
+
+    // Automatische Spracherkennung beim Laden der Seite
+    const userLang = navigator.language || navigator.userLanguage;
+    if(userLang.startsWith('de')) { changeLanguage('de'); }
+    else if(userLang.startsWith('pl')) { changeLanguage('pl'); }
+    else { changeLanguage('en'); }
+</script>
+
+</body>
+</html>

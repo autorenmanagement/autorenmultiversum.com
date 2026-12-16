@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über Uns | VOG³ HUB MULTIVERSUM</title>
+    
+    <style>
+        /* --- INTERNATIONALE DESIGN-PALETTE --- */
+        :root {
+            --primary-dark: #0c1526;       /* Sattes, edles Kosmos-Blau */
+            --accent-gold: #d4af37;        /* Echtes, glänzendes Champagner-Gold */
+            --bg-premium: #fcfbfa;         /* Ultra-helles Museums-Weiß */
+            --text-main: #1c1c1c;          /* Sanftes Schwarz */
+            --card-shadow: rgba(12, 21, 38, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-premium);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- FLAGGEN / SPRACHBAR --- */
+        .lang-bar {
+            background-color: var(--primary-dark);
+            padding: 12px 30px;
+            text-align: right;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .lang-bar button {
+            background: none;
+            border: none;
+            color: #a0a5b0;
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-bar button.active, .lang-bar button:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(12, 21, 38, 0.85), rgba(28, 35, 49, 0.7));
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            max-width: 700px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #e0e5ed;
+        }
+
+        /* --- AUTOREN SEKTION --- */
+        .authors-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .author-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px var(--card-shadow);
+            border: 1px solid rgba(12, 21, 38, 0.03);
+            border-top: 4px solid var(--primary-dark);
+        }
+
+        .author-card.gold-edition {
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .author-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .author-card .subtitle {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .author-card p {
+            font-size: 1.05rem;
+            color: #444444;
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        /* --- MOBIL-OPTIMIERUNG --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .author-card { padding: 25px; }
+            .author-card h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SPRACH-AUSWAHL -->
+    <div class="lang-bar">
+        <button onclick="changeLanguage('de')" id="btn-de" class="active">Deutsch</button>
+        <button onclick="changeLanguage('en')" id="btn-en">English</button>
+        <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+    </div>
+
+    <!-- HELDEN-HEADER -->
+    <header>
+        <h1 id="nav-title">VOG³ HUB</h1>
+        <p id="hero-sub">Drei Allianzen – Ein literarisches Multiversum</p>
+    </header>
+
+    <!-- CONTAINER FÜR DIE DREI PERSPEKTIVEN -->
+    <main class="authors-container">
+        <a href="index.html" class="back-link" id="link-back">◀ Zurück zur Hauptseite</a>
+
+        <!-- ALLIANZ 1: FRAU BECKER & HELMUT U. BECKER -->
+        <div class="author-card">
+            <h2 id="a1-title">Frau Becker & Helmut U. Becker</h2>
+            <div class="subtitle" id="a1-sub">Die Code-Pädagogin & der Hüter der Naturmärchen</div>
+            <p id="a1-p1">Text wird geladen...</p>
+            <p id="a1-p2">Text wird geladen...</p>
+        </div>
+
+        <!-- ALLIANZ 2: ANNA MITROWSKA & SAVANI VON VARSKE -->
+        <div class="author-card gold-edition">
+            <h2 id="a2-title">Anna Mitrowska & Savani von Varske</h2>
+            <div class="subtitle" id="a2-sub">Die Allianz des badischen Barocks & die gepanzerte Fantasie</div>
+            <p id="a2-p1">Text wird geladen...</p>
+            <p id="a2-p2">Text wird geladen...</p>
+        </div>
+
+        <!-- ALLIANZ 3: ELEONORE NICOLE & OLIVER GRAF -->
+        <div class="author-card">
+            <h2 id="a3-title">Eleonore Nicole & Oliver Graf</h2>
+            <div class="subtitle" id="a3-sub">Das Seziermesser der Gesellschaftskritik & Die Psychologie des Systems</div>
+            <p id="a3-p1">Text wird geladen...</p>
+            <p id="a3-p2">Text wird geladen...</p>
+        </div>
+    </main>
+
+    <!-- Hier wird in Etappe 2 & 3 das Script eingesetzt -->
+	    <!-- ================= JAVASCRIPT SPRACH-STEUERUNG ================= -->
+    <script>
+        // DIE INTERNATIONALE TEXT-DATENBANK DES MULTIVERSUMS
+        const translations = {
+            de: {
+                "nav-title": "VOG³ HUB",
+                "hero-sub": "Drei Allianzen – Ein literarisches Multiversum",
+                "link-back": "◀ Zurück zur Hauptseite",
+                
+                // Allianz 1
+                "a1-title": "Frau Becker & Helmut U. Becker",
+                "a1-sub": "Die Code-Pädagogin & der Hüter der Naturmärchen",
+                "a1-p1": "Frau Becker bildet das strukturierte, pädagogische Herzstück unseres Verlagszimmers. Mit einem fundierten Informatikstudium im Gepäck und jahrelanger Erfahrung im Frontalunterricht an Gymnasien weiß sie ganz genau, wie die Jugend von heute tickt – besonders ihre absolute Lieblingszielgruppe, die berüchtigte 6. Klasse. Aus dieser einzigartigen Symbiose zwischen präzisen Bits, Bytes und feinfühliger Pädagogik entstehen unsere interaktiven Lernelemente und Forschergeschichten wie der Albkönig.",
+                "a1-p2": "Gemeinsam mit ihrem Ehemann, dem Kinderbuchautor Helmut U. Becker, hat sie über Jahrzehnte hinweg Manuskripte gesammelt. Fünfzehn schwere Jahre lang kämpfte sie an seiner Seite gegen eine chronische, schwere Atemwegserkrankung (Asthma), die ihm das Arbeiten und Atmen raubte. Heute, wo endlich Besserung und tiefes Verständnis eingekehrt sind, bricht das Schweigen. Als Verlegerin bringt sie nun die magischen Naturmärchen wie den Hambacher Forst ans Licht, um Eltern und Schulen ein wertvolles, analoges Abenteuer zu schenken.",
+                
+                // Allianz 2
+                "a2-title": "Anna Mitrowska & Savani von Varske",
+                "a2-sub": "Die Allianz des badischen Barocks & die gepanzerte Fantasie",
+                "a2-p1": "Wenn die Geister des badischen Barocks erwachen, betritt dieses außergewöhnliche Autoren-Gespann die Bühne. Anna Mitrowska bringt das tiefe, intellektuelle Erbe eines europäischen Künstlerviertels ein: Aufgewachsen im direkten Austausch mit prominenten Schauspielern, Regisseuren und Literaturwissenschaftlern, beherrscht sie die „höhere, bessere Sprache“ von Kindesbeinen an. Durch ihren Vater atmete sie zudem jahrelang die Luft des Theaters und des Films. Ihr Weg zum Schreiben war geprägt von echter Gratwanderung und historischer Zensur hinter dem Eisernen Vorhang – bis hin zu ihrem allerersten Manuskript, das mit 17 Jahren absichtlich vernichtet wurde, woraufhin sie es komplett aus dem Gedächtnis neu erschuf.",
+                "a2-p2": "An ihrer Seite steht Savani von Varske – ein Name, der wie ein geheimnisvoller Schutzschild wirkt. Wie das Krokodil im Verborgenen lauert, so bündelt diese Allianz die unbändige kreative Kraft mit einer unerschütterlichen, panzerstarken Präsenz auf dem deutschen Buchmarkt. Gemeinsam weben sie Geschichten voller historischer Tiefe, in denen die Geister der Vergangenheit mit messerscharfem Sarkasmus und Ironie durch das barocke Baden wandeln. Und wenn die Kritik an der heutigen Gesellschaft laut wird, lächelt das Duo entspannt: Sie sind völlig unschuldig – es sind schließlich die Geister, die sprechen.",
+                
+                // Allianz 3
+                "a3-title": "Eleonore Nicole & Oliver Graf",
+                "a3-sub": "Das Seziermesser der Gesellschaftskritik & Die Psychologie des Systems",
+                "a3-p1": "Dieses Duo braucht keine historischen Masken oder Geister – sie blicken den Missständen der Moderne direkt und unzensiert ins Gesicht. Eleonore Nicole bringt den unbestechlichen, scharfen Blick der Radiologie in das Multiversum. Nach einem dreijährigen Medizinstudium der Elektro-Radiologie und selbstständiger Arbeit im Krankenhaus hängte sie den Beruf aus gesundheitlichen Gründen an den Nagel, um die Diagnosen unserer Gesellschaft fortan mit der Feder zu schreiben. Abgehärtet durch eine Vergangenheit, in der man ihr politisch den Mund zukleben wollte, lässt sie sich heute nicht mehr zensieren.",
+                "a3-p2": "Ihr kongenialer Partner ist der Psychologe Oliver Graf. Ausgestattet mit einem tiefen Verständnis für die menschliche Psyche und die verdeckten Mechanismen von Institutionen, verleiht er den Werken eine unumstößliche, fachliche Tiefe. Wenn Eleonore Nicole in modernen Gesellschaftssatiren wie „Einbruch im Lovecube“ oder in kommenden, brisanten Abrechnungen das medizinische System und seine Verfehlungen anklagt, liefert Oliver Graf den psychologischen Unterbau. Seine Analysen zeigen hautnah auf, was die moderne Maschinerie mit den Seelen der Betroffenen macht. Eine kompromisslose Allianz, die Wahrheiten ausspricht, vor denen andere die Augen verschließen."
+            },
+            en: {
+                "nav-title": "VOG³ HUB",
+                "hero-sub": "Three Alliances – An Authors' Multiverse",
+                "link-back": "◀ Return to Main Page",
+                
+                // Alliance 1
+                "a1-title": "Mrs. Becker & Helmut U. Becker",
+                "a1-sub": "The Code-Pedagogue & the Guardian of Nature Tales",
+                "a1-p1": "Mrs. Becker forms the structured, pedagogical heart of our publishing house. Equipped with a profound degree in computer science and years of experience in front-of-class teaching at grammar schools, she knows exactly what makes today's youth tick—especially her absolute favorite target group, the infamous 6th grade. From this unique symbiosis of precise bits, bytes, and sensitive pedagogy, our interactive learning elements and explorer stories like the 'Albkönig' are born.",
+                "a1-p2": "Together with her husband, the children's book author Helmut U. Becker, she has collected manuscripts over decades. For fifteen difficult years, she fought by his side against a chronic, severe respiratory illness (asthma) that robbed him of his ability to work and breathe. Today, with recovery and mutual understanding finally achieved, the silence is broken. As a publisher, she now brings magical nature fairy tales like the 'Hambacher Forst' to light to offer parents and schools a valuable, analog adventure.",
+                
+                // Alliance 2
+                "a2-title": "Anna Mitrowska & Savani von Varske",
+                "a2-sub": "The Alliance of Baden Baroque & Armored Imagination",
+                "a2-p1": "When the spirits of the Baden Baroque awaken, this extraordinary author duo takes the stage. Anna Mitrowska brings the profound intellectual heritage of a European artist quarter: raised in direct exchange with prominent actors, directors, and literary scholars, she mastered the 'higher, better language' from early childhood. Through her father, she also breathed the air of theater and film for years. Her path to writing was shaped by real tightrope walks and historical censorship behind the Iron Curtain—culminating in her very first manuscript, which was deliberately destroyed at the age of 17, after which she completely recreated it from memory.",
+                "a2-p2": "At her side stands Savani von Varske—a name that acts as a mysterious shield. Just as the crocodile lurks in hiding, this alliance bundles untamed creative power with an unshakeable, armor-strong presence on the book market. Together, they weave stories of historical depth in which the ghosts of the past wander through baroque Baden with razor-sharp sarcasm and irony. And when criticism of today's society grows loud, the duo smiles relaxed: they are completely innocent—after all, it is the spirits who speak.",
+                
+                // Alliance 3
+                "a3-title": "Eleonore Nicole & Oliver Graf",
+                "a3-sub": "The Dissecting Knife of Social Criticism & The Psychology of the System",
+                "a3-p1": "This duo needs no historical masks or ghosts—they look the grievances of modernity directly and uncensored in the face. Eleonore Nicole brings the incorruptible, sharp gaze of radiology into the multiverse. After a three-year medical degree in electro-radiology and independent work in the hospital, she hung up her profession for health reasons to henceforth write the diagnoses of our society with her pen. Hardened by a past in which people wanted to tape her mouth politically, she no longer allows herself to be censored.",
+                "a3-p2": "Her congenial partner is the psychologist Oliver Graf. Equipped with a deep understanding of the human psyche and the hidden mechanisms of institutions, he lends the works an irrefutable, professional depth. When Eleonore Nicole accuses the medical system and its failures in modern social satires like 'Einbruch im Lovecube' or in upcoming, explosive reckonings, Oliver Graf provides the psychological foundation. Their analysis shows first-hand what the modern machinery does to the souls of those affected. A uncompromising alliance that speaks truths that others close their eyes to."
+            },
+            pl: {
+                "nav-title": "VOG³ HUB",
+                "hero-sub": "Trzy Przymierza – Autorskie Multiwersum",
+                "link-back": "◀ Powrót do Strony Głównej",
+                
+                // Przymierze 1
+                "a1-title": "Pani Becker & Helmut U. Becker",
+                "a1-sub": "Pedagog Kodu & Strażnik Przyrodniczych Baśni",
+                "a1-p1": "Pani Becker stanowi uporządkowane, pedagogiczne serce naszego wydawnictwa. Posiadając rzetelne wykształcenie informatyczne i wieloletnie doświadczenie w nauczaniu tradycyjnym w gimnazjach, doskonale wie, jak funkcjonuje dzisiejsza młodzież – a zwłaszcza jej absolutnie ulubiona grupa docelowa, słynna szósta klasa. Z tej wyjątkowej symbiozy precyzyjnych bitów, bajtów i wrażliwej pedagogiki rodzą się nasze interaktywne elementy edukacyjne oraz opowiadania badawcze, takie jak 'Albkönig'.",
+
+                // Przymierze 2
+                "a2-title": "Anna Mitrowska & Savani von Varske",
+                "a2-sub": "Sojusz Badeńskiego Baroku & Opancerzona Wyobraźnia",
+                "a2-p1": "Gdy budzą się duchy badeńskiego baroku, na scenę wkracza ten niezwykły autorski duet. Anna Mitrowska wnosi głębokie, intelektualne dziedzictwo europejskiej dzielnicy artystów: wychowana w bezpośredniej wymianie myśli z wybitnymi aktorami, reżyserami i filologami, od wczesnego dzieciństwa opanowała „wyższy, lepszy język”. Dzięki swojemu ojcu przez lata chłonęła także atmosferę teatru i filmu. Jej droga do pisarstwa była pełna balansowania na linie i historycznej cenzury za żelazną kurtyną – aż po jej pierwszy w życiu rękopis, który w wieku 17 lat został celowo zniszczony, po czym odtworzyła go całkowicie z pamięci.",
+                "a2-p2": "U her boku stoi Savani von Varske – nazwisko, które działa jak tajemnicza tarcza ochronna. Niczym krokodyl czający się w ukryciu, sojusz ten łączy nieokiełznaną moc twórczą z niezłomną, silną jak pancerz obecnością na rynku wydawniczym. Wspólnie tkają historie o historycznej głębi, w denen duchy przeszłości wędrują po barokowej Badenii z jadowitym sarkazmem i ironią. A kiedy krytyka współczesnego społeczeństwa staje się głośna, duet uśmiecha się spokojnie: są całkowicie niewinni – w końcu to duchy mówią.",
+                
+                // Przymierze 3
+                "a3-title": "Eleonore Nicole & Oliver Graf",
+                "a3-sub": "Skalpel Krytyki Społecznej & Psychologia Systemu",
+                "a3-p1": "Ten duet nie potrzebuje historycznych masek ani duchów – patrzą bolączkom nowoczesności prosto i bez cenzury w twarz. Eleonore Nicole wnosi do multiwersum nieskorumpowane, ostre spojrzenie radiologii. Po trzyletnich studiach medycznych w zakresie elektroradiologii i samodzielnej pracy w szpitalu, z powodów zdrowotnych porzuciła zawód, by odtąd piórem wypisywać diagnozy naszego społeczeństwa. Zahartowana przez przeszłość, w której próbowano jej politycznie zakneblować usta, nie pozwala się już cenzurować.",
+                "a3-p2": "Jej genialnym partnerem jest psycholog Oliver Graf. Wyposażony w głębokie zrozumienie ludzkiej psychiki i ukrytych mechanizmów instytucjonalnych, nadaje dziełom niepodważalną, merytoryczną głębię. Gdy Eleonore Nicole w nowoczesnych satyrach społecznych, takich jak „Einbruch im Lovecube”, lub w nadchodzących, burzliwych rozliczeniach oskarża system medyczny i jego uchybienia, Oliver Graf zapewnia podłoże psychologiczne. Ich analizy pokazują z pierwszej ręki, co nowoczesna machina robi z duszami poszkodowanych. Bezkompromisowe przymierze, które wypowiada prawdy, na które inni zamykają oczy."
+            }
+        };
+
+        // DIE FUNKTION ZUM SPRACHWECHSEL
+        function changeLanguage(lang) {
+            // 1. Alle Texte austauschen
+            for (let id in translations[lang]) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = translations[lang][id];
+                }
+            }
+
+            // 2. Den aktiven Button optisch herheben
+            document.querySelectorAll('.lang-bar button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + lang);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // 3. Sprache im HTML-Tag merken
+            document.documentElement.lang = lang;
+        }
+
+        // BEIM ERSTEN LADEN AUTOMATISCH DEUTSCH ANZEIGEN
+        window.onload = function() {
+            changeLanguage('de');
+        };
+    </script>
+
+
+</body>
+</html>

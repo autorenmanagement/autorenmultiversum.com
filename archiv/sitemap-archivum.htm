@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)file:///D:/00_Multiversum/html/archiv.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Suchmaschinen-Informationen für das Archiv -->
+    <title>◈ ARCHIVARIUM ◈ | Das geheime Aktenlager des Konsortiums</title>
+ <link rel="icon" type="image/png" href="file:///D:/00_Multiversum/html/img/favicon.png">
+  
+   <meta name="description" content="Das offizielle Archivarium des Autoren-Konsortiums. Historische Dokumente, das magische Viereck und die versiegelten Register aus dem Karlsruhe des 17. und 18. Jahrhunderts.">
+    <meta name="keywords" content="Archivarium, Fächer-Chroniken, Geheime Akten, Konsortium Archiv, Sagen Karlsruhe, Historische Dokumente">
+    <meta name="author" content="Victor O. Graph &amp; Helmut U. Becker">
+    <!-- Geändert: Suchmaschinen dürfen diese Seite nun finden und listen -->
+    <meta name="robots" content="index, follow">
+<link rel="stylesheet" href="file:///D:/00_Multiversum/html/archiv.css">
+
+    <!-- Die Hauptadresse des Archivs -->
+    <link rel="canonical" href="https://autoren-multiversum.de/">
+
+    <!-- Einbindung der Google Fonts (Hier korrigiert) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://googleapis.com/" rel="stylesheet">
+
+    <!--
+    =============================================================================
+    ◈ COGNITIO PRIVATA — ARCHIVUM CONSORTIUM ◈
+    
+    Halt ein, unbefugter Betrachter! 
+    Du durchwandelst die digitalen Katakomben des alten Kern-Archivs. 
+    Wer diese Zeilen ohne das Siegel des Principals und wider die Pflicht des Silentiums 
+    erforscht, dem sei gewarnt:
+    Every digital trace is being woven into the ledger of shadows.
+    Die unruhigen Geister des Hardtwalds schlafen nicht, und jene, die nicht genannt 
+    werden wollen, kennen nun deinen Pfad. 
+    
+    Quod non est in actis, non est in mundo.
+    Schließe das Fenster der Curiositas, ehe die Schwärze des Archivs dich verschlingt!
+    =============================================================================
+    -->
+
+
+
+    
+    <style>
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Geändert, damit es bei vielen Boxen nicht oben rausrutscht */
+            min-height: 100vh;
+            padding-top: 50px;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* Der wandernde Lichtstrahl im Hintergrund */
+        @keyframes moveLight {
+            0%   { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+            50%  { transform: translateX(15%) translateY(15%) rotate(5deg); }
+            100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 42%, 
+                rgba(227, 192, 125, 0.08) 50%, 
+                transparent 58%);
+            pointer-events: none;
+            z-index: 1;
+            animation: moveLight 15s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 3.5em;
+            margin: 0;
+            background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.8));
+            letter-spacing: 3px;
+            z-index: 2;
+            position: relative;
+            text-align: center;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 2px;
+            margin: 15px auto 30px;
+            background: linear-gradient(to right, transparent, #e3c07d, #f9f295, #e3c07d, transparent);
+        }
+
+        /* Container für alle Links */
+        .portal-wrapper {
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        /* Die zwei großen Haupt-Links */
+        .main-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        /* Das Raster für die restlichen 7 Seiten */
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            border: 1px solid #444;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        /* Große Boxen */
+        .barock {
+            color: #e3c07d;
+            border-color: #b38b4d;
+            font-family: 'Cinzel', serif;
+            padding: 20px 40px;
+        }
+
+        /* Kleine Boxen im Raster */
+        .small-box {
+            padding: 15px;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        .cyber {
+            color: #00f2ff;
+            border-color: #00f2ff;
+            font-family: 'Courier New', monospace;
+            padding: 20px 40px;
+        }
+
+        a:hover {
+            transform: translateY(-3px);
+            color: #fff;
+        }
+
+        .barock:hover { box-shadow: 0 0 20px rgba(227, 192, 125, 0.3); border-color: #e3c07d; }
+        .cyber:hover { box-shadow: 0 0 20px rgba(0, 242, 255, 0.4); }
+
+        /* Zitate im Footer */
+        .footer-text {
+            margin: 50px 0;
+            text-align: center;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .note { font-style: italic; color: #555; margin-bottom: 20px; }
+        .quote { font-family: 'Cinzel', serif; color: #8b5e3c; font-size: 0.85em; line-height: 1.6; opacity: 0.8; }
+		
+		.siegel-container {
+    text-align: center;
+    margin-top: 100px;
+    padding-bottom: 50px;
+    z-index: 2;
+    position: relative;
+}
+
+.wachssiegel {
+    transition: all 0.5s ease; /* Macht die Bewegung weich */
+    cursor: pointer;
+}
+
+.wachssiegel:hover {
+    transform: rotate(0deg) scale(1.1); /* Es richtet sich auf und wird größer */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 215, 0, 0.4);
+    filter: brightness(1.2); /* Das Rot wird intensiver */
+}
+
+.wachssiegel:hover .siegel-logo {
+    color: rgba(255, 215, 0, 1); /* Das Gold leuchtet kräftig auf */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+
+.siegel-logo {
+    color: rgba(255, 215, 0, 0.6); /* Goldenes, leicht verblasstes Logo */
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: 1.8em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    user-select: none;
+}
+
+.siegel-rand {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    border: 3px double #801010;
+    border-radius: 53% 47% 52% 48% / 47% 53% 47% 53%; /* Unregelmäßiger Rand */
+    opacity: 0.5;
+}
+
+.siegel-text {
+    color: #8b5e3c;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+ nav a { 
+            color: #ffffff; 
+            text-decoration: none; 
+            margin: 0 12px; 
+            font-weight: bold; 
+        }
+        
+        nav a.active {
+            color: #fff; 
+            border-bottom: 1px solid #d4af37;
+        }
+
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            padding: 15px 0; text-align: center; z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        nav a { color: #d4af37; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+<!-- Navigations-Leiste für den Presse-Bereich -->
+<nav>
+    <a href="index.html">« PORTAL EXIT</a> 
+    <span style="color: #444;">|</span>
+    <a href="html/index.html">Start</a>
+    <a href="html/archiv.html" class="active">Archivarium</a>
+    <a href="html/presse.html">Presse</a>
+    <a href="html/register.html">Register</a>
+    <a href="html/liste.html">Liste</a>
+</nav>
+
+<div><h4>VOG±³HUB</h4></div>
+
+
+
+    <h1>Archivum des Konsortiums</h1>
+
+    <div class="portal-wrapper">
+      <div style="background-color: #0d0d0d; border: 3px double #d4af37; padding: 40px; max-width: 850px; width: 90%; margin: 40px auto; box-shadow: 0 0 25px rgba(212, 175, 55, 0.15); border-radius: 8px; font-family: 'Georgia', serif; box-sizing: border-box;">
+    
+    <!-- Haupttitel im Fraktur-Stil -->
+    <h3 style="color: #d4af37; font-family: 'UnifrakturMaguntia', serif; font-size: 2.3em; text-align: center; margin-top: 0; margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase;">
+        ◈ SYSTEMATICUM MULTIVERSI ◈
+    </h3>
+    <div style="color: #8b5a2b; text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 35px; border-bottom: 1px solid rgba(139, 90, 43, 0.3); padding-bottom: 15px; font-family: 'Cinzel', serif;">
+        Vollständiges Verzeichnis aller Pfade & Epochen
+    </div>
+
+    <!-- ZWEI-SPALTEN-LAYOUT -->
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+        
+        <!-- SPALTE 1: DAS CORE-PORTAL (ONEPAGE INTERN) -->
+        <div style="flex: 1; min-width: 280px;">
+            <h4 style="color: #cd7f32; font-family: 'Cinzel', serif; font-size: 1.1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 8px; margin-top: 0; letter-spacing: 1px; text-transform: uppercase;">
+                I. Das Haupt-Portal (Startseite)
+            </h4>
+            <p style="color: #666; font-size: 0.85rem; font-style: italic; margin-top: 5px; margin-bottom: 15px;">
+                Interne Ankerpunkte der Haupt-Chronik (index.html):
+            </p>
+            <ul style="list-style-type: none; padding-left: 0; line-height: 2.2; font-size: 0.95rem;">
+                <li><a href="index.html#home" style="color: #FFEA00; text-decoration: underline;">&gt; Welten-Eintritt (Home)</a></li>
+                <li><a href="index.html#werke" style="color: #FFEA00; text-decoration: underline;">&gt; Moosbacher Märchen (Werke)</a></li>
+                <li><a href="index.html#audio" style="color: #FFEA00; text-decoration: underline;">&gt; Stimmen & Wispern (Audio)</a></li>
+                <li><a href="index.html#galerie" style="color: #FFEA00; text-decoration: underline;">&gt; Fragmente aus dem Barock-Delta (Galerie)</a></li>
+                <li><a href="index.html#ueber" style="color: #FFEA00; text-decoration: underline;">&gt; Die Hüter des Deltas (Über uns)</a></li>
+                <li><a href="index.html#formular" style="color: #FFEA00; text-decoration: underline;">&gt; Lex Admissionis (KDP-Vertrag)</a></li>
+                <li><a href="index.html#impressum" style="color: #FFEA00; text-decoration: underline;">&gt; Rechtliches & Impressum</a></li>
+            </ul>
+        </div>
+
+        <!-- SPALTE 2: DIE DEPTIONS-SEITEN (EINZEL-HTML) -->
+        <div style="flex: 1; min-width: 280px;">
+            <h4 style="color: #cd7f32; font-family: 'Cinzel', serif; font-size: 1.1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); padding-bottom: 8px; margin-top: 0; letter-spacing: 1px; text-transform: uppercase;">
+                II. Die Kanzleien & Dokumente
+            </h4>
+            <p style="color: #666; font-size: 0.85rem; font-style: italic; margin-top: 5px; margin-bottom: 15px;">
+                Abgeschlossene, historische Einzel-Sektionen:
+            </p>
+            <ul style="list-style-type: none; padding-left: 0; line-height: 2.2; font-size: 0.95rem;">
+                <li><a href="archiv.html" style="color: #FFEA00; text-decoration: underline; font-weight: bold;">&gt; Archivarium (Das Kern-Archiv)</a></li>
+                <li><a href="presse.html" style="color: #FFEA00; text-decoration: underline;">&gt; Publicatio (Gazetten-Presse)</a></li>
+                <li><a href="register.html" style="color: #FFEA00; text-decoration: underline;">&gt; Registrum Spectrorum (Geisterregister)</a></li>
+                <li><a href="liste.html" style="color: #FFEA00; text-decoration: underline;">&gt; Catalogus Librorum (Bücher-Liste)</a></li>
+                <li><a href="manifest.html" style="color: #FFEA00; text-decoration: underline;">&gt; Manifestum (Künstlerische Freiheit)</a></li>
+                <li><a href="cyber.html" style="color: #FFEA00; text-decoration: underline;">&gt; Reticulum Cyberneticum (Epoche 2054)</a></li>
+                <li><a href="pakt.html" style="color: #b33939; text-decoration: underline; font-style: italic;">&gt; Rescriptum Pacti (Geheimsache Bund)</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ABSCHLUSS-NOTIZ -->
+    <div style="margin-top: 35px; padding-top: 15px; border-top: 1px dashed rgba(212, 175, 55, 0.2); text-align: center; font-size: 0.8rem; color: #555; font-style: italic;">
+        Ex Actis Consortium — Registriert und versiegelt im Barock-Delta.
+    </div>
+
+</div>
+  
+       
+<!-- KANZELEI DER GESTZTMÄSSIGKEITEN: DAS LORE-FUNDAMENT -->
+<div style="margin: 40px auto; max-width: 800px; width: 90%;">
+    
+    <h3 style="color: #d4af37; font-family: &#39;UnifrakturMaguntia&#39;, serif; font-size: 2.2em; text-align: center; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase;">
+        De Legibus Multiversi — Die Gesetze der Lore
+    </h3>
+
+    <!-- REGEL 1: DAS SILENTIUM -->
+    <details style="background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.3s ease;">
+        <summary style="padding: 15px 20px; color: #f1e5ac; font-family: &#39;Cinzel&#39;, serif; font-size: 1.1rem; font-weight: bold; cursor: pointer; outline: none; list-style: none;">
+            ◈ LEX I: Das Gesetz des Silentiums (Die Verschwiegenheit)
+        </summary>
+        <div style="padding: 10px 25px 25px 25px; color: #ccc; font-family: &#39;Georgia&#39;, serif; line-height: 1.8; font-size: 0.95rem; border-top: 1px solid rgba(212, 175, 55, 0.1); text-align: justify;">
+            <p>
+                Die wichtigste Säule unseres Bundes. Die Existenz des Konsortiums und das Erwachen der Wassergeister unterliegen einer unbrüchigen Obligenheit des Schweigens. Wer nach dem Wesen der Bundesgenossen forscht oder deren Namen unbefugt über die Lippen bringt, begeht eine gefährliche Torheit. Das Vergessen und der Frost des Principals sind die Wächter dieses Geheimnisses.
+            </p>
+            <p style="color: #29b6f6; font-style: italic; font-size: 0.85rem; margin-top: 10px; font-family: &#39;Cinzel&#39;, serif; text-align: center;">
+                "Silentium est aurum. Das Schweigen schützt den Verstand der Sterblichen."
+            </p>
+        </div>
+    </details>
+
+    <!-- REGEL 2: DIE SCHRIFTSTÜCKE -->
+    <details style="background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.3s ease;">
+        <summary style="padding: 15px 20px; color: #f1e5ac; font-family: &#39;Cinzel&#39;, serif; font-size: 1.1rem; font-weight: bold; cursor: pointer; outline: none; list-style: none;">
+            ◈ LEX II: Die Macht der Akten (Die Realität)
+        </summary>
+        <div style="padding: 10px 25px 25px 25px; color: #ccc; font-family: &#39;Georgia&#39;, serif; line-height: 1.8; font-size: 0.95rem; border-top: 1px solid rgba(212, 175, 55, 0.1); text-align: justify;">
+            <p>
+                In unserem Multiversum wird die Realität durch das geschriebene Wort bestimmt. Was das Konsortium in den 30 Bänden und den 32 geheimen Projekten niederschreibt, das manifestiert sich in der Welt. Was wir verschweigen oder im Feuer der Vergessenheit löschen, hört auf zu existieren. 
+            </p>
+            <p style="color: #29b6f6; font-style: italic; font-size: 0.85rem; margin-top: 10px; font-family: &#39;Cinzel&#39;, serif; text-align: center;">
+                "Quod non est in actis, non est in mundo."
+            </p>
+        </div>
+    </details>
+
+    <!-- REGEL 3: DAS MAGISCHE VIERECK -->
+    <details style="background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: all 0.3s ease;">
+        <summary style="padding: 15px 20px; color: #f1e5ac; font-family: &#39;Cinzel&#39;, serif; font-size: 1.1rem; font-weight: bold; cursor: pointer; outline: none; list-style: none;">
+            ◈ LEX III: Das Magische Viereck (Die Aufteilung)
+        </summary>
+        <div style="padding: 10px 25px 25px 25px; color: #ccc; font-family: &#39;Georgia&#39;, serif; line-height: 1.8; font-size: 0.95rem; border-top: 1px solid rgba(212, 175, 55, 0.1); text-align: justify;">
+            <p>
+                Die Region um Karlsruhe und das Barock-Delta sind nach den vier Ur-Elementen aufgeteilt. Mühlburg beherrscht den <strong>Boden</strong> (Schwarz), Durlach regiert die <strong>Luft</strong> (Weiß), Weingarten &amp; Grötzingen entfachen das <strong>Feuer</strong> (Rot) und Ettlingen hütet das <strong>Wasser</strong> (Blau). Jede Sagenkreatur und jeder Geist ist fest an die Strömungen seines zugewiesenen Elements gebunden.
+            </p>
+        </div>
+    </details>
+
+</div>
+
+    </div>
+
+    <div class="footer-text">
+        <div class="note">„Was noch nicht war, kann nicht gerichtet werden.“</div>
+        <div class="quote">
+            Die Welt ist ein Schauplatz,<br>
+            auf dem jeder seine Rolle nach eigenem Belieben zu wählen vermag.
+        </div>
+    </div>
+<div class="siegel-container">
+    <div class="wachssiegel">
+        <span class="siegel-logo">VOG±³HUB</span>
+        <div class="siegel-rand"></div>
+    </div>
+    <p class="siegel-text">Beglaubigt vom Autoren-Konsortium<br>Anno 1785</p>
+	<div class="siegel-container">
+    <div class="wachssiegel">
+        <!-- Hier wird dein Logo geladen -->
+        <img src="./archiv_files/register_graph_becker.png" alt="Register" style="width: 600px; height: auto; opacity: 0.8;">
+        <div class="siegel-rand"></div>
+    </div>
+  
+</div>
+
+</div>
+
+<footer>
+    <p>© 2025 JeyBee Pixel ±³ Print | ARTBECKO</p>
+    <div style="margin-bottom: 20px;">
+        <img src="./archiv_files/impressum_graph_becker.png" alt="Logo" style="width: 300px; height: auto; opacity: 0.8;">
+    </div>
+</footer>
+
+
+
+</body></html>

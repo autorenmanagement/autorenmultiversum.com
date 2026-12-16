@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOG³ HUB Authors Multiverse</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* INTERNATIONALE DESIGN-PALETTE */
+		/* INTERNATIONALE DESIGN-PALETTE */
+:root {
+    --primary-dark: #0c1526;       /* Sattes, edles Kosmos-Blau */
+    --accent-gold: #d4af37;        /* Echtes, glänzendes Champagner-Gold */
+    --bg-premium: #fcfbfa;         /* Ultra-helles Museums-Weiß */
+    --text-main: #1c1c1c;          /* Sanftes Schwarz */
+    --card-shadow: rgba(12, 21, 38, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-premium);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* FLAGGEN / SPRACHBAR */
+.lang-bar {
+    background-color: var(--primary-dark);
+    padding: 12px 30px;
+    text-align: right;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.lang-bar button {
+    background: none;
+    border: none;
+    color: #a0a5b0;
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.lang-bar button.active, .lang-bar button:hover {
+    color: var(--accent-gold);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* AUTOREN-NAMENS-NAVIGATION */
+.autoren-nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 25px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(12, 21, 38, 0.05);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.autoren-nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.autoren-nav a:hover {
+    color: var(--accent-gold);
+}
+
+.lang-info {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    color: #888888;
+    margin-top: 4px;
+    letter-spacing: 1px;
+    font-weight: 300;
+}
+
+/* NEUES BANNER MIT SANNFTEM FARBVERLAUF */
+.header-banner-3pillars {
+    height: 180px;
+    position: relative;
+    border-bottom: 4px solid var(--accent-gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    /* Hier ist dein wunderschöner Verlauf von links nach rechts */
+    background: linear-gradient(to right, #4a2f13, #e5b842, #ffffff);
+}
+
+/* Die alten, harten Säulen-Hintergründe wurden entfernt, da wir jetzt den Verlauf nutzen */
+.pillar-barock, .pillar-moderne, .pillar-hub { 
+    background: transparent; 
+}
+
+.banner-title-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.banner-title-overlay h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.3rem;
+    letter-spacing: 4px;
+    margin: 0;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    text-transform: uppercase;
+}
+
+/* INTRO SECTION */
+/* EINDRUCKSVOLLE INTRO SECTION (WILLKOMMEN) */
+.about-section {
+    max-width: 850px; /* Ein Hauch breiter für besseren Lesefluss */
+    margin: 60px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.about-section h2 {
+    /* Wechsel auf die ausdrucksstarke Buch-Schriftart */
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem; /* Etwas größer und stolzer */
+    font-weight: 700;
+    letter-spacing: 2px;
+    
+    /* Tiefes, sattes Schwarz-Braun für maximalen Kontrast */
+    color: #150d05; 
+    
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+/* Der goldene Trennstrich unter dem Willkommen */
+.about-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px; /* Ein bisschen länger */
+    height: 4px; /* Ein Hauch dicker für bessere Sichtbarkeit */
+    
+    /* Jetzt mit einem edlen, glänzenden Goldverlauf statt einer flachen Farbe */
+    background: linear-gradient(to right, #b38f2d, #d4af37, #b38f2d);
+    border-radius: 2px;
+}
+
+.about-section p {
+    /* Ein sattes, sehr dunkles Anthrazit – viel besser lesbar als das alte Grau */
+    color: #1a1a1a; 
+    
+    font-size: 1.15rem; /* Minimal größer für die Augen und das Vorleseprogramm */
+    font-weight: 400;
+    line-height: 1.7; /* Mehr Zeilenabstand, damit der Text wunderbar "atmen" kann */
+    margin-bottom: 22px;
+}
+
+
+/* GENRE MATRIX */
+.genres-container {
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.genre-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(12, 21, 38, 0.03);
+    border-top: 4px solid var(--primary-dark);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.genre-card.gold-edition {
+    border-top: 4px solid var(--accent-gold);
+}
+
+.genre-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(12, 21, 38, 0.12);
+    border-color: rgba(214, 175, 55, 0.3);
+}
+
+/* KACHELN MIT DEUTLICHEM, DUNKLEN SCHATTEN */
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    padding: 30px 0;
+}
+
+.genre-card {
+    /* Sanfter Creme-Hintergrund für weniger Augenschmerzen */
+    background: linear-gradient(135deg, #fffdfa 0%, #ffffff 100%);
+    
+    border-radius: 14px;
+    padding: 45px 30px 35px 30px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Kräftiger, dunkelbrauner Rahmen */
+    border: 2px solid #2e1c0c;
+    
+    /* HIER IST DEIN NEUER, DEUTLICHER SCHATTEN */
+    /* Er ist dunkelgrau, gibt Halt auf weißem Grund und ist super lesbar */
+    box-shadow: 0 10px 25px rgba(40, 40, 40, 0.25);
+    
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Die kleine goldene Design-Prägung oben */
+.genre-card {
+    /* ... andere Zeilen bleiben gleich ... */
+    
+    /* Hier von 2px auf 3px erhöhen: */
+    border: 3px solid #2e1c0c;
+    
+    box-shadow: 0 10px 25px rgba(40, 40, 40, 0.25);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.genre-card.gold-edition {
+    /* Hier ebenfalls von 2px auf 3px erhöhen: */
+    border: 3px solid var(--accent-gold);
+    
+    box-shadow: 0 10px 30px rgba(40, 40, 40, 0.3);
+}
+
+/* DER HOVER-EFFEKT MIT DYNAMISCHEM TIEFEN-SCHATTEN */
+.genre-card:hover {
+    transform: translateY(-12px) scale(1.02) rotate(-1.5deg); 
+    border-color: var(--accent-gold);
+    
+    /* Beim Drüberfahren wird der Schatten größer und dunkler (die Kachel "schwebt" höher) */
+    box-shadow: 0 25px 45px rgba(20, 20, 20, 0.4), 0 0 15px rgba(212, 175, 55, 0.2);
+    background: linear-gradient(135deg, #ffffff 0%, #fff9e6 100%);
+}
+
+/* Jede zweite Kachel dreht sich entgegengesetzt */
+.genre-card:nth-child(even):hover {
+    transform: translateY(-12px) scale(1.02) rotate(1.5deg);
+}
+
+/* Goldene Nadel wächst beim Drüberfahren */
+.genre-card:hover::before {
+    width: 70px;
+}
+
+.genre-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.genre-card:hover h3 {
+    color: #4a2f13;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.genre-card p {
+    font-size: 0.95rem;
+    color: #2c2c2c; 
+    line-height: 1.6;
+}
+
+
+/* FOOTER MIT SITEMAP */
+footer {
+    background-color: var(--primary-dark);
+    color: #b4b9c4;
+    padding: 60px 20px 40px 20px;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--accent-gold);
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 40px;
+}
+
+.footer-column h4 {
+    font-family: 'Cinzel', serif;
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #b4b9c4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    color: var(--accent-gold);
+    padding-left: 2px;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #787f8c;
+}
+
+/* MOBIL-OPTIMIERUNG */
+@media (max-width: 768px) {
+    .autoren-nav { flex-direction: column; gap: 15px; text-align: center; }
+    .genres-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; text-align: center; }
+    .about-section h2 { font-size: 1.8rem; }
+    
+    /* HANDY-EXTRA: Hier wird der Verlauf auf dem Smartphone von oben nach unten gedreht! */
+    .header-banner-3pillars {
+        height: auto;
+        min-height: 200px;
+        background: linear-gradient(to bottom, #4a2f13, #e5b842, #ffffff);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- SPRACH-AUSWAHL -->
+    <div class="lang-bar">
+        <button onclick="changeLanguage('en')" id="btn-en" class="active">English</button>
+        <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+        <button onclick="changeLanguage('de')" id="btn-de">Deutsch</button>
+    </div>
+
+    <!-- 3-SÄULEN-HEADER -->
+    <header class="header-banner-3pillars">
+        <div class="pillar-barock"></div>
+        <div class="pillar-moderne"></div>
+        <div class="pillar-hub"></div>
+        <div class="banner-title-overlay">
+            <h1 id="page-title">VOG³ HUB AUTOREN MULTIVERSUM</h1>
+        </div>
+    </header>
+
+    <!-- AUTOREN-LEISTE MIT DEZENTEN SPRACHINFOS -->
+    <div class="autoren-nav">
+        <div class="nav-item">
+            <a href="mitrowska/index.html">Anna Mitrowska</a>
+            <span class="lang-info">DE (Badisch)</span>
+        </div>
+        <div class="nav-item">
+            <a href="nike/index.html">Eleonore Nike</a>
+            <span class="lang-info">DE | EN | PL</span>
+        </div>
+        <div class="nav-item">
+            <a href="kinderbuch/index.html">Helmut R. Becker</a>
+            <span class="lang-info">DE | EN | PL</span>
+        </div>
+        
+    </div>
+<img src="logo.png" alt="Autoren-Multiversum Logo" style="max-width: 180px; height: auto; display: block; margin: 10px auto 10px auto;">
+
+   
+    <section class="about-section">
+   
+        <h3 id="about-title">Willkommen in unserer Geschichte</h3>
+        <p id="about-p1">Wir sind ein perfekt eingespieltes Autoren-Team, das fesselnde Welten, packende Rätsel und tiefgründige Geschichten für Leser auf der ganzen Welt erschafft. Aus dem historischen Herzen Karlsruhes verbinden wir literarische Tiefe mit interaktiver Erzählkunst.</p>
+           </section>
+
+    <!-- KACHEL MATRIX -->
+    <main class="genres-container">
+        <div class="genres-grid">
+            <a href="motto.html#" class="genre-card">
+                <h3 id="g1-t">Das Konsortium</h3>
+                <p id="g1-d">Tauche ein in tiefgründige gesellschaftliche Netzwerke und packende Gemeinschaftserzählungen.</p>
+            </a>
+            <a href="mitrowska/index.html" class="genre-card">
+                <h3 id="g2-t">Spannung & Geist</h3>
+                <p id="g2-d">Psychologische Thriller und intellektuelle Rätsel, die dich bis zur letzten Seite fesseln.</p>
+            </a>
+            <a href="nike/index.html" class="genre-card">
+                <h3 id="g3-t">Satire & Gesellschaft</h3>
+                <p id="g3-d">Scharfsinnige, humorvolle und tiefgründige Einblicke in das moderne menschliche Leben.</p>
+            </a>
+            <a href="kinderbuch/index.html" class="genre-card gold-edition">
+                <h3 id="g4-t">Kinder-Detektive</h3>
+                <p id="g4-d">Spannende, lustige und clevere Rätsel-Abenteuer für junge Spürnasen.</p>
+            </a>
+            <a href="neuerscheinung.html" class="genre-card">
+                <h3 id="g5-t">Neuerscheinung</h3>
+                <p id="g5-d">Entdecke unser allerneuestes Buch und brandneue Geschichten.</p>
+            </a>
+            <a href="katalog.html" class="genre-card gold-edition">
+                <h3 id="g6-t">Unser Buchregal</h3>
+                <p id="g6-d">Stöbere in unserem gesamten Katalog und sieh alle Buchcover auf einen Blick.</p>
+            </a>
+        </div>
+    </main>
+
+      <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4 id="f1-h">Über uns</h4>
+                <ul>
+                    <li><a href="about_us.html" id="f1-11">Die Beckers</a></li>
+                    <li><a href="mitrowska/index.html" id="f1-12">Anna Mitrowska</a></li>
+                    <li><a href="nike/index.html" id="f1-13">Eleonore Nike</a></li>
+                    <li><a href="jey_vd_beek-bestellung.html" id="f1-14">Jey von der Beek-Auftrag</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 id="f2-h">Kinder Buchwelt</h4>
+                <ul>
+                    <li><a href="kinderbuch/hambacher_forst.html" id="f2-11">Hambacher Forst</a></li>
+                    <li><a href="kinderbuch/index.html" id="f2-12">Kinder-Detektive</a></li>
+                    <li><a href="kinderbuch/monsterjagd.html" id="f2-13">Rätsel Aufgaben</a></li>
+                    <li><a href="kinderbuch/aufgabe_lösung.html" id="f2-14">Rätsel Lösungen</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 id="f3-h">Presse & Extras</h4>
+                <ul>
+                    <li><a href="nike/presse.html" id="f3-11">Presseportal</a></li>
+                    <li><a href="neuerscheinung.html" id="f3-12">Novität</a></li>
+                    <li><a href="titel-wettbewerb.html" id="f3-13">Medienbereich</a></li>
+                    <li><a href="bewerbung_becker.html" id="f3-14">Autoren-Bewerbung</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 id="f4-h">Rechtliches</h4>
+                <ul>
+                    <li><a href="impressum.html" id="f4-11">Impressum / Rechtliches</a></li>
+                    <li><a href="datenschutzerklärung.html" id="f4-12">Datenschutzerklärung</a></li>
+                   <li style="margin-top: 10px; font-weight: bold; color: white;">Follow:</li>   
+				   <li><a href="https://www.facebook.com/profile.php?id=61592567041651&locale=de_DE" target="_blank">Facebook</a></li>
+                    <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p id="copy-text">© 2026 VOG ±³ HUB Multiversum. Alle Rechte vorbehalten. Europäische Erzählkunst, verwurzelt im Herzen Badens.</p>
+        </div>
+    </footer>
+    <!-- JS ÜBERSETZUNGSELEMENTE -->
+    <script>
+    const translations = {
+        en: {
+            pageTitle: "VOG³ HUB AUTHORS MULTIVERSE",
+            aboutTitle: "Welcome to Our Story",
+            aboutP1: "We are a passionate author team bringing captivating worlds, thrilling mysteries, and deep cultural narratives to readers across the globe. From the historical heart of Karlsruhe to our family roots, we fuse poetic depth with interactive storytelling.",
+            aboutP2: "Explore our different universes below and find your next favorite read!",
+            g1T: "The Consortium", g1D: "Dive into deep societal networks and gripping collaborative narratives.",
+            g2T: "Suspense & Mind", g2D: "Psychological thrillers and intellectual mysteries that keep you guessing.",
+            g3T: "Satire & Society", g3D: "Witty, sharp, and humorous commentary on modern human life.",
+            g4T: "Kid Detectives", g4D: "Exciting, fun, and clever puzzle-solving adventures for young readers.",
+            g5T: "New Release", g5D: "Discover our absolute latest book and brand-new stories.",
+            g6T: "Our Bookshelf", g6D: "Browse our entire catalog and see all our book covers at a glance.",
+            f1H: "About Us", f2H: "Our Book Worlds", f3H: "Media & Press", f4H: "Legal & Connect",
+            f1_11: "Our Vision", f1_12: "Anna Mitrowska", f1_13: "The Beckers", f1_14: "Our Credo",
+            f2_11: "Satire & Society", f2_12: "Kid Detectives", f2_13: "Detective Puzzles", f2_14: "Puzzle Solutions",
+            f3_11: "Press Portal", f3_12: "Press Login", f3_13: "Media Area", f3_14: "Author Applications",
+            f4_11: "Legal Notice / Impressum", f4_12: "Privacy Policy",
+            copy: "© 2026 VOG³ HUB Multiversum. All Rights Reserved. Connecting European storytelling with unique narrative depth."
+        },
+        pl: {
+            pageTitle: "VOG³ HUB AUTORSKIE MULTIWERSUM",
+            aboutTitle: "Witamy w naszej historii",
+            aboutP1: "Jesteśmy zgranym zespołem autorskim, który tworzy fascynujące światy, wciągające zagadki i głębokie opowieści dla czytelników na całym świecie. Łączymy literackie dziedzictwo kulturowe z nowoczesną interaktywną narracją.",
+            aboutP2: "Odkryj nasze różne uniwersa poniżej i znajdź swoją następną ulubioną książkę!",
+            g1T: "Konsorcjum", g1D: "Zanurz się w głębokie sieci społeczne i porywające, wspólne narracje.",
+            g2T: "Napięcie i Umysł", g2D: "Thrillery psychologiczne i intelektualne zagadki, które trzymają w napięciu do samego końca.",
+            g3T: "Satyra i Społeczeństwo", g3D: "Błyskotliwe, humorystyczne i wnikliwe spojrzenie na współczesne życie ludzkie.",
+            g4T: "Młodzi Detektywi", g4D: "Ekscytujące, zabawne i sprytne przygody z rozwiązywaniem zagadek dla młodych czytelników.",
+            g5T: "Nowość", g5D: "Odkryj naszą absolutnie najnowszą książkę i zupełnie nowe historie.",
+            g6T: "Nasza Półka", g6D: "Przejrzyj nasz pełny katalog i zobacz wszystkie okładki książek w jednym miejscu.",
+            f1H: "O nas", f2H: "Nasze światy", f3H: "Kontakt i Prasa", f4H: "Informacje prawne",
+            f1_11: "Nasza wizja", f1_12: "Anna Mitrowska", f1_13: "Rodzina Becker", f1_14: "Nasze Credo",
+            f2_11: "Satyra i Społeczeństwo", f2_12: "Młodzi Detektywi", f2_13: "Zagadki detektywistyczne", f2_14: "Rozwiązania zagadek",
+            f3_11: "Portal prasowy", f3_12: "Logowanie dla prasy", f3_13: "Strefa mediów", f3_14: "Aplikacje autorskie",
+            f4_11: "Nota prawna / Impressum", f4_12: "Polityka prywatności",
+            copy: "© 2026 VOG³ HUB Multiversum. Wszelkie prawa zastrzeżone. Łączymy europejskie tradycje literackie z unikalną głębią narracji."
+        },
+        de: {
+            pageTitle: "VOG³ HUB AUTOREN MULTIVERSUM",
+            aboutTitle: "Willkommen in unserer Geschichte",
+            aboutP1: "Wir sind ein perfekt eingespieltes Autoren-Team, das fesselnde Welten, packende Rätsel und tiefgründige Geschichten für Leser auf der ganzen Welt erschafft. Aus dem historischen Herzen Karlsruhes verbinden wir literarische Tiefe mit interaktiver Erzählkunst.",
+            aboutP2: "Erkunde unten unsere verschiedenen Universum-Welten und finde dein nächstes Lieblingsbuch!",
+            g1T: "Das Konsortium", g1D: "Tauche ein in tiefgründige gesellschaftliche Netzwerke und packende Gemeinschaftserzählungen.",
+            g2T: "Spannung & Geist", g2D: "Psychologische Thriller und intellektuelle Rätsel, die dich bis zur letzten Seite fesseln.",
+            g3T: "Satire & Gesellschaft", g3D: "Scharfsinnige, humorvolle und tiefgründige Einblicke in das moderne menschliche Leben.",
+			            g4T: "Kinder-Detektive", g4D: "Spannende, lustige und clevere Rätsel-Abenteuer für junge Spürnasen.",
+            g5T: "Neuerscheinung", g5D: "Entdecke unser allerneuestes Buch und brandneue Geschichten.",
+            g6T: "Unser Buchregal", g6D: "Stöbere in unserem gesamten Katalog und sieh alle Buchcover auf einen Blick.",
+            f1H: "Über uns", f2H: "Unsere Buchwelten", f3H: "Kontakt & Presse", f4H: "Rechtliches",
+            f1_11: "Unsere Vision", f1_12: "Anna Mitrowska", f1_13: "Die Beckers", f1_14: "Unser Credo",
+            f2_11: "Satire & Gesellschaft", f2_12: "Kinder-Detektive", f2_13: "Rätsel Aufgaben", f2_14: "Rätsel Lösungen",
+            f3_11: "Presseportal", f3_12: "Presse-Login", f3_13: "Medienbereich", f3_14: "Autoren-Bewerbung",
+            f4_11: "Impressum / Rechtliche Hinweise", f4_12: "Datenschutzerklärung",
+            copy: "© 2026 VOG³ HUB Multiversum. Alle Rechte vorbehalten. Europäische Erzählkunst, verwurzelt im Herzen Badens."
+        }
+    };
+
+    function changeLanguage(lang) {
+        document.getElementById('btn-en').classList.remove('active');
+        document.getElementById('btn-pl').classList.remove('active');
+        document.getElementById('btn-de').classList.remove('active');
+        document.getElementById('btn-' + lang).classList.add('active');
+
+        document.getElementById('page-title').innerText = translations[lang].pageTitle;
+        document.getElementById('about-title').innerText = translations[lang].aboutTitle;
+        document.getElementById('about-p1').innerText = translations[lang].aboutP1;
+        document.getElementById('about-p2').innerText = translations[lang].aboutP2;
+        
+        document.getElementById('g1-t').innerText = translations[lang].g1T;
+        document.getElementById('g1-d').innerText = translations[lang].g1D;
+        document.getElementById('g2-t').innerText = translations[lang].g2T;
+        document.getElementById('g2-d').innerText = translations[lang].g2D;
+        document.getElementById('g3-t').innerText = translations[lang].g3T;
+        document.getElementById('g3-d').innerText = translations[lang].g3D;
+        document.getElementById('g4-t').innerText = translations[lang].g4T;
+        document.getElementById('g4-d').innerText = translations[lang].g4D;
+        document.getElementById('g5-t').innerText = translations[lang].g5T;
+        document.getElementById('g5-d').innerText = translations[lang].g5D;
+        document.getElementById('g6-t').innerText = translations[lang].g6T;
+        document.getElementById('g6-d').innerText = translations[lang].g6D;
+
+        document.getElementById('f1-h').innerText = translations[lang].f1H;
+        document.getElementById('f2-h').innerText = translations[lang].f2H;
+        document.getElementById('f3-h').innerText = translations[lang].f3H;
+        document.getElementById('f4-h').innerText = translations[lang].f4H;
+
+        document.getElementById('f1-11').innerText = translations[lang].f1_11;
+        document.getElementById('f1-12').innerText = translations[lang].f1_12;
+        document.getElementById('f1-13').innerText = translations[lang].f1_13;
+        document.getElementById('f1-14').innerText = translations[lang].f1_14;
+        document.getElementById('f2-11').innerText = translations[lang].f2_11;
+        document.getElementById('f2-12').innerText = translations[lang].f2_12;
+        document.getElementById('f2-13').innerText = translations[lang].f2_13;
+        document.getElementById('f2-14').innerText = translations[lang].f2_14;
+        document.getElementById('f3-11').innerText = translations[lang].f3_11;
+        document.getElementById('f3-12').innerText = translations[lang].f3_12;
+        document.getElementById('f3-13').innerText = translations[lang].f3_13;
+        document.getElementById('f3-14').innerText = translations[lang].f3_14;
+        document.getElementById('f4-11').innerText = translations[lang].f4_11;
+        document.getElementById('f4-12').innerText = translations[lang].f4_12;
+        document.getElementById('copy-text').innerText = translations[lang].copy;
+    }
+
+    const userLang = navigator.language || navigator.userLanguage;
+    if(userLang.startsWith('de')) { changeLanguage('de'); }
+    else if(userLang.startsWith('pl')) { changeLanguage('pl'); }
+    else { changeLanguage('en'); }
+    </script>
+</body>
+</html>
+

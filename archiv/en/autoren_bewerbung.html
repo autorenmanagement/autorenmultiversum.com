@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoren-Multiversum | Aufnahme</title>
+    <!-- Einbindung der edlen Tempel-Schriftarten -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            /* Das originale, exakte Farbkonzept Ihrer Unterseiten */
+            --bg-gradient: radial-gradient(circle at 50% 50%, #e6cb7b 0%, #d9bc66 60%, #bfa14b 100%);
+            --card-dark: #0f172a; /* Tiefdunkles Blau Ihrer Buch-Karten */
+            --text-light: #ffffff;
+            --text-muted: #cbd5e1;
+            --gold-accent: #d4af37; /* Warmes Gold */
+            --gold-border: rgba(212, 175, 55, 0.4);
+            --headline-dark: #17120a; /* Dunkles Gold-Braun für freistehende Titel */
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* HAUPT-CONTAINER */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            color: var(--headline-dark);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+
+        /* DIE EINZELNEN SEKTOREN (Stil Ihrer Inhalts-Karten) */
+        section {
+            background: var(--card-dark);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            color: var(--gold-accent);
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--gold-border);
+            padding-bottom: 10px;
+        }
+
+        p, label {
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        /* ANPASSUNG DER INPUTS AN DAS DESIGN */
+        input[type="text"], input[type="email"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: rgba(15, 23, 42, 0.6); /* Leicht transparentes Karten-Blau */
+            border: 1px solid var(--gold-border);
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        /* Edles Gold-Leuchten bei Klick (Ersetzt Cyber-Türkis) */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* DATEI UPLOAD FUNK */
+        input[type="file"] {
+            color: var(--text-muted);
+            margin: 15px 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* CHECKBOX */
+        input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+            accent-color: var(--gold-accent);
+            cursor: pointer;
+        }
+
+        /* EDLER ABSENDE-BUTTON (Ersetzt Neon-Magenta) */
+        button {
+            width: 100%;
+            background: #17120a; /* Dunkles Gold-Braun */
+            color: #e6cb7b; /* Helles Gold */
+            border: 1px solid #17120a;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, background 0.2s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: #3b2f0c;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Zurück-Navigationslink */
+        .zurueck-link {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            color: #3b2f0c;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .zurueck-link:hover {
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Aufnahme ins Multiversum</h1>
+        
+        <!-- Netlify Formular mit dem edlen Design -->
+        <form name="autoren-aufnahme" method="POST" data-netlify="true" enctype="multipart/form-data">
+            
+            <!-- Sektor 1: Motivation -->
+            <section id="umfrage">
+                <h2>1. Bewerbung für Autoren</h2>
+                <p>Warum möchten Sie Teil des Multiversums werden?</p>
+                <textarea name="motivation" placeholder="Ihre kreative Motivation..." rows="4" required></textarea>
+            </section>
+            
+            <!-- Sektor 2: Upload -->
+            <section id="probetext">
+                <h2>2. Probetext einreichen</h2>
+                <p>Bitte laden Sie Ihren Probetext hoch (Mindestens 500 Wörter empfohlen).</p>
+                <input type="file" name="probetext_datei" required>
+                <p style="margin-top: 25px; margin-bottom: 5px;">Gewünschte Lektorats-Prüfung:</p>
+                <select name="korrektur_art">
+                    <option value="rechtschreibung">Nur Rechtschreibung / Grammatik</option>
+                    <option value="stil">Stilistisches Lektorat</option>
+                    <option value="komplett">Komplettprüfung durch das Autoren-Team</option>
+                </select>
+            </section>
+            
+            <!-- Sektor 3: Bedingungen -->
+            <section id="antrag">
+                <h2>3. Antrag auf Aufnahme</h2>
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                    <input type="checkbox" name="akzeptiert_regeln" required>
+                    <span>Ich beantrage die Aufnahme in das Autoren-Multiversum und akzeptiere die internen Regeln.</span>
+                </label>
+            </section>
+            
+            <!-- Sektor 4: Kontakt & Absenden -->
+            <section id="kontakt">
+                <h2>4. Ihre Kontaktdaten</h2>
+                <input type="text" name="name" placeholder="Ihr Name / Pseudonym" required>
+                <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" required>
+                <button type="submit">Antrag sicher an den HUB übermitteln</button>
+            </section>
+            
+        </form>
+        
+        <a href="index.html" class="zurueck-link">&larr; Zurück zur Startseite</a>
+    </div>
+
+</body>
+</html>

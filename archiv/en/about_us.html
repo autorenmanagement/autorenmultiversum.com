@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Über uns | VOG ±3 HUB Autoren-Multiversum</title>
+    <meta name="description" content="Hinter den Kulissen des Autoren-Teams VOG ±3 HUB. Erfahren Sie mehr über Anna Mitrowska, Helmut R. Becker und die Philosophie des Cubes.">
+    <meta name="author" content="Anna Mitrowska & Helmut R. Becker">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+    :root {
+        --bg-gradient: radial-gradient(circle at 50% 50%, #e6cb7b 0%, #d9bc66 60%, #bfa14b 100%);
+        --card-dark: #0f172a; 
+        --text-light: #ffffff;
+        --text-muted: #cbd5e1;
+        --gold-accent: #d4af37;
+        --gold-border: rgba(212, 175, 55, 0.4);
+        --headline-dark: #17120a;
+    }
+    
+    body {
+        margin: 0;
+        background: var(--bg-gradient);
+        background-attachment: fixed;
+        color: var(--text-muted);
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        line-height: 1.8;
+    }
+    
+    /* --- SPRACHBAR --- */
+    .lang-bar {
+        background: rgba(15, 23, 42, 0.95);
+        padding: 12px 30px;
+        text-align: right;
+        border-bottom: 1px solid var(--gold-border);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1001;
+        box-sizing: border-box;
+    }
+    
+    .lang-bar button {
+        background: none;
+        border: none;
+        color: #a0a5b0;
+        cursor: pointer;
+        margin-left: 20px;
+        font-size: 0.9rem;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+    
+    .lang-bar button.active, .lang-bar button:hover {
+        color: var(--gold-accent);
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+    
+    /* --- COMPACT GOLD NAV --- */
+    nav {
+        position: fixed;
+        top: 45px; /* Platz für Sprachleiste */
+        left: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 15px 0;
+        text-align: center;
+        z-index: 1000;
+        border-bottom: 1px solid var(--gold-border);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+    
+    nav a, .dropdown-toggle {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    
+    nav a:hover, .dropdown:hover .dropdown-toggle {
+        color: var(--gold-accent);
+    }
+    
+    /* --- DROPDOWN LOGIK --- */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px; 
+        margin-bottom: -15px; 
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: rgba(15, 23, 42, 0.98);
+        min-width: 240px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.6);
+        z-index: 1;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid var(--gold-border);
+        padding: 8px 0;
+    }
+    
+    .dropdown-content a {
+        color: var(--text-muted);
+        padding: 10px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        margin: 0;
+        font-size: 0.75rem;
+        font-family: 'Poppins', sans-serif;
+        text-transform: none;
+        letter-spacing: 0.5px;
+    }
+    
+    .dropdown-content a:hover {
+        background-color: rgba(212, 175, 55, 0.1);
+        color: var(--gold-accent);
+    }
+    
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+    
+    /* --- HAUPT-CONTAINER --- */
+    .container {
+        max-width: 900px;
+        margin: 180px auto 60px auto; 
+        padding: 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+    
+    h1 {
+        font-family: 'Cinzel', serif;
+        color: var(--headline-dark);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-size: 2.4rem;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    
+    .art-deco-box {
+        border: 1px solid var(--gold-border);
+        padding: 40px;
+        margin-bottom: 40px;
+        background: var(--card-dark);
+        border-radius: 6px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        text-align: left;
+    }
+    
+    h2 {
+        font-family: 'Cinzel', serif;
+        color: var(--gold-accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 1.4rem;
+        margin-top: 0;
+        border-bottom: 1px solid var(--gold-border);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    
+    p {
+        color: var(--text-light);
+        font-size: 1.05rem;
+        margin-bottom: 15px;
+    }
+    
+    ul {
+        padding-left: 20px;
+        color: var(--text-light);
+    }
+    
+    li {
+        margin-bottom: 15px;
+        font-size: 1.05rem;
+    }
+    
+    strong {
+        color: var(--gold-accent);
+    }
+    
+    .trenner {
+        width: 150px;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--headline-dark), transparent);
+        margin: 40px auto;
+    }
+    
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: var(--headline-dark);
+        text-decoration: none;
+        font-family: 'Cinzel', serif;
+        font-size: 0.95rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+    }
+    
+    .back-link:hover {
+        color: var(--text-light);
+    }
+    
+    @media (max-width: 768px) {
+        h1 { font-size: 1.8rem; }
+        .art-deco-box { padding: 25px; }
+        nav { top: 45px; display: flex; flex-wrap: wrap; padding: 10px 0; }
+        nav a, .dropdown-toggle { margin: 4px 6px; font-size: 0.7rem; }
+        .lang-bar { padding: 12px 15px; text-align: center; }
+        .container { margin-top: 220px; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- SPRACHBAR -->
+<div class="lang-bar">
+    <button onclick="changeLanguage('en')" id="btn-en">English</button>
+    <button onclick="changeLanguage('pl')" id="btn-pl">Polski</button>
+    <button onclick="changeLanguage('de')" id="btn-de" class="active">Deutsch</button>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <!-- 1. STARTSEITE -->
+    <a href="eleonore_nike_start.html" id="nav-start">Eleonore Nike</a>
+
+    <!-- 2. WER WIR SIND -->
+    <a href="about_as_en.html" style="color: var(--gold-accent);" id="nav-about">Über Uns</a>
+        
+    <!-- 3. AUTOREN PROJEKTE -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-authors-toggle">Autoren ▾</button>
+        <div class="dropdown-content">
+            <a href="anna_mitrowska_start.html" id="nav-author1">Anna Mitrowska</a>
+            <a href="kinderbuch_becker_start.html" id="nav-author2">Helmut R. Becker</a>
+            <a href="autorenverzeichnis.html" id="nav-authorlist">Autorenverzeichnis</a>
+        </div>
+    </div>
+
+    <!-- 4. BÜCHER & KATALOGE -->
+    <a href="katalog.html" id="nav-catalog">Katalog</a>
+
+    <!-- 5. KINDERBÜCHER -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-kids-toggle">Kinderbücher ▾</button>
+        <div class="dropdown-content">
+            <a href="kinderbuch_becker_start.html" id="nav-kid1">Kinderbuch Start</a>
+            <a href="kinderbuch_aufgabe_fragen.html" id="nav-kid2">Aufgaben & Fragen</a>
+            <a href="kinderbuch_aufgabe_lösung.html" id="nav-kid3">Lösungen</a>
+            <a href="kinderbuch_geist_auf_bewerung.html" id="nav-kid4">Geist auf Bewährung</a>
+        </div>
+    </div>
+
+    <!-- 6. PRESSE & EXTRAS -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-extras-toggle">Presse & Extras ▾</button>
+        <div class="dropdown-content">
+            <a href="verschluesseln.html" id="nav-extra1">Verschlüesseln</a>
+            <a href="presse.html" id="nav-extra2">Presse</a>
+        </div>
+    </div>
+
+    <!-- 7. RECHTLICHES -->
+    <div class="dropdown">
+        <button class="dropdown-toggle" id="nav-legal-toggle">Rechtliches ▾</button>
+        <div class="dropdown-content">
+            <a href="impressum.html" id="nav-legal1">Impressum</a>
+            <a href="datenschutz.html" id="nav-legal2">Privacy</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 id="main-title">Über das Multiversum</h1>
+    <p style="font-style: italic; color: #4a3e14; font-size: 1.1rem; margin-bottom: 50px; font-family: 'Poppins', sans-serif;" id="main-subtitle">
+        Die Symbiose aus 40 Jahren Expertise, familiärer Tradition und literarischer Vielfalt.
+    </p>
+
+  <!-- Box 1: Das Autoren-Team -->
+<div class="art-deco-box">
+    <h2 id="b1-title">Wer wir sind: Das Autoren-Team VOG ±3 HUB</h2>
+    <div id="b1-content">
+        <!-- Deutsch -->
+        <p id="about-team-de">Hinter dem Namen <strong>VOG ±3 HUB</strong> steht kein gewöhnliches Autoren-Duo, sondern ein lebendiges, interdisziplinäres Multiversum. Gegründet und geleitet von der Karlsruher Autorin <strong>Anna Mitrowska</strong>, deren kreative DNA tief in der familiären Theatertradition und der Filmwelt verwurzelt ist, bricht dieses Autoren-Team bewusst aus dem klassischen Rahmen traditioneller Literatur aus.</p>
+        <p id="about-lektorat-de">Unterstützt durch das fachliche Lektorat des Ehepaars <strong>E. Becker &amp; Helmut R. Becker</strong> (Experten für Sozialpädagogik und Kommunikationswesen), verbinden wir erzählerische Leidenschaft mit unerschütterlicher, wissenschaftlicher Tiefe.</p>
+        
+        <!-- Englisch (Wird von Python befüllt) -->
+        <p id="about-team-en" style="display:none;"></p>
+        <p id="about-lektorat-en" style="display:none;"></p>
+        
+        <!-- Polski (Wird von Python befüllt) -->
+        <p id="about-team-pl" style="display:none;"></p>
+        <p id="about-lektorat-pl" style="display:none;"></p>
+    </div>
+</div>
+
+
+    <!-- Box 2: Vog HuB -->
+    <div class="art-deco-box">
+        <h2 id="b2-title">Die Evolution unseres Autoren-Teams</h2>
+        <div id="b2-content">
+            <p>Das Autoren-Multiversum ist aus einer starken Partnerschaft entstanden. Die frühere firma <strong>VOG &amp; HUB</strong> – geprägt durch das kreative Schaffen von <strong>Victor Oliver Graph</strong> (VOG) und seinem bewährten Netzwerk (HUB) – wurde vollständig mit dem Autoren-Multiversum fusioniert. Der bewährte „HUB“ ist nun fest integriert, um gemeinsam neue literarische Welten zu erschließen.</p>
+        </div>
+    </div>
+
+    <div class="trenner"></div>
+
+    <!-- Box 3: Das Fundament -->
+    <div class="art-deco-box">
+        <h2 id="b3-title">Das Fundament: Erfahrung im VOG +3 HUB</h2>
+        <p id="b3-intro">Unsere Geschichten entstehen nicht im luftleeren Raum. Sie sind das Destillat aus vier Jahrzehnten intensiven Studiums, tiefer Lebenserfahrung und unermüdlicher Arbeit. Jedes Werk greift auf ein echtes, tief verwurzeltes Insider-Wissen zurück, das sich in vier fundamentale Dimensionen aufteilt:</p>
+        <ul id="b3-list">
+            <li><strong>Medizin &amp; Pflegepersonal:</strong> Die Basis für unsere aufrüttelnden Schicksalsromane und messerscharfen Systemkritiken. Hier wird die Realität seziert.</li>
+            <li><strong>Informatik &amp; Daten-Nexus:</strong> Für die präzise, technologische Strukturierung und Logik hinter komplexen Zeitlinien und dystopischen Welten.</li>
+            <li><strong>Wirtschaft &amp; Finanzen:</strong> Fundiertes Hintergrundwissen aus Betriebswirtschaft und Rechnungswesen verleiht unseren Welten eine unerschütterliche Realität.</li>
+            <li><strong>Angewandte Grafik &amp; Kunstmalerei:</strong> Unter der gestalterischen Leitung von <strong>Joanna Elisabeth Beck</strong> entstehen die haptischen, visuellen Cover-Designs, die jede Geschichte zu einem fühlbaren Unikat machen.</li>
+        </ul>
+    </div>
+
+    <div class="trenner"></div>
+
+    <!-- Box 4: Philosophie -->
+    <div class="art-deco-box">
+        <h2 id="b4-title">Unsere Philosophie: Freiheit durch Vielfalt</h2>
+        <div id="b4-content">
+            <p>Warum nutzen wir Pseudonyme wie <strong>E. Becker &amp; Helmut R. Becker</strong>, <strong>Anna Mitrowska &amp; Savani von Varske</strong> oder das Autorenteam <strong>Eleonore Nike &amp; Victor Oliver Graph (VOG)</strong>? Weil ein einziges Menschenleben zu kurz ist, um nur eine einzige Facette der Welt zu zeigen. Unsere Pseudonyme sind keine Täuschung, sondern die verschiedenen Seiten unseres „Cubes“ – unseres schützenden Würfels der Kreativität.</p>
+            <p>Ob ein zauberhaftes Naturmärchen, eine historische Heimatsaga aus Karlsruhe, ein packendes Geister-Drama mit krimineller Energie oder eine bissige, systemkritische KI-Komödie: Jedes Werk entspringt derselben Quelle und erscheint unter unserem gemeinsamen Qualitätssiegel.</p>
+        </div>
+        <p style="font-style: italic; font-size: 1.1rem; text-align: center; color: var(--gold-accent); line-height: 1.5; margin: 30px 0 0 0; padding: 0 10px; font-family: 'Cinzel', serif;" id="b4-quote">
+            „Wir schreiben nicht, um in eine Schublade zu passen. Wir bauen den Cube für alle, die genau wie wir aus dem Rahmen fallen.“
+        </p>
+    </div>
+
+    <a href="index.html" class="back-link" id="back-to-start">&larr; Zurück zur Startseite</a>
+</div>
+
+<!-- SCRIPT FÜR INTERNATIONALE ÜBERSETZUNG -->
+<script>
+const translations = {
+    en: {
+        navStart: "Eleonore Nike",
+        navAbout: "About Us",
+        navAuthorsToggle: "Authors ▾",
+        navCatalog: "Catalog",
+        navKidsToggle: "Children's Books ▾",
+        navExtrasToggle: "Press & Extras ▾",
+        navLegalToggle: "Legal ▾",
+        mainTitle: "About the Multiverse",
+        mainSubtitle: "The symbiosis of 40 years of expertise, family tradition, and literary diversity.",
+        b1Title: "Who We Are: The VOG ±3 HUB Author Team",
+        b1Content: `<p>Behind the name <strong>VOG ±3 HUB</strong> stands no ordinary duo of authors, but a vibrant, interdisciplinary multiverse. Founded and led by Karlsruhe author <strong>Anna Mitrowska</strong>, whose creative DNA is deeply rooted in family theater tradition and the film industry, this writing team deliberately breaks out of the classic framework of traditional literature.</p>
+        <p>Supported by the expert editing of the couple <strong>E. Becker &amp; Helmut R. Becker</strong> (experts in adult education and media communication), we combine narrative passion with unshakeable, scientific depth.</p>`,
+        b2Title: "The Evolution of Our Author Team",
+        b2Content: `<p>The authors' multiverse arose from a powerful partnership. The former company <strong>VOG &amp; HUB</strong>, shaped by the creative work of <strong>Victor Oliver Graph</strong> (VOG) and his proven network (HUB), was fully merged into the authors' multiverse. The reliable "HUB" is now firmly integrated to explore new literary worlds together.</p>`,
+        b3Title: "The Foundation: Experience in VOG +3 HUB",
+        b3Intro: "Our stories do not arise in a vacuum. They are the distillate of four decades of intensive study, deep life experience, and tireless work. Each work draws on genuine, deeply rooted insider knowledge, divided into four fundamental dimensions:",
+        b3List: `<li><strong>Medicine &amp; Nursing Staff:</strong> The foundation for our stirring destiny novels and razor-sharp system critiques. This is where reality is dissected.</li>
+        <li><strong>Computer Science &amp; Data Nexus:</strong> For the precise, technological structuring and logic behind complex timelines and dystopian worlds.</li>
+        <li><strong>Business &amp; Finance:</strong> Sound background knowledge of business administration and accounting gives our worlds an unshakeable sense of reality.</li>
+        <li><strong>Applied Graphics &amp; Painting:</strong> Under the artistic direction of <strong>Joanna Elisabeth Beck</strong>, tactile, visual cover designs are created that turn every story into a feelable, unique masterpiece.</li>`,
+        b4Title: "Our Philosophy: Freedom Through Diversity",
+        b4Content: `<p>Why do we use pseudonyms like <strong>E. Becker &amp; Helmut R. Becker</strong>, <strong>Anna Mitrowska &amp; Savani von Varske</strong>, or the author team <strong>Eleonore Nike &amp; Victor Oliver Graph (VOG)</strong>? Because a single human life is too short to show only one single facet of the world. Our pseudonyms are no deception, but the different sides of our 'Cube' – our protective cube of creativity.</p>
+        <p>Whether an enchanting nature fairy tale, a historical hometown saga from Karlsruhe, a gripping ghost drama with criminal energy, or a biting, system-critical AI comedy: each work springs from the same source and appears under our shared seal of quality.</p>`,
+        b4Quote: "“We do not write to fit into a box. We build the Cube for all those who, just like us, fall out of the frame.”",
+        backToStart: "&larr; Back to Startpage"
+    },
+    pl: {
+        navStart: "Eleonore Nike",
+        navAbout: "O nas",
+        navAuthorsToggle: "Autorzy ▾",
+        navCatalog: "Katalog",
+        navKidsToggle: "Książki dla dzieci ▾",
+        navExtrasToggle: "Prasa i dodatki ▾",
+        navLegalToggle: "Kwestie prawne ▾",
+        mainTitle: "Multiwersum przedstawia się",
+        mainSubtitle: "Symbioza 40 lat doświadczenia, rodzinnej tradycji i literackiej różnorodności.",
+        b1Title: "Kim jesteśmy: Zespół autorski VOG ±3 HUB",
+        b1Content: `<p>Za nazwą <strong>VOG ±3 HUB</strong> nie kryje się zwyczajny duet autorski, lecz żywe, interdyscyplinarne multiwersum. Założony i kierowany przez karlsruherską autorkę <strong>Annę Mitrowską</strong>, której kreatywne DNA jest głęboko zakorzenione w rodzinnej tradycji teatralnej i świecie filmu, ten zespół pisarski świadomie wyłamuje się z klasycznych ram tradycyjnej literatury.</p>
+        <p>Wspierani przez profesjonalną redakcję małżeństwa <strong>E. Becker &amp; Helmut R. Becker</strong> (ekspertów w dziedzinie edukacji dorosłych i komunikacji medialnej), łączymy narracyjną pasję z niezachwianą, naukową głębią.</p>`,
+        b2Title: "Ewolucja naszego zespołu autorskiego",
+        b2Content: `<p>Multiwersum autorów powstało z silnego partnerstwa. Dawna firma <strong>VOG &amp; HUB</strong>, kształtowana przez kreatywną twórczość <strong>Wiktora Olivera Grapha</strong> (VOG) i jego sprawdzoną sieć (HUB), została w pełni połączona z multiwersum autorów. Niezawodny „HUB“ jest teraz stale zintegrowany, aby wspólnie odkrywać nowe światy literackie.</p>`,
+        b3Title: "Fundament: Doświadczenie w VOG +3 HUB",
+        b3Intro: "Nasze historie nie powstają w próżni. Są destylatem czterech dekad intensywnych studiów, głębokiego doświadczenia życiowego i niestrudzonej pracy. Każde dzieło opiera się na prawdziwej, głęboko zakorzenionej wiedzy eksperckiej, podzielonej na cztery fundamentalne wymiary:",
+        b3List: `<li><strong>Medycyna &amp; Personel Pielęgniarski:</strong> Podstawa naszych poruszających powieści o ludzkich losach i ostrych jak brzytwa krytyk systemowych. Tutaj rzeczywistość jest sekcjonowana.</li>
+        <li><strong>Informatyka &amp; Nexus Danych:</strong> Dla precyzyjnej, technologicznej strukturyzacji i logiki stojącej za złożonymi liniami czasu i dystopijnymi światami.</li>
+        <li><strong>Biznes &amp; Finanse:</strong> Solidna wiedza z zakresu administracji biznesowej i rachunkowości nadaje naszym światom niezachwianą rzeczywistość.</li>
+        <li><strong>Biznes &amp; Finanse:</strong> Solidna wiedza z zakresu administracji biznesowej i rachunkowości nadaje naszym światom niezachwianą rzeczywistość.</li>
+        <li><strong>Grafika Stosowana &amp; Malarstwo:</strong> Pod artystycznym kierownictwem <strong>Joanny Elisabeth Beck</strong> powstają haptyczne, wizualne projekty okładek, które zmieniają każdą historię w namacalny, niepowtarzalny unikat.</li>`,
+        b4Title: "Nasza filozofia: Wolność poprzez różnorodność",
+        b4Content: `<p>Dlaczego używamy pseudonimów, takich jak <strong>E. Becker &amp; Helmut R. Becker</strong>, <strong>Anna Mitrowska &amp; Savani von Varske</strong> lub zespół autorski <strong>Eleonore Nike &amp; Victor Oliver Graph (VOG)</strong>? Ponieważ jedno ludzkie życie jest zbyt krótkie, aby pokazać tylko jedną fasadę świata. Nasze pseudonimy nie są oszustwem, lecz różnymi stronami naszego „Cube“ – naszej ochronnej kostki kreatywności.</p>
+        <p>Niezależnie od tego, czy jest to czarująca baśń przyrodnicza, historyczna saga o rodzinnym mieście z Karlsruhe, porywający dramat o duchach z kryminalną energią, czy też cięta, krytyczna wobec systemu komedia o SI: każde dzieło wypływa z tego samego źródła i pojawia się pod naszym wspólnym znakiem jakości.</p>`,
+        b4Quote: "„Nie piszemy po to, by zmieścić się w szufladzie. Budujemy Cube dla wszystkich, którzy tak jak my wyłamują się z ram.”",
+        backToStart: "&larr; Powrót do strony głównej"
+    },
+    de: {
+        navStart: "Eleonore Nike",
+        navAbout: "Über Uns",
+        navAuthorsToggle: "Autoren ▾",
+        navCatalog: "Katalog",
+        navKidsToggle: "Kinderbücher ▾",
+        navExtrasToggle: "Presse & Extras ▾",
+        navLegalToggle: "Rechtliches ▾",
+        mainTitle: "Über das Multiversum",
+        mainSubtitle: "Die Symbiose aus 40 Jahren Expertise, familiärer Tradition und literarischer Vielfalt.",
+        b1Title: "Wer wir sind: Das Autoren-Team VOG ±3 HUB",
+        b1Content: `<p>Hinter dem Namen <strong>VOG ±3 HUB</strong> steht kein gewöhnliches Autoren-Duo, sondern ein lebendiges, interdisziplinäres Multiversum. Gegründet und geleitet von der Karlsruher Autorin <strong>Anna Mitrowska</strong>, deren kreative DNA tief in der familiären Theatertradition und der Filmwelt verwurzelt ist, bricht dieses Autoren-Team bewusst aus dem klassischen Rahmen traditioneller Literatur aus.</p>
+        <p>Unterstützt durch das fachliche Lektorat des Ehepaars <strong>E. Becker &amp; Helmut R. Becker</strong> (Experten für Erwachsenenbildung und Medienkommunikation), verbinden wir erzählerische Leidenschaft mit unerschütterlicher, wissenschaftlicher Tiefe.</p>`,
+        b2Title: "Die Evolution unseres Autoren-Teams",
+        b2Content: `<p>Das Autoren-Multiversum ist aus einer starken Partnerships entstanden. Die frühere Firma <strong>VOG &amp; HUB</strong> – geprägt durch das kreative Schaffen von <strong>Victor Oliver Graph</strong> (VOG) und seinem bewährten Netzwerk (HUB) – wurde vollständig mit dem Autoren-Multiversum fusioniert. Der bewährte „HUB“ ist nun fest integriert, um gemeinsam neue literarische Welten zu erschließen.</p>`,
+        b3Title: "Das Fundament: Erfahrung im VOG +3 HUB",
+        b3Intro: "Unsere Geschichten entstehen nicht im luftleeren Raum. Sie sind das Destillat aus vier Jahrzehnten intensiven Studiums, tiefer Lebenserfahrung und unermüdlicher Arbeit. Jedes Werk greift auf ein echtes, tief verwurzeltes Insider-Wissen zurück, das sich in pfier fundamentale Dimensionen aufteilt:",
+        b3List: `<li><strong>Medizin &amp; Pflegepersonal:</strong> Die Basis für unsere aufrüttelnden Schicksalsromane und messerscharfen Systemkritiken. Hier wird die Realität seziert.</li>
+        <li><strong>Informatik &amp; Daten-Nexus:</strong> Für die präzise, technologische Strukturierung und Logik hinter komplexen Zeitlinien und dystopischen Welten.</li>
+        <li><strong>Wirtschaft &amp; Finanzen:</strong> Fundiertes Hintergrundwissen aus Betriebswirtschaft und Rechnungswesen verleiht unseren Welten eine unerschütterliche Realität.</li>
+        <li><strong>Angewandte Grafik &amp; Kunstmalerei:</strong> Unter der gestalterischen Leitung von <strong>Joanna Elisabeth Beck</strong> entstehen die haptischen, visuellen Cover-Designs, die jede Geschichte zu einem fühlbaren Unikat machen.</li>`,
+        b4Title: "Unsere Philosophie: Freiheit durch Vielfalt",
+        b4Content: `<p>Warum nutzen wir Pseudonyme wie <strong>E. Becker &amp; Helmut R. Becker</strong>, <strong>Anna Mitrowska &amp; Savani von Varske</strong> oder das Autorenteam <strong>Eleonore Nike &amp; Victor Oliver Graph (VOG)</strong>? Weil ein einziges Menschenleben zu kurz ist, um nur eine einzige Facette der Welt zu zeigen. Unsere Pseudonyme sind keine Täuschung, sondern die verschiedenen Seiten unseres „Cubes“ – unseres schützenden Würfels der Kreativität.</p>
+        <p>Ob ein zauberhaftes Naturmärchen, eine historische Heimatsaga aus Karlsruhe, ein packendes Geister-Drama mit krimineller Energie oder eine bissige, systemkritische KI-Komödie: Jedes Werk entspringt derselben Quelle und erscheint unter unserem gemeinsamen Qualitätssiegel.</p>`,
+        b4Quote: "„Wir schreiben nicht, um in eine Schublade zu passen. Wir bauen den Cube für alle, die genau wie wir aus dem Rahmen fallen.“",
+        backToStart: "&larr; Zurück zur Startseite"
+    }
+};
+
+function changeLanguage(lang) {
+    // A) Knöpfe aktivieren
+    document.querySelectorAll('.lang-bar button').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = document.getElementById('btn-' + lang);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    // B) Überschriften umschalten
+    if (translations[lang]) {
+        document.getElementById('main-title').innerText = translations[lang].mainTitle;
+        document.getElementById('main-subtitle').innerText = translations[lang].mainSubtitle;
+        document.getElementById('b1-title').innerText = translations[lang].b1Title;
+        document.getElementById('b2-title').innerText = translations[lang].b2Title;
+        document.getElementById('b2-content').innerHTML = translations[lang].b2Content;
+        document.getElementById('b3-title').innerText = translations[lang].b3Title;
+        document.getElementById('b3-intro').innerText = translations[lang].b3Intro;
+        document.getElementById('b3-list').innerHTML = translations[lang].b3List;
+        document.getElementById('b4-title').innerText = translations[lang].b4Title;
+        document.getElementById('b4-content').innerHTML = translations[lang].b4Content;
+        document.getElementById('b4-quote').innerText = translations[lang].b4Quote;
+        document.getElementById('back-to-start').innerHTML = translations[lang].backToStart;
+    }
+
+    // C) Die Team-Texte umschalten via Ein- und Ausblenden
+    const textIds = ['about-team', 'about-lektorat'];
+    textIds.forEach(id => {
+        // Erst alle verstecken
+        if(document.getElementById(id + '-de')) document.getElementById(id + '-de').style.display = 'none';
+        if(document.getElementById(id + '-en')) document.getElementById(id + '-en').style.display = 'none';
+        if(document.getElementById(id + '-pl')) document.getElementById(id + '-pl').style.display = 'none';
+        
+        // Die richtige Sprache anzeigen
+        if(document.getElementById(id + '-' + lang)) {
+            document.getElementById(id + '-' + lang).style.display = 'block';
+        }
+    });
+}
+
+// Automatische Spracherkennung beim Laden
+const userLang = navigator.language || navigator.userLanguage;
+if(userLang.startsWith('de')) { changeLanguage('de'); }
+else if(userLang.startsWith('pl')) { changeLanguage('pl'); }
+else { changeLanguage('en'); }
+
+</script>
+
+</body>
+</html>

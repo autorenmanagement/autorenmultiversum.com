@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinder-Detektive | Die Geheime Schatz-Zentrale</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        /* --- DIE DETEKTIV-FARBPALETTE --- */
+        :root {
+            --detektiv-gelb: #FFD23F;      /* Warmes, aktives Detektiv-Sonnengelb */
+            --lupe-gold: #EE964B;          /* Akzentfarbe für wichtige Schätze */
+            --tresor-blau: #1F2D3D;        /* Sehr dunkles Blau für perfekten Textkontrast */
+            --kreide-weiss: #FFFFFF;       /* Für Karten und Boxen */
+            --gauner-rot: #F25C54;         /* Für den Löschen-Knopf */
+            --erfolg-gruen: #38B000;       /* Für das geknackte Schloss */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--detektiv-gelb);
+            background-image: radial-gradient(circle at 20% 30%, rgba(238, 150, 75, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 80% 70%, rgba(238, 150, 75, 0.15) 0%, transparent 40%);
+            color: var(--tresor-blau);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--tresor-blau);
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: var(--detektiv-gelb);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--kreide-weiss);
+            text-shadow: 0 0 8px var(--detektiv-gelb);
+        }
+
+        /* --- HAUPTBEREICH --- */
+        .haupt-container {
+            max-width: 1000px;
+            margin: 120px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .zentrale-header {
+            background: var(--kreide-weiss);
+            padding: 30px;
+            border-radius: 24px;
+            border: 4px solid var(--tresor-blau);
+            box-shadow: 8px 8px 0px var(--tresor-blau);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Unerwartetes Extra: Das Detektiv-Abzeichen zum Anklicken */
+        .abzeichen-badge {
+            position: absolute;
+            top: -25px;
+            right: 20px;
+            background: var(--lupe-gold);
+            color: var(--kreide-weiss);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-family: 'Fredoka One', cursive;
+            border: 3px solid var(--tresor-blau);
+            cursor: pointer;
+            animation: wackeln 3s infinite;
+        }
+
+        @keyframes wackeln {
+            0%, 100% { transform: rotate(0deg); }
+            5% { transform: rotate(10deg); }
+            10% { transform: rotate(-10deg); }
+            15% { transform: rotate(5deg); }
+            20% { transform: rotate(-5deg); }
+            25% { transform: rotate(0deg); }
+        }
+
+        .zentrale-header h1 {
+            font-size: 2.5rem;
+            color: var(--tresor-blau);
+            margin-bottom: 10px;
+        }
+
+        /* --- DETEKTIV-BÜCHER (FALLAKTEN) --- */
+        .sektions-titel {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--tresor-blau);
+            text-shadow: 2px 2px 0 var(--kreide-weiss);
+        }
+
+        .buecher-raster {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .fall-karte {
+            background: var(--kreide-weiss);
+            border: 4px solid var(--tresor-blau);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 6px 6px 0px var(--tresor-blau);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+
+        .fall-karte:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--tresor-blau);
+            background: #FFFDF3;
+        }
+
+        .fall-karte h3 {
+            color: var(--tresor-blau);
+            text-align: left;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .lupe-tag {
+            background: var(--detektiv-gelb);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 2px solid var(--tresor-blau);
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 15px;
+        }
+
+        /* --- INTERAKTIVER CODETRESOR (DER SCHATZKASTEN) --- */
+        .tresor-sektion {
+            background: var(--tresor-blau);
+            color: var(--kreide-weiss);
+            border-radius: 32px;
+            padding: 40px 20px;
+            border: 6px solid var(--lupe-gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .tresor-sektion h2 {
+            color: var(--detektiv-gelb);
+            margin-bottom: 10px;
+        }
+
+        .tresor-bildschirm {
+            background: #111a24;
+            border: 3px solid var(--lupe-gold);
+            border-radius: 12px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--detektiv-gelb);
+            letter-spacing: 8px;
+            max-width: 250px;
+            margin: 20px auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .tastatur {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .tasten-knopf {
+            background: var(--kreide-weiss);
+            color: var(--tresor-blau);
+            border: 3px solid var(--tresor-blau);
+            border-radius: 15px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--tresor-blau);
+            transition: all 0.1s ease;
+        }
+
+        .tasten-knopf:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 var(--tresor-blau);
+        }
+
+        .tasten-knopf.loeschen {
+            background: var(--gauner-rot);
+            color: var(--kreide-weiss);
+        }
+
+        .tasten-knopf.bestaetigen {
+            background: var(--erfolg-gruen);
+            color: var(--kreide-weiss);
+        }
+
+        /* --- DIE SCHATZ-ÜBERRASCHUNG (VORHER VERSTECKT) --- */
+        #schatz-truhe {
+            display: none;
+            background: linear-gradient(135deg, #FFF, var(--detektiv-gelb));
+            border: 5px dashed var(--erfolg-gruen);
+            border-radius: 24px;
+            padding: 35px;
+            margin-top: 30px;
+            color: var(--tresor-blau);
+            animation: oeffnen 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes oeffnen {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Der Digitale Ausweis als wahres Zertifikat */
+        .detektiv-ausweis {
+            background: var(--tresor-blau);
+            color: var(--kreide-weiss);
+            border: 4px solid var(--lupe-gold);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 340px;
+            margin: 25px auto 0 auto;
+            text-align: left;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .ausweis-foto {
+            width: 70px;
+            height: 70px;
+            background: var(--detektiv-gelb);
+            border-radius: 12px;
+            float: left;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid var(--kreide-weiss);
+        }
+
+        /* --- FAQ / DETEKTIV-WISSEN (AKKORDEON) --- */
+        .faq-box {
+            background: var(--kreide-weiss);
+            border: 4px solid var(--tresor-blau);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 6px 6px 0px var(--tresor-blau);
+            margin-bottom: 50px;
+        }
+
+        details {
+            background: #FFFDF3;
+            border: 2px solid var(--tresor-blau);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        details[open] {
+            background: var(--detektiv-gelb);
+        }
+
+        summary {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: var(--tresor-blau);
+            outline: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--tresor-blau);
+            color: var(--kreide-weiss);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 6px solid var(--lupe-gold);
+        }
+
+        footer a {
+            color: var(--detektiv-gelb);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            color: var(--kreide-weiss);
+        }
+
+        .footer-trenner {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px dashed rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">🏠 Zur Hauptseite</a>
+        <a href="#buecher">📚 Rätsel-Bücher</a>
+        <a href="#tresor">🔐 Geheim-Tresor</a>
+    </nav>
+
+    <div class="haupt-container">
+        <header class="zentrale-header">
+            <div class="abzeichen-badge" onclick="spielSoundEffect('Klick!')">🏅 Rang: Spürnase</div>
+            <h1>Die Detektiv-Zentrale</h1>
+            <p style="font-family: 'Fredoka One', cursive; color: var(--lupe-gold); text-align: center; margin-bottom: 15px;">Säule 3: Für schlaue Spürnasen</p>
+            <p style="text-align: center; font-weight: bold;">Hallo Nachwuchs-Ermittler! Hier entstehen eure kniffligsten Fälle. Schnappt euch eure Lupe – das Abenteuer wartet!</p>
+        </header>
+
+       <h2 class="sektions-titel" id="buecher"> Eure Ermittler-Akten</h2>
+<div class="buecher-raster">
+    
+    <!-- FALL 1: GEISTER AUF BEWÄHRUNG -->
+    <div class="fall-karte">
+        <div>
+            <h3>Geister auf Bewährung</h3>
+            <p>Ein rätselhafter Fall mit vielen geheimen Botschaften! Kannst du den Geistern helfen und die kniffligen Geister-Fallen aufdecken?</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+            <span class="lupe-tag">Spurensuche</span>
+            <a href="kinderbuch_geist_auf_bewerung.html" style="color: var(--tresor-blau); font-weight: bold; text-decoration: underline; font-family: 'Fredoka One', cursive; font-size: 0.9rem;">Akte öffnen ➔</a>
+        </div>
+    </div>
+
+    <!-- FALL 2: PIRATEN-ABENTEUER -->
+    <div class="fall-karte">
+        <div>
+            <h3>Das Piraten-Abenteuer</h3>
+            <p>Leinen los! Kämpfe dich durch die stürmische See der Logikrätsel. Hier findest du spannende Aufgaben und die geheimen Lösungen der Piraten.</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+            <span class="lupe-tag">Kombinieren</span>
+            <a href="piraten_abenteuer_start.html" style="color: var(--tresor-blau); font-weight: bold; text-decoration: underline; font-family: 'Fredoka One', cursive; font-size: 0.9rem;">Akte öffnen ➔</a>
+        </div>
+    </div>
+
+    <!-- FALL 3: DETEKTIV-TRIO TEAM -->
+    <div class="fall-karte">
+        <div>
+            <h3>Das Trio Detektiv-Team</h3>
+            <p>Drei Freunde, ein unlösbares Rätsel. Meistere die Detektivprüfungen, knacke die Codes und finde die richtigen Lösungen für das Team!</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+            <span class="lupe-tag">Code knacken</span>
+            <a href="trio_detektive_team_start.html" style="color: var(--tresor-blau); font-weight: bold; text-decoration: underline; font-family: 'Fredoka One', cursive; font-size: 0.9rem;">Akte öffnen ➔</a>
+        </div>
+    </div>
+
+</div>
+
+
+        <div class="tresor-sektion" id="tresor">
+            <h2>🔐 Die Geheimakten-Sperre</h2>
+            <p>Findet den vierstelligen Geheimcode heraus, um den Schreibtisch-Tresor zu knacken!</p>
+            
+            <div class="tresor-bildschirm" id="codeAnzeige">____</div>
+
+            <div class="tastatur">
+                <button class="tasten-knopf" onclick="drueckeZahl('1')">1</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('2')">2</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('3')">3</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('4')">4</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('5')">5</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('6')">6</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('7')">7</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('8')">8</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('9')">9</button>
+                <button class="tasten-knopf loeschen" onclick="tresorLoeschen()">X</button>
+                <button class="tasten-knopf" onclick="drueckeZahl('0')">0</button>
+                <button class="tasten-knopf bestaetigen" onclick="tresorOeffnen()">✓</button>
+            </div>
+
+            <div id="schatz-truhe">
+                <h3 style="color: var(--erfolg-gruen); font-size: 1.8rem; margin-bottom: 10px;">🎉 KLICK... KLACK! Offen!</h3>
+                <p style="font-weight: bold;">Wahnsinn, du hast die Sperre geknackt! Hier ist deine Belohnung:</p>
+                
+               <div class="detektiv-ausweis">
+    <div class="ausweis-foto">🦊</div>
+    <div style="margin-left: 85px;">
+        <p style="font-family: 'Fredoka One', cursive; color: var(--detektiv-gelb); margin-bottom: 5px;">OFFIZIELLER AUSWEIS</p>
+        <p><strong>NAME:</strong> <input type="text" placeholder="Dein Name..." style="background: transparent; border: none; border-bottom: 2px dashed var(--detektiv-gelb); color: white; font-family: inherit; font-size: 1rem; width: 140px; outline: none; font-weight: bold;"></p>
+        <p style="margin-top: 5px;"><strong>RANG:</strong> Meisterdetektiv</p>
+        <p><strong>STATUS:</strong> Fall gelöst ✓</p>
+    </div>
+</div>
+
+            </div>
+        </div>
+
+        <div class="faq-box">
+            <h2 class="sektions-titel" style="text-shadow: none; margin-bottom: 20px;">💡 Detektiv-Handbuch FAQ</h2>
+            
+            <details>
+                <summary>❓ Wie werde ich Meisterdetektiv?</summary>
+                <p style="margin-top: 10px; padding-left: 10px;">Ganz einfach: Lies unsere Geschichten aufmerksam durch, halte die Augen offen nach versteckten Hinweisen und gib niemals auf!</p>
+            </details>
+
+            <details>
+                <summary>❓ Ab welchem Alter sind die Bücher?</summary>
+                <p style="margin-top: 10px; padding-left: 10px;">Unsere spannenden Fälle sind perfekt für Spürnasen ab 6 bis 8 Jahren geeignet.</p>
+            </details>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Anna Mitrowska & Helmut R. Becker. Alle Rechte vorbehalten.</p>
+        <hr class="footer-trenner">
+        <p><a href="index.html">Zurück zum Autoren-Multiversum</a></p>
+    </footer>
+
+    <script>
+        const richtigerCode = "2026";
+        let aktuelleEingabe = "";
+
+        function drueckeZahl(zahl) {
+            if (aktuelleEingabe.length < 4) {
+                aktuelleEingabe += zahl;
+                document.getElementById("codeAnzeige").innerText = aktuelleEingabe;
+            }
+        }
+
+        function tresorLoeschen() {
+            aktuelleEingabe = "";
+            document.getElementById("codeAnzeige").innerText = "____";
+            document.getElementById("schatz-truhe").style.display = "none";
+            document.getElementById("codeAnzeige").style.color = "var(--detektiv-gelb)";
+        }
+
+        function tresorOeffnen() {
+            if (aktuelleEingabe === richtigerCode) {
+                document.getElementById("codeAnzeige").style.color = "var(--erfolg-gruen)";
+                document.getElementById("schatz-truhe").style.display = "block";
+                document.getElementById("schatz-truhe").scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById("codeAnzeige").style.color = "var(--gauner-rot)";
+                alert("🚨 Falscher Code! Such weiter nach Hinweisen auf der Seite!");
+                tresorLoeschen();
+            }
+        }
+
+        function spielSoundEffect(text) {
+            alert("✨ " + text + " Du hast ein verstecktes Extra gefunden!");
+        }
+    </script>
+</body>
+</html>

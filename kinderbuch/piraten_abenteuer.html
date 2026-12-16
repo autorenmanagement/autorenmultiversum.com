@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero-Piraten: Reaktor-Zentrale</title>
+    <style>
+        /* CSS: Das Cyber-Design des Rochen-Schiffes */
+        :root {
+            --bg-color: #0d0f12;
+            --panel-bg: #161a22;
+            --cyber-blue: #00f0ff;
+            --cyber-green: #39ff14;
+            --cyber-red: #ff073a;
+            --text-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 2px solid var(--cyber-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--cyber-blue);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        p.intro {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Passwort-Sperre */
+        #password-zone {
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed var(--cyber-blue);
+            border-radius: 6px;
+        }
+
+        input[type="text"] {
+            background: #1a202c;
+            border: 1px solid var(--cyber-blue);
+            color: var(--text-color);
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            outline: none;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1px;
+            width: 60%;
+            margin-bottom: 15px;
+        }
+
+        button.cyber-btn {
+            background: transparent;
+            border: 1px solid var(--cyber-blue);
+            color: var(--cyber-blue);
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        button.cyber-btn:hover {
+            background: var(--cyber-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--cyber-blue);
+        }
+
+        /* Das Logbuch-Akkordeon */
+        #main-content {
+            display: none;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border: 1px solid #2d3748;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #1e2430;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            color: var(--cyber-blue);
+            background: #242c3b;
+        }
+
+        .accordion-content {
+            background: #111622;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 15px;
+        }
+
+        .accordion-content.open {
+            padding: 20px 15px;
+        }
+
+        /* Standard-Rätsel */
+        .quiz-zone {
+            margin-top: 15px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background: #1a202c;
+            border: 1px solid #4a5568;
+            color: var(--text-color);
+            padding: 12px;
+            text-align: left;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            border-color: var(--cyber-blue);
+            background: #222b3c;
+        }
+
+        .option-btn.correct {
+            background: rgba(57, 255, 20, 0.1) !important;
+            border-color: var(--cyber-green) !important;
+            color: var(--cyber-green);
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 7, 58, 0.1) !important;
+            border-color: var(--cyber-red) !important;
+            color: var(--cyber-red);
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* Spezielles Magnet-Interface für Kapitel 7 */
+        .mhd-tunnel {
+            background: #1a202c;
+            border: 2px dashed #4a5568;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .magnet-pair {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #2d3748;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #4a5568;
+            width: 20%;
+        }
+
+        .magnet-title {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .pole-btn {
+            background: #111622;
+            border: 1px solid var(--cyber-blue);
+            color: var(--cyber-blue);
+            font-size: 18px;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin: 4px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .pole-btn:hover {
+            box-shadow: 0 0 8px var(--cyber-blue);
+        }
+
+        .pole-btn.plus {
+            color: var(--cyber-red);
+            border-color: var(--cyber-red);
+        }
+
+        .pole-btn.minus {
+            color: var(--cyber-blue);
+            border-color: var(--cyber-blue);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Aero-Piraten: Reaktor-Zentrale</h1>
+    <p class="intro">Willkommen an Bord der Wilden Alb. Schalte die Systeme mit deinem Geheimcode frei!</p>
+
+    <!-- HTML: Die Passwort-Sperre -->
+    <div id="password-zone">
+        <input type="text" id="secret-code" placeholder="GEHEIMCODE EINGEBEN" autocomplete="off"><br>
+        <button class="cyber-btn" onclick="checkPassword()">System aktivieren</button>
+        <div id="password-feedback" style="margin-top:15px; color:var(--cyber-red); font-weight:bold;"></div>
+    </div>
+
+    <!-- HTML: Das interaktive Logbuch-Akkordeon -->
+    <div id="main-content">
+        
+        <!-- KAPITEL 4 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                KAPITEL 4: DAS GEHEIMNIS DER BIO-KOMBÜSE
+                <span>+</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Die Bonus-Mission:</strong> Smutje Kai muss die Bananen im Proviantlager kühlen, damit sie nicht überreifen. Welcher biologische Prozess wird durch die Kälte im Gewebe der Frucht verlangsamt?</p>
+                <div class="quiz-zone">
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Käpt\'n Ben funkt: Systemfehler! Die Photosynthese braucht Sonnenlicht, im dunklen Proviantlager läuft sie nicht!')">A) Die Photosynthese</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'Smutje Kai jubelt: Absolut richtig! Die Zellatmung (der Stoffwechsel) wird durch Kälte verlangsamt. Die Bananen bleiben tagelang frisch und voller Energie!')">B) Die zelluläre Atmung (Stoffwechsel)</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Käpt\'n Ben funkt: Negativ, Matrose! Das Gewebe implodiert nicht durch Kälte, es wird lediglich in den Sparmodus versetzt!')">C) Die structuralle Implosion</button>
+                    </div>
+                    <div class="feedback-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KAPITEL 7 (Das brandneue Magnet-Umschalt-Rätsel) -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                KAPITEL 7: DER LAUTLOSE MAGNET-SPRINT (MHD-ANTRIEB)
+                <span>+</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Die Live-Mission im Rumpftunnel:</strong> Das Militär-Sonar sucht nach uns! Schalte die Pole der Magnete im Tunnel durch Klicken so um, dass sich Plus (+) und Minus (-) perfekt abwechseln. Wenn zwei gleiche Pole nebeneinanderstehen, blockiert das System!</p>
+                
+                <div class="mhd-tunnel">
+                    <div class="magnet-pair">
+                        <span class="magnet-title">Paar 1</span>
+                        <button id="p1-v" class="pole-btn plus" onclick="togglePole(this)">+</button>
+                        <button id="p1-h" class="pole-btn minus" onclick="togglePole(this)">-</button>
+                    </div>
+                                       <div class="magnet-pair">
+                        <span class="magnet-title">Paar 2</span>
+                        <!-- Der Fehler aus dem Buch: Werkseitig auf Plus-Plus gestellt -->
+                        <button id="p2-v" class="pole-btn plus" onclick="togglePole(this)">+</button>
+                        <button id="p2-h" class="pole-btn plus" onclick="togglePole(this)">+</button>
+                    </div>
+                    <div class="magnet-pair">
+                        <span class="magnet-title">Paar 3</span>
+                        <button id="p3-v" class="pole-btn minus" onclick="togglePole(this)">-</button>
+                        <button id="p3-h" class="pole-btn plus" onclick="togglePole(this)">+</button>
+                    </div>
+                    <div class="magnet-pair">
+                        <span class="magnet-title">Paar 4</span>
+                        <button id="p4-v" class="pole-btn plus" onclick="togglePole(this)">+</button>
+                        <button id="p4-h" class="pole-btn minus" onclick="togglePole(this)">-</button>
+                    </div>
+                </div>
+
+                <div class="quiz-zone" style="text-align:center; margin-top:20px;">
+                    <button class="cyber-btn" onclick="verifyMHD()">Antriebs-Sollwert prüfen</button>
+                    <div id="mhd-feedback" class="feedback-message"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+	<!-- Fügen Sie diesen Abschnitt in Ihrem HTML-Code direkt unter dem Titel <h1> ein -->
+<div class="cyber-turtle-zone" style="text-align: center; margin-bottom: 30px; position: relative;">
+    <!-- Das neue Meisterbild als interaktives Banner -->
+    <img src="piratenschiff.png" id="turtle-monitor" alt="Anima Rectoris" style="max-width: 100%; border: 2px solid var(--cyber-blue); border-radius: 6px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
+    
+    <!-- Virtuelles Info-Display direkt unter dem Bild -->
+    <div id="screen-info" style="margin-top: 10px; font-family: monospace; color: var(--cyber-green); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">
+        [ System-Status: Bereit // Kern-Archiv: Wilde Alb ]
+    </div>
+	<div class="cyber-turtle-zone" style="text-align: center; margin-bottom: 30px; position: relative;">
+    <!-- Das offizielle Bild der Allianz-Wartungsstation -->
+    <img src="cyber-turtle.png" id="turtle-monitor" alt="Aero-Alliance Core-Station" style="max-width: 100%; border: 2px solid var(--cyber-blue); border-radius: 6px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
+    
+    <!-- Dieser Abschnitt setzt Prozessor-Paul perfekt auf die Webseite -->
+<div class="cyber-octopus-zone" style="text-align: center; margin-top: 30px;">
+    <img src="cyber-paul.png" id="paul-monitor" alt="Prozessor-Paul" style="max-width: 100%; border: 2px solid var(--cyber-blue); border-radius: 6px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);">
+    <div style="margin-top: 10px; font-family: monospace; color: var(--cyber-blue); font-size: 13px; text-transform: uppercase;">
+        [ System-Kern: Prozessor-Paul online // Byte-Status: 8-Bit-Vollmatrix ]
+    </div>
+</div>
+
+	<div id="screen-info" style="margin-top: 10px; font-family: monospace; color: var(--cyber-green); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">
+        [ System-Status: Bereit // Allianz-Crawler aktiv ]
+    </div>
+	<!-- Dieser Abschnitt setzt das lustige Slapstick-Bild auf die Webseite -->
+<div class="cyber-slapstick-zone" style="text-align: center; margin-top: 30px;">
+    <img src="schildkroeteundkrake.png" id="slapstick-monitor" alt="Prozessor-Paul erschrickt" style="max-width: 100%; border: 2px solid var(--cyber-blue); border-radius: 6px; box-shadow: 0 0 15px rgba(255, 153, 0, 0.3);">
+    <div style="margin-top: 10px; font-family: monospace; color: var(--cyber-orange); font-size: 13px; text-transform: uppercase;">
+        [ System-Warnung: Reaktor überhitzt // Krake Paul im Ausweich-Modus ]
+    </div>
+</div>
+<!-- Dieser Abschnitt setzt das lustige Slapstick-Bild auf die Webseite -->
+<div class="cyber-slapstick-zone" style="text-align: center; margin-top: 30px;">
+    <img src="lach.png" id="slapstick-monitor" alt="Prozessor-Paul erschrickt" style="max-width: 100%; border: 2px solid var(--cyber-blue); border-radius: 6px; box-shadow: 0 0 15px rgba(255, 153, 0, 0.3);">
+    <div style="margin-top: 10px; font-family: monospace; color: var(--cyber-orange); font-size: 13px; text-transform: uppercase;">
+        [ System-Warnung: Reaktor überhitzt // Krake Paul im Ausweich-Modus ]
+    </div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+    // JAVASCRIPT: Das Passwort-System
+    function checkPassword() {
+        const inputCode = document.getElementById('secret-code').value.trim().toUpperCase();
+        const feedback = document.getElementById('password-feedback');
+        
+        if (inputCode === "MUEHLBURG21") {
+            document.getElementById('password-zone').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        } else {
+            feedback.textContent = "ZUTRITT VERWEIGERT! CODE UNGÜLTIG.";
+            setTimeout(() => { feedback.textContent = ""; }, 3000);
+        }
+    }
+
+    // JAVASCRIPT: Die Akkordeon-Steuerung
+    function toggleAccordion(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('span');
+        
+        if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+            content.style.maxHeight = '0px';
+            content.classList.remove('open');
+            icon.textContent = '+';
+        } else {
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.style.maxHeight = '0px';
+                c.classList.remove('open');
+                c.previousElementSibling.querySelector('span').textContent = '+';
+            });
+            
+            content.classList.add('open');
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.textContent = '−';
+        }
+    }
+
+    // JAVASCRIPT: Standard-Auswertung für Kapitel 4
+    function checkAnswer(button, isCorrect, message) {
+        const grid = button.parentElement;
+        const feedback = grid.parentElement.querySelector('.feedback-message');
+        const buttons = grid.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+        
+        if (isCorrect) {
+            button.classList.add('correct');
+            feedback.style.color = '#39ff14';
+            feedback.textContent = message;
+        } else {
+            button.classList.add('wrong');
+            feedback.style.color = '#ff073a';
+            feedback.textContent = message;
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes('true')) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+        const content = grid.closest('.accordion-content');
+        content.style.maxHeight = content.scrollHeight + "px";
+    }
+
+    // JAVASCRIPT: Die Live-Umschaltung für die Magnet-Buttons (Kapitel 7)
+    function togglePole(btn) {
+        if (btn.disabled) return;
+        
+        if (btn.textContent === "+") {
+            btn.textContent = "-";
+            btn.className = "pole-btn minus";
+        } else {
+            btn.textContent = "+";
+            btn.className = "pole-btn plus";
+        }
+    }
+
+    // JAVASCRIPT: Logik-Prüfung für den MHD-Antrieb (Plus-Minus-Wechselkette)
+    function verifyMHD() {
+        const feedback = document.getElementById('mhd-feedback');
+        
+        // Hole die aktuellen Werte aller Buttons im Tunnel von vorne nach hinten
+        const chain = [
+            document.getElementById('p1-v').textContent,
+            document.getElementById('p1-h').textContent,
+            document.getElementById('p2-v').textContent,
+            document.getElementById('p2-h').textContent,
+            document.getElementById('p3-v').textContent,
+            document.getElementById('p3-h').textContent,
+            document.getElementById('p4-v').textContent,
+            document.getElementById('p4-h').textContent
+        ];
+
+        // Überprüfe, ob sich Plus und Minus in der Kette lückenlos abwechseln
+        let isCorrect = true;
+        for (let i = 0; i < chain.length - 1; i++) {
+            if (chain[i] === chain[i+1]) {
+                isCorrect = false;
+                break;
+            }
+        }
+
+        if (isCorrect) {
+            feedback.style.color = '#39ff14';
+            feedback.textContent = "Klara funkt triumphierend: Absolut genial! Die Polarität wechselt perfekt. Der MHD-Antrieb läuft zu einhundert Prozent lautlos an. Wir gleiten unbemerkt unter dem Militär-Sonar hindurch! Mission erfüllt, Meister-Steuermann!";
+            
+            // Sperre die Buttons nach Erfolg
+            document.querySelectorAll('.mhd-tunnel .pole-btn').forEach(btn => btn.disabled = true);
+        } else {
+            feedback.style.color = '#ff073a';
+            feedback.textContent = "Käpt'n Ben warnt über Funk: System-Fehlfunktion! Zwei gleiche Magnet-Pole stehen direkt hintereinander und stoßen sich ab. Der Stromkreis blockiert! Schalte die Knöpfe um und prüfe das Magnetfeld erneut!";
+        }
+        
+        // Passe Akkordeon-Höhe an den Text an
+        const content = feedback.closest('.accordion-content');
+        content.style.maxHeight = content.scrollHeight + "px";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!-- TEIL 5: DIE INTERAKTIVE PRÜFSTATION (HAUSAUFGABE) -->
+<section class="section-box" style="border: 2px solid #00ff41; background: #050505;">
+    <h2 style="color: #00ff41;">05. Hausaufgabe: Die Monster-Jagd</h2>
+    <p>Schreib einen Satz, den du oft im Büro benutzt. Die Station prüft sofort, ob du "Substantiv-Monster" versteckt hast.</p>
+    
+    <div style="margin-top: 20px;">
+        <textarea id="homeworkInput" 
+                  placeholder="Z. B. 'Die Erstellung der Abrechnung wird von mir übernommen...'" 
+                  style="width: 100%; height: 100px; background: #111; color: #fff; border: 1px solid #444; padding: 15px; font-family: 'Inter', sans-serif; font-size: 1rem;"></textarea>
+        
+        <div id="feedbackArea" style="margin-top: 15px; padding: 15px; display: none;">
+            <div id="statusLabel" style="font-weight: bold; margin-bottom: 5px;"></div>
+            <div id="suggestionBox" style="font-style: italic; color: #aaa; font-size: 0.9rem;"></div>
+        </div>
+
+        <button onclick="checkSentence()" 
+                style="margin-top: 15px; background: #00ff41; color: #000; border: none; padding: 10px 25px; font-weight: bold; cursor: pointer; text-transform: uppercase;">
+            Satz prüfen
+        </button>
+    </div>
+
+    <div style="margin-top: 30px; border-top: 1px solid #333; padding-top: 15px;">
+        <span style="color: #ffcc00; font-weight: bold;">DAS ABC-TRAINING:</span>
+        <p style="font-size: 0.85rem; color: #888;">
+            A = Aktiv (Wer tut was?) <br>
+            B = Beherzt (Direkt zum Punkt) <br>
+            C = Chirurgisch (Unnötiges rausschneiden)
+        </p>
+    </div>
+</section>
+
+<script>
+function checkSentence() {
+    const input = document.getElementById('homeworkInput').value;
+    const feedback = document.getElementById('feedbackArea');
+    const status = document.getElementById('statusLabel');
+    const suggestion = document.getElementById('suggestionBox');
+    
+    // Suche nach typischen Substantiv-Endungen
+    const monsters = ["ung", "heit", "keit", "durchführung", "erfolgt"];
+    let found = monsters.some(m => input.toLowerCase().includes(m));
+
+    feedback.style.display = "block";
+    
+    if (found && input.length > 5) {
+        status.innerHTML = "⚠️ MONSTER GEFUNDEN!";
+        status.style.color = "#ff5f56";
+        suggestion.innerHTML = "Tipp: Verwandle Wörter auf -ung/-heit/-keit in Verben. Statt 'Erstellung erfolgt durch mich' schreib einfach 'Ich erstelle'.";
+    } else if (input.length > 5) {
+        status.innerHTML = "✅ SAUBERER STIL!";
+        status.style.color = "#00ff41";
+        suggestion.innerHTML = "Gut gemacht. Dein Satz wirkt direkt und entscheidungsfreudig.";
+    } else {
+        status.innerHTML = "Bitte gib zuerst einen Satz ein.";
+        status.style.color = "#fff";
+    }
+}
+</script>

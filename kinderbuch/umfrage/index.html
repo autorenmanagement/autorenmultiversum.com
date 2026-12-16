@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Welt im Kopf - Deine Meinung zählt!</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 600px; background: white; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #34495e; padding-bottom: 10px; }
+        .motto { font-style: italic; text-align: center; color: #7f8c8d; margin-bottom: 30px; }
+        .question { margin-bottom: 25px; }
+        label { font-weight: bold; display: block; margin-bottom: 8px; color: #2c3e50; }
+        textarea, input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        textarea { height: 100px; resize: vertical; }
+        button { background-color: #27ae60; color: white; border: none; padding: 12px 20px; font-size: 16px; font-weight: bold; border-radius: 4px; width: 100%; cursor: pointer; transition: background 0.2s; }
+        button:hover { background-color: #219653; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚔️ Die Welt im Kopf ⚔️</h1>
+    <div class="motto">„Einer für alle, alle für einen! Schreib mir deine Meinung.“</div>
+    
+    <form action="/submit" method="POST">
+        <!-- Name des Kindes -->
+        <div class="question">
+            <label for="name">Wie heißt du? (Oder dein Musketier-Name):</label>
+            <input type="text" id="name" name="name" required placeholder="z.B. Marcel oder d'Artagnan">
+        </div>
+
+        <!-- Frage 1: Realitäts-Check -->
+        <div class="question">
+            <label for="frage1">1. Der Realitäts-Check: Konntest du Heinrich verstehen, als er den Controller weggelegt hat? Oder hättest du das Punkte-Upgrade gekauft?</label>
+            <textarea id="frage1" name="frage1" required></textarea>
+        </div>
+
+        <!-- Frage 2: Tante Erna -->
+        <div class="question">
+            <label for="frage2">2. Die Tante-Erna-Frage: Ist Erna im Herzen eine gute Frau, die nur gestresst war, oder bleibt sie für dich die gierige Tante?</label>
+            <textarea id="frage2" name="frage2" required></textarea>
+        </div>
+
+        <!-- Frage 3: Schutzschild -->
+        <div class="question">
+            <label for="frage3">3. Dein geheimer Schutzschild: Hast du auch ein geheimes Wort oder einen Schwur mit deinen Freunden?</label>
+            <textarea id="frage3" name="frage3" required></textarea>
+        </div>
+
+        <!-- Frage 4: Lob & Kritik -->
+        <div class="question">
+            <label for="frage4">4. Der Lektoren-Job: Was hättest du an der Geschichte verändert? War das Sterben der Eltern zu traurig?</label>
+            <textarea id="frage4" name="frage4" required></textarea>
+        </div>
+
+        <!-- Sterne-Bewertung -->
+        <div class="question">
+            <label for="bewertung">Deine Bewertung mit dem Musketier-Code:</label>
+            <select id="bewertung" name="bewertung" required>
+                <option value="5">⚔️⚔️⚔️⚔️⚔️ 5 Sterne - Unschlagbar! Mein Kopf gehört mir.</option>
+                <option value="4">⚔️⚔️⚔️⚔️ 4 Sterne - Richtig stark! Der Krimi war spannend.</option>
+                <option value="3">⚔️⚔️⚔️ 3 Sterne - Gutes Mittelfeld, das Wassertragen war cool.</option>
+                <option value="2">⚔️⚔️ 2 Sterne - Ganz nett, aber das Sofa war spannender.</option>
+                <option value="1">⚔️ 1 Stern - Langweiliger als ein leerer Akku.</option>
+            </select>
+        </div>
+
+        <button type="submit">Absenden und Absichern! ⚔️</button>
+    </form>
+</div>
+
+</body>
+</html>

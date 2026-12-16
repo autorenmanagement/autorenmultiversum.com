@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero-Piraten: Braumeister-Labor</title>
+    <style>
+    :root {
+        --bg-color: #0d0f12;
+        --panel-bg: #161a22;
+        --cyber-blue: #00f0ff;
+        --cyber-green: #39ff14;
+        --cyber-red: #ff073a;
+        --cyber-yellow: #ffd23f;
+        --text-color: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container {
+        max-width: 750px;
+        width: 100%;
+        background: var(--panel-bg);
+        border: 2px solid var(--cyber-blue);
+        border-radius: 8px;
+        padding: 30px;
+        box-sizing: border-box;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    h1 {
+        color: var(--cyber-blue);
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 20px;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        color: #a0aec0;
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Das Labor-Interface */
+    .labor-grid {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .labor-btn {
+        background: #1a202c;
+        border: 1px solid #4a5568;
+        color: var(--text-color);
+        padding: 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .labor-btn:hover:not(:disabled) {
+        border-color: var(--cyber-blue);
+        background: #222b3c;
+    }
+
+    /* Zustände während des Klickens */
+    .labor-btn.selected {
+        border-color: var(--cyber-yellow) !important;
+        background: rgba(255, 210, 63, 0.1);
+        box-shadow: 0 0 10px rgba(255, 210, 63, 0.2);
+    }
+
+    .labor-btn.matched {
+        border-color: var(--cyber-green) !important;
+        background: rgba(57, 255, 20, 0.05);
+        color: #a0aec0;
+        cursor: default;
+    }
+
+    /* Der Labor-Monitor unten */
+    .lab-monitor {
+        background: #090b0e;
+        border: 1px solid #2d3748;
+        padding: 20px;
+        border-radius: 6px;
+        margin-top: 20px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    .monitor-title {
+        font-family: monospace;
+        font-size: 12px;
+        color: var(--cyber-yellow);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .monitor-text {
+        font-size: 15px;
+        line-height: 1.5;
+        min-height: 50px;
+    }
+
+    .success-box {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(57, 255, 20, 0.1);
+        border: 1px solid var(--cyber-green);
+        border-radius: 6px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+    }
+    
+    .back-link {
+        color: var(--cyber-blue);
+        text-decoration: none;
+        font-family: monospace;
+        font-weight: bold;
+        margin-top: 25px;
+        display: inline-block;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+        .labor-grid { flex-direction: column; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kapitel 8: Das MINT-Labor des Albkönigs</h1>
+    <div class="subtitle">
+        Friedrichs alkoholfreier Zaubertrank steckt voller Naturkräfte! Klicke zuerst links auf einen <strong>Inhaltsstoff</strong> und danach rechts auf seine <strong>Wirkung</strong>, um die Analyse abzuschließen.
+    </div>
+
+    <div class="labor-grid">
+        <!-- Linke Spalte: Inhaltsstoffe -->
+        <div class="column" id="ingredients-col">
+            <button class="labor-btn" onclick="selectItem('ing', 1, this)">1. B-Vitamine (B2 & B6)</button>
+            <button class="labor-btn" onclick="selectItem('ing', 2, this)">2. Folsäure (Vitamin B9)</button>
+            <button class="labor-btn" onclick="selectItem('ing', 3, this)">3. Hopfen-Bitterstoffe</button>
+            <button class="labor-btn" onclick="selectItem('ing', 4, this)">4. Polyphenole (Flavonoide)</button>
+        </div>
+
+        <!-- Rechte Spalte: Wirkungen -->
+        <div class="column" id="effects-col">
+            <button class="labor-btn" onclick="selectItem('eff', 2, this)">A) Baumeister im Körper: Unterstützen die Zellteilung und Blutbildung.</button>
+            <button class="labor-btn" onclick="selectItem('eff', 4, this)">B) Leibwächter der Zellen: Fangen schädliche Stoffe ab und hemmen Entzündungen.</button>
+            <button class="labor-btn" onclick="selectItem('eff', 1, this)">C) Treibstoff fürs Gehirn: Stärken die Konzentration und schützen die Nerven.</button>
+            <button class="labor-btn" onclick="selectItem('eff', 3, this)">D) Beruhigungskissen: Lindern Stress und helfen dem Körper beim Entspannen.</button>
+        </div>
+    </div>
+
+    <!-- Labor-Monitor für Feedback -->
+    <div class="lab-monitor">
+        <div class="monitor-title">[ Labor-Analyse-Sonde ]</div>
+        <div class="monitor-text" id="monitor-output">Wähle eine biologische Komponente aus, um die Analyse zu starten...</div>
+    </div>
+
+    <!-- Große Erfolgsbox am Ende -->
+    <div class="success-box" id="success-panel">
+        <h3 style="color: var(--cyber-green); margin-top:0; text-transform:uppercase;">Analyse zu 100% abgeschlossen!</h3>
+        <p style="margin-bottom:0;">
+            Hervorragend, Nachwuchs-Biologe! Du hast alle Superkräfte des isotonischen Zaubertranks korrekt entschlüsselt. Friedrich und der kleine Albkönig stoßen auf dein gesundes und glasklares Gehirn an! 🧪✨
+        </p>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="kinderbuch_becker_start.html" class="back-link">⇚ ZURÜCK ZUR ZENTRALE</a>
+    </div>
+</div>
+
+<script>
+let selectedIng = null;
+let selectedIngBtn = null;
+let selectedEff = null;
+let selectedEffBtn = null;
+let matchesCount = 0;
+
+function selectItem(type, id, button) {
+    // Wenn das Element bereits richtig zugeordnet wurde, ignoriere den Klick
+    if (button.classList.contains('matched')) return;
+
+    if (type === 'ing') {
+        // Vorherige Auswahl in derselben Spalte zurücksetzen
+        if (selectedIngBtn) selectedIngBtn.classList.remove('selected');
+        selectedIng = id;
+        selectedIngBtn = button;
+        button.classList.add('selected');
+        document.getElementById("monitor-output").innerText = "Inhaltsstoff ausgewählt. Finde nun die passende biologische Wirkung auf der rechten Seite!";
+    } else {
+        // Vorherige Auswahl in derselben Spalte zurücksetzen
+        if (selectedEffBtn) selectedEffBtn.classList.remove('selected');
+        selectedEff = id;
+        selectedEffBtn = button;
+        button.classList.add('selected');
+        document.getElementById("monitor-output").innerText = "Wirkung ausgewählt. Welcher Inhaltsstoff auf der linken Seite bewirkt das?";
+    }
+
+    // Wenn aus beiden Spalten etwas ausgewählt wurde, prüfe das Match
+    if (selectedIng !== null && selectedEff !== null) {
+        checkMatch();
+    }
+}
+
+function checkMatch() {
+    const output = document.getElementById("monitor-output");
+
+    if (selectedIng === selectedEff) {
+        // Richtiges Match
+        selectedIngBtn.classList.remove('selected');
+        selectedEffBtn.classList.remove('selected');
+        selectedIngBtn.classList.add('matched');
+        selectedEffBtn.classList.add('matched');
+        selectedIngBtn.disabled = true;
+        selectedEffBtn.disabled = true;
+        
+        output.style.color = "var(--cyber-green)";
+        output.innerText = "VERBINDUNG ERFOLGREICH! Der biologische Wirkungskreis wurde verifiziert.";
+        
+        matchesCount++;
+        
+        // Zurücksetzen für die nächste Runde
+        selectedIng = null;
+        selectedIngBtn = null;
+        selectedEff = null;
+        selectedEffBtn = null;
+
+        // Prüfen ob alles gelöst wurde
+        if (matchesCount === 4) {
+            document.getElementById("success-panel").style.display = "block";
+            output.innerText = "MATRIX-ANALYSE BEENDET. Alle Daten im Lösungs-Lexikon gesichert.";
+        }
+    } else {
+        // Falsches Match
+        output.style.color = "var(--cyber-red)";
+        output.innerText = "WARNUNG: Physiko-chemische Fehlfunktion. Diese Kombination ergibt biologisch keinen Sinn. Versuche es noch einmal!";
+        
+        // Nur die Auswahl-Klassen entfernen, Werte bleiben für Korrektur bestehen
+        selectedIngBtn.classList.remove('selected');
+        selectedEffBtn.classList.remove('selected');
+        
+        selectedIng = null;
+        selectedIngBtn = null;
+        selectedEff = null;
+        selectedEffBtn = null;
+    }
+    
+    // Nach kurzer Zeit Textfarbe auf Monitor wieder normalisieren
+    setTimeout(() => {
+        output.style.color = "var(--text-color)";
+    }, 2500);
+}
+</script>
+
+</body>
+</html>

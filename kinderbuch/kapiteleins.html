@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Das Rätsel der Sphinx</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            text-align: center; 
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            transition: background 0.5s; 
+        }
+        
+        /* Der geheime Schalter: Jetzt als breiter, unsichtbarer Balken ganz oben */
+        #geheim-schalter { 
+            width: 100%;
+            height: 50px;
+            margin: 0;
+            opacity: 0.001; /* Fast unsichtbar */
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* TIPP FÜR DICH: Wenn du mit der Maus ganz oben bist, schimmert es ganz leicht */
+        #geheim-schalter:hover {
+            opacity: 0.05;
+            background: #000;
+        }
+
+        .raetsel-box { 
+            margin-top: 80px; 
+            padding: 20px;
+        }
+        
+        .hacker-mode { 
+            display: none; 
+            color: #00ff00; 
+            background: #000000; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            padding-top: 100px;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Die Magie: Wenn geklickt, schaltet die Matrix ein */
+        #geheim-schalter:checked ~ .raetsel-box { display: none; }
+        #geheim-schalter:checked ~ .hacker-mode { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Das ist Justus' unsichtbare Falle -->
+    <input type="checkbox" id="geheim-schalter">
+    
+    <div class="raetsel-box">
+        <h1>Ich bin der Anfang von allem, das Ende der Zeit. Wer bin ich?</h1>
+        <p>(Suche den unsichtbaren Pfad des Schöpfers ganz oben am Rand...)</p>
+    </div>
+
+    <div class="hacker-mode">
+        <h1>[ SYSTEM GEHACKT ]</h1>
+        <h2>WILLKOMMEN IN MATRIX 0</h2>
+        <p>Ergebnis der Primzahlen-Schleife: 328</p>
+        <p>Koordinaten für den Schulhof werden geladen...</p>
+    </div>
+
+</body>
+</html>

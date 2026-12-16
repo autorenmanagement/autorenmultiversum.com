@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Die Schatzkammer der Magie ◈</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .kiste-container {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .kiste-container:hover {
+            transform: scale(1.1);
+        }
+
+        #schatz-emoji {
+            font-size: 120px;
+            filter: drop-shadow(0 0 20px #d4af37);
+        }
+
+        .anleitung {
+            margin-top: 20px;
+            color: #887766;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* --- CSS FÜR DIE TRICKS --- */
+        .ghost-trail {
+            position: fixed;
+            width: 10px; height: 10px;
+            background: rgba(212, 175, 55, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s linear, opacity 0.5s ease-out;
+        }
+
+        #taschenlampe {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9998; opacity: 0; transition: opacity 2s;
+            background: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), rgba(0,0,0,0) 0%, rgba(0,0,0,0.95) 100%);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="taschenlampe"></div>
+
+    <div class="kiste-container" onclick="oeffneSchatzkammer()">
+        <div id="schatz-emoji">📦</div>
+        <h1>DIE SCHATZKAMMER</h1>
+        <p id="status">Klicke, um die Zauberstäbe zu entfesseln...</p>
+    </div>
+
+    <div class="anleitung">
+        Tippe nach dem Öffnen <b>"GEIST"</b> auf der Tastatur oder bewege die Maus schnell!
+    </div>
+
+    <script>
+        let kisteOffen = false;
+
+        function oeffneSchatzkammer() {
+            if (kisteOffen) return;
+            kisteOffen = true;
+
+            // Kiste verändern
+            document.getElementById('schatz-emoji').innerText = "✨";
+            document.getElementById('status').innerText = "DIE MAGIE IST AKTIV!";
+            document.body.style.animation = "glitch 0.2s 3";
+
+            // 1. Trick: Taschenlampe aktivieren
+            document.getElementById('taschenlampe').style.opacity = "1";
+
+            // 2. Trick: Geister-Nebel (Mausspur)
+            document.addEventListener('mousemove', (e) => {
+                const trail = document.createElement('div');
+                trail.className = 'ghost-trail';
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px';
+                document.body.appendChild(trail);
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                    trail.style.transform = 'scale(3)';
+                }, 50);
+                setTimeout(() => trail.remove(), 600);
+                
+                // Licht folgen lassen
+                document.getElementById('taschenlampe').style.setProperty('--x', e.clientX + 'px');
+                document.getElementById('taschenlampe').style.setProperty('--y', e.clientY + 'px');
+            });
+
+            // 3. Trick: Jumpscare Sound & Visual (Einfacher Piep als Beispiel)
+            spieleTon();
+        }
+
+        function spieleTon() {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = context.createOscillator();
+            const gain = context.createGain();
+            osc.frequency.setValueAtTime(100, context.currentTime);
+            osc.exponentialRampToValueAtTime(0.01, context.currentTime + 1);
+            gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 1);
+            osc.connect(gain); gain.connect(context.destination);
+            osc.start(); osc.stop(context.currentTime + 1);
+        }
+
+        // 4. Trick: Das Easter Egg "GEIST"
+        let eingabe = "";
+        document.addEventListener('keydown', (e) => {
+            eingabe += e.key.toLowerCase();
+            if (eingabe.includes("geist")) {
+                alert("Ein Geist wurde beschworen! 👻");
+                eingabe = "";
+            }
+        });
+    </script>
+</body>
+</html>

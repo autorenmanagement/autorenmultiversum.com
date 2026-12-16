@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero-Piraten: Schienen-Navigation</title>
+    <style>
+    :root {
+        --bg-color: #0d0f12;
+        --panel-bg: #161a22;
+        --cyber-blue: #00f0ff;
+        --cyber-green: #39ff14;
+        --cyber-red: #ff073a;
+        --cyber-yellow: #ffd23f;
+        --text-color: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container {
+        max-width: 700px;
+        width: 100%;
+        background: var(--panel-bg);
+        border: 2px solid var(--cyber-blue);
+        border-radius: 8px;
+        padding: 30px;
+        box-sizing: border-box;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    h1 {
+        color: var(--cyber-blue);
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 20px;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        color: #a0aec0;
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Das Stellwerk-Interface */
+    .stellwerk-panel {
+        background: #090b0e;
+        border: 1px solid #2d3748;
+        padding: 25px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+    }
+
+    .matrix-title {
+        font-family: monospace;
+        font-size: 12px;
+        color: var(--cyber-yellow);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        text-align: center;
+    }
+
+    .weichen-strasse {
+        display: flex;
+        justify-content: space-around;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .weiche-box {
+        background: #111622;
+        border: 1px solid #4a5568;
+        padding: 15px;
+        border-radius: 6px;
+        text-align: center;
+        width: 28%;
+    }
+
+    .weiche-name {
+        font-size: 12px;
+        color: #a0aec0;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    .status-indicator {
+        font-family: monospace;
+        font-size: 14px;
+        color: var(--cyber-blue);
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .control-btn {
+        background: transparent;
+        border: 1px solid var(--cyber-blue);
+        color: var(--cyber-blue);
+        padding: 8px 15px;
+        font-size: 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-weight: bold;
+        width: 100%;
+        transition: all 0.2s;
+    }
+
+    .control-btn:hover {
+        background: var(--cyber-blue);
+        color: #0d0f12;
+        box-shadow: 0 0 8px var(--cyber-blue);
+    }
+
+    /* Unterer Navigations-Monitor */
+    .nav-monitor {
+        background: #040507;
+        border: 1px solid #1a202c;
+        padding: 15px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 14px;
+        min-height: 45px;
+        line-height: 1.4;
+    }
+
+    .check-zone {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .success-panel {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(57, 255, 20, 0.1);
+        border: 1px solid var(--cyber-green);
+        border-radius: 6px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+    }
+
+    .back-link {
+        color: var(--cyber-blue);
+        text-decoration: none;
+        font-family: monospace;
+        font-weight: bold;
+        margin-top: 25px;
+        display: inline-block;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 550px) {
+        .weichen-strasse { flex-direction: column; align-items: center; }
+        .weiche-box { width: 80%; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kapitel 6: Das Karlsruher Weichen-Stellwerk</h1>
+    <div class="subtitle">
+        Die Zweiwege-Hafenbahn rast auf die Weststadt zu! Schalte die Weichen per Klick so um, dass die Schienen den Weg zum geheimen Versteck am Wasserturm freigeben.
+    </div>
+
+    <div class="stellwerk-panel">
+        <div class="matrix-title">[ Matrix-Routen-Koppler // Sektor: Weststadt ]</div>
+        
+        <div class="weichen-strasse">
+            <!-- WEICHE 1 -->
+            <div class="weiche-box">
+                <div class="weiche-name">Weiche 1<br>(Hafenausfahrt)</div>
+                <div class="status-indicator" id="w1-status">ABKREUZEN</div>
+                <button class="control-btn" onclick="toggleWeiche(1)">Umschalten</button>
+            </div>
+
+            <!-- WEICHE 2 -->
+            <div class="weiche-box">
+                <div class="weiche-name">Weiche 2<br>(Bannwaldallee)</div>
+                <div class="status-indicator" id="w2-status">GERADEAUS</div>
+                <button class="control-btn" onclick="toggleWeiche(2)">Umschalten</button>
+            </div>
+
+            <!-- WEICHE 3 -->
+            <div class="weiche-box">
+                <div class="weiche-name">Weiche 3<br>(Wasserturm-Gleis)</div>
+                <div class="status-indicator" id="w3-status">GERADEAUS</div>
+                <button class="control-btn" onclick="toggleWeiche(3)">Umschalten</button>
+            </div>
+        </div>
+
+        <!-- Navigations-Monitor für Feedback -->
+        <div class="nav-monitor" id="monitor-text">
+            [System]: Stellwerk online. Schienen-Truck nähert sich Sektor I...
+        </div>
+    </div>
+
+    <div class="check-zone">
+        <button class="control-btn" style="font-size: 15px; padding: 12px 30px; width: auto;" onclick="checkRoute()">Route verifizieren</button>
+    </div>
+
+    <!-- Große Erfolgsbox -->
+    <div class="success-panel" id="success-box">
+        <h3 style="color: var(--cyber-green); margin-top:0; text-transform:uppercase;">Route blockierungsfrei!</h3>
+        <p style="margin-bottom:0;">
+            Hervorragend Navigiert, Weichensteller! Der modifizierte Schienen-Truck gleitet haarscharf an den Depots vorbei, wechselt autonom auf das Industrie-Gleis und schlüpft sicher durch die Holztore der alten Werkstatt. Der Wasserturm ist erreicht, die Fracht ist sicher! 🚊⚙️
+        </p>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="kinderbuch_becker_start.html" class="back-link">⇚ ZURÜCK ZUR ZENTRALE</a>
+    </div>
+</div>
+
+<script>
+// Startzustände der Weichen (0 = Zustand A, 1 = Zustand B)
+let weichen = {
+    1: 1, // 1 = Abkreuzen (Falsch), 0 = Geradeaus (Richtig)
+    2: 0, // 0 = Geradeaus (Falsch), 1 = Abbiegen (Richtig)
+    3: 0  // 0 = Geradeaus (Richtig), 1 = Abbiegen (Falsch)
+};
+
+function toggleWeiche(id) {
+    const statusText = document.getElementById(`w${id}-status`);
+    const monitor = document.getElementById("monitor-text");
+    monitor.style.color = "var(--text-color)";
+
+    if (id === 1) {
+        if (weichen[1] === 1) {
+            weichen[1] = 0;
+            statusText.innerText = "GERADEAUS";
+            monitor.innerText = "[Navi]: Hauptgleis Weststadt freigeschaltet.";
+        } else {
+            weichen[1] = 1;
+            statusText.innerText = "ABKREUZEN";
+            monitor.innerText = "[Navi]: Weiche 1 führt zurück ins blockierte Hafendepot.";
+        }
+    } else if (id === 2) {
+        if (weichen[2] === 0) {
+            weichen[2] = 1;
+            statusText.innerText = "ABBIEGEN";
+            monitor.innerText = "[Navi]: Route in die Bannwaldallee gekoppelt.";
+        } else {
+            weichen[2] = 0;
+            statusText.innerText = "GERADEAUS";
+            monitor.innerText = "[Navi]: Weiche 2 führt geradeaus direkt in den Straßenbahn-Gegenverkehr.";
+        }
+    } else if (id === 3) {
+        if (weichen[3] === 0) {
+            weichen[3] = 1;
+            statusText.innerText = "ABBIEGEN";
+            monitor.innerText = "[Navi]: Weiche 3 lenkt den Truck auf das Abstellgleis der Schrotthändler.";
+        } else {
+            weichen[3] = 0;
+            statusText.innerText = "GERADEAUS";
+            monitor.innerText = "[Navi]: Industrie-Gleis zum Wasserturm geöffnet.";
+        }
+    }
+}
+
+function checkRoute() {
+    const monitor = document.getElementById("monitor-text");
+    const successBox = document.getElementById("success-box");
+
+    // Richtige Kombination: Weiche 1 = GERADEAUS (0), Weiche 2 = ABBIEGEN (1), Weiche 3 = GERADEAUS (0)
+    if (weichen[1] === 0 && weichen[2] === 1 && weichen[3] === 0) {
+        monitor.style.color = "var(--cyber-green)";
+        monitor.innerText = "[SIGNAL GRÜN]: Freie Fahrt auf allen Sektoren. Zielkoordinaten erreicht.";
+        successBox.style.display = "block";
+        // Sperre Steuerung nach Erfolg
+        document.querySelectorAll('.control-btn').forEach(btn => btn.disabled = true);
+    } else {
+        monitor.style.color = "var(--cyber-red)";
+        successBox.style.display = "none";
+        
+        // Pädagogisch wertvolles, konstruktives Feedback je nach Fehler
+        if (weichen[1] === 1) {
+            monitor.innerText = "[KAPITÄN BEN]: Matrosen, wir stecken fest! Weiche 1 leitet uns fälschlicherweise direkt zurück ins Hafendepot. Schaltet Weiche 1 auf GERADEAUS!";
+        } else if (weichen[2] === 0) {
+            monitor.innerText = "[KAPITÄN BEN]: Achtung, Bremsen! Weiche 2 schickt uns geradeaus in den Gegenverkehr der Straßenbahnen. Schaltet Weiche 2 auf ABBIEGEN!";
+        } else if (weichen[3] === 1) {
+            monitor.innerText = "[KAPITÄN BEN]: Halt! Weiche 3 lenkt uns auf das rostige Abstellgleis ab. Wir müssen dort GERADEAUS fahren, um zum Wasserturm zu kommen!";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

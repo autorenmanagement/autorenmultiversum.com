@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kapitel 6 - Weichen-Stellwerk</title>
+    <style>
+        body { 
+            font-family: 'Courier New', monospace; 
+            background-color: #050f14; 
+            color: #00f3ff; 
+            margin: 0; 
+            padding: 0; 
+            display: flex; 
+            height: 100vh;
+        }
+
+        /* SENKRECHTES LINKS-MENÜ */
+        .sidebar-menu {
+            width: 250px; 
+            background-color: #020d12;
+            border-right: 2px solid #00f3ff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column; 
+        }
+        .sidebar-menu h3 { font-size: 16px; color: #f1c40f; text-transform: uppercase; border-bottom: 1px solid #2c3e50; padding-bottom: 10px; margin-top: 20px; }
+        .menu-link { color: #00f3ff; text-decoration: none; padding: 12px 10px; margin: 5px 0; border-radius: 4px; background: #03141c; border: 1px solid #102d3d; font-size: 14px; }
+        .menu-link:hover, .menu-link.active { background: #00f3ff; color: #000; font-weight: bold; box-shadow: 0 0 10px rgba(0,243,255,0.5); }
+
+        /* RECHTER INHALTSBEREICH */
+        .main-content {
+            flex-grow: 1; 
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+        .panel { width: 100%; max-width: 650px; background: #1c242b; border: 1px solid #34495e; padding: 25px; border-radius: 8px; text-align: center; }
+        .grid { display: flex; justify-content: space-around; margin: 20px 0; }
+        .switch-box { background: #11171d; border: 1px solid #2c3e50; padding: 15px; width: 28%; border-radius: 6px; }
+        .status { color: #f1c40f; font-weight: bold; margin: 10px 0; min-height: 20px; }
+        .btn-toggle { background: #2980b9; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold; }
+        .console-text { background: #000; border-left: 4px solid #00f3ff; padding: 10px; font-family: monospace; text-align: left; margin: 20px 0; color: #00f3ff; }
+        .btn-submit { background: transparent; border: 2px solid #00f3ff; color: #00f3ff; padding: 12px 30px; font-size: 16px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+        .btn-submit:hover { background: #00f3ff; color: #000; }
+    </style>
+</head>
+<body>
+
+    <!-- LINKS-MENÜ: Kapitel 6 aktiv -->
+    <div class="sidebar-menu">
+        <a href="index.html" class="menu-link">🏠 HAUPT-ZENTRALE</a>
+        <h3>👻 Geister-Fälle</h3>
+        <a href="geister1.html" class="menu-link">Akte: Geister auf Bewährung</a>
+        <h3>⚓ Piraten-Abenteuer</h3>
+        <a href="kapitel5.html" class="menu-link">Kapitel 5: Schleusentor</a>
+        <a href="kapitel6.html" class="menu-link active">Kapitel 6: Weichen-Stellwerk</a>
+        <a href="kapitel8.html" class="menu-link">Kapitel 8: MINT-Labor</a>
+        <h3>🕵️ Trio-Detektive</h3>
+        <a href="trio1.html" class="menu-link">Akte: Code knacken</a>
+    </div>
+
+    <!-- RECHTS: Das interaktive Stellwerk -->
+    <div class="main-content">
+        <div class="panel">
+            <h2>KAPITEL 6: DAS KARLSRUHER WEICHEN-STELLWERK</h2>
+            <p>Die Zweiwege-Hafenbahn rast auf die Weststadt zu! Schalte die Weichen per Klick so um, dass die Schienen den Weg zum Versteck freigeben.</p>
+            
+            <div class="grid">
+                <div class="switch-box">
+                    <h4>WEICHE 1<br>(HAFENAUSFAHRT)</h4>
+                    <div id="w1_status" class="status">ABKREUZEN</div>
+                    <button class="btn-toggle" onclick="toggleWeiche(1)">UMSCHALTEN</button>
+                </div>
+                <div class="switch-box">
+                    <h4>WEICHE 2<br>(BANNWALDALLEE)</h4>
+                    <div id="w2_status" class="status">GERADEAUS</div>
+                    <button class="btn-toggle" onclick="toggleWeiche(2)">UMSCHALTEN</button>
+                </div>
+                <div class="switch-box">
+                    <h4>WEICHE 3<br>(WASSERTURM-GLEIS)</h4>
+                    <div id="w3_status" class="status">GERADEAUS</div>
+                    <button class="btn-toggle" onclick="toggleWeiche(3)">UMSCHALTEN</button>
+                </div>
+            </div>
+
+            <div class="console-text">[System]: Stellwerk online. Schienen-Truck nähert sich Sektor I...</div>
+            <button class="btn-submit" onclick="checkRoute()">ROUTE VERIFIZIEREN</button>
+        </div>
+    </div>
+
+<script>
+    let weichen = { 1: "ABKREUZEN", 2: "GERADEAUS", 3: "GERADEAUS" };
+
+    function toggleWeiche(id) {
+        if(id === 1) {
+            weichen[id] = (weichen[id] === "ABKREUZEN") ? "UMSCHALTEN" : "ABKREUZEN";
+        } else {
+            weichen[id] = (weichen[id] === "GERADEAUS") ? "UMSCHALTEN" : "GERADEAUS";
+        }
+        document.getElementById(`w${id}_status`).innerText = weichen[id];
+    }
+
+    function checkRoute() {
+        // Die Kinder müssen Weiche 1 umschalten und Weiche 3 umschalten, Weiche 2 bleibt geradeaus
+        if(weichen[1] === "UMSCHALTEN" && weichen[2] === "GERADEAUS" && weichen[3] === "UMSCHALTEN") {
+            window.location.href = "kapitel8.html"; 
+        } else {
+            alert("Fehlerhafte Route! Die Hafenbahn ist blockiert. Versuche es noch einmal!");
+        }
+    }
+</script>
+</body>
+</html>

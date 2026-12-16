@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geheimes Cyber-Archiv | VOG ±³ HUB</title>
+    <style>
+    :root {
+        --neon-farbe: #00f2fe;
+        --hintergrund: #06070a;
+        --karten-bg: #11131e;
+        --erfolg-gruen: #388000;
+        --gauner-rot: #f25c54;
+    }
+
+    body {
+        background-color: var(--hintergrund);
+        color: white;
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 20px;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+        text-transform: uppercase;
+        color: var(--neon-farbe);
+        text-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    }
+
+    .untertitel {
+        color: #6b7280;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+
+    /* Das Flexbox-Raster für unsere Geheimnisse */
+    .geheim-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        max-width: 1000px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .geheim-box {
+        position: relative;
+        width: 400px;
+        height: 300px;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        cursor: pointer;
+    }
+
+    .geheim-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.6s ease;
+    }
+
+    /* EFFEKT 1: DAS CYBER-NACHTSICHT-GLÜHEN */
+    .cyber-matrix {
+        filter: brightness(10%) contrast(150%) saturate(0%);
+    }
+
+    .geheim-box::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: var(--neon-farbe);
+        mix-blend-mode: color;
+        opacity: 0;
+        transition: opacity 0.6s;
+        pointer-events: none;
+    }
+
+    .geheim-box:hover .cyber-matrix {
+        filter: brightness(100%) contrast(110%) saturate(120%);
+    }
+
+    .geheim-box:hover::after {
+        opacity: 1;
+    }
+
+    /* EFFEKT 2: DIE DIGITALE UNSCHÄRFE-ENTSCHLÜSSELUNG */
+    .entschluesseln {
+        filter: blur(25px) brightness(60%);
+    }
+
+    .geheim-box:hover .entschluesseln {
+        filter: blur(0px) brightness(100%);
+    }
+
+    /* Texthinweis, der über dem Bild schwebt */
+    .geheim-hinweis {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--neon-farbe);
+        border: 1px solid rgba(0, 242, 254, 0.3);
+        transition: opacity(0.4s);
+        pointer-events: none;
+    }
+
+    .geheim-box:hover .geheim-hinweis {
+        opacity: 0;
+    }
+
+    /* --- STYLING FÜR DEN VOLLBILD-MODUS (POPOVER) --- */
+    div[popover] {
+        border: 2px solid var(--neon-farbe);
+        background: rgba(17, 19, 30, 0.95);
+        backdrop-filter: blur(10px);
+        color: white;
+        max-width: 500px;
+        width: 90%;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 0 50px rgba(0, 242, 254, 0.4);
+        box-sizing: border-box;
+    }
+
+    div[popover]::backdrop {
+        background: rgba(5, 6, 10, 0.85);
+        backdrop-filter: blur(8px);
+    }
+
+    /* Eingabefelder im Popover */
+    .cyber-input {
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--neon-farbe);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-family: monospace;
+        font-size: 1.1rem;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 15px;
+        outline: none;
+        text-align: center;
+        letter-spacing: 2px;
+    }
+
+    .cyber-button {
+        background: var(--neon-farbe);
+        color: #06070a;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 15px;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .cyber-button:hover {
+        box-shadow: 0 0 15px var(--neon-farbe);
+    }
+
+    .loesung-text {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(56, 128, 0, 0.2);
+        border-left: 4px solid var(--erfolg-gruen);
+        border-radius: 4px;
+    }
+
+    .close-popover {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        color: #6b7280;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+    .close-popover:hover { color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>Geheimes Daten-Archiv</h1>
+    <p class="untertitel">Bewege deine Maus über die Akten zum Entschlüsseln, und klicke sie an, um das Rätsel zu öffnen!</p>
+
+    <div class="geheim-container">
+        
+        <!-- BOX 1: Nachtsicht-Effekt (Geister auf Bewährung) -->
+        <div class="geheim-box" popovertarget="akte-geister">
+            <img src="https://picsum.photos" alt="Geister Akte" class="cyber-matrix">
+            <div class="geheim-hinweis">Akte Scannen</div>
+        </div>
+
+        <!-- BOX 2: Unschärfe-Entschlüsselung (Piraten-Rätsel) -->
+        <div class="geheim-box" popovertarget="akte-piraten">
+            <img src="https://picsum.photos" alt="Piraten Akte" class="entschluesseln">
+            <div class="geheim-hinweis">Entschlüsseln</div>
+        </div>
+
+    </div>
+
+    <!-- --- DIE ECHTEN VOLLBILD-CONTAINER (Unsichtbar im Hintergrund) --- -->
+
+    <!-- RÄTSEL 1: GEISTER -->
+    <div id="akte-geister" popover>
+        <button class="close-popover" popovertarget="akte-geister" popovertargetaction="hide">✖</button>
+        <h3>Akte: Geister-Falle</h3>
+        <p>Ein eisiger Wind weht durch die Matrix. Die Geister haben eine Nachricht hinterlassen, aber sie ist durch ein Passwort geschützt!</p>
+        <p><strong>Hinweis:</strong> Wie heißt das magische Waldgebiet aus der Autoren-Bio?</p>
+        
+        <input type="text" id="code-geister" class="cyber-input" placeholder="LÖSUNGSWORT...">
+        <button class="cyber-button" onclick="pruefeRaetsel('geister', 'Hambacher Forst')">Code Prüfen</button>
+        
+        <div id="loesung-geister" class="loesung-text">
+            <strong>Korrrekt! Fall gelöst! ✔</strong><br>
+            Die Geister flüstern dir zu: Der nächste Hinweis liegt tief vergraben unter den Wurzeln der alten Eiche.
+        </div>
+    </div>
+
+    <!-- RÄTSEL 2: PIRATEN -->
+    <div id="akte-piraten" popover>
+        <button class="close-popover" popovertarget="akte-piraten" popovertargetaction="hide">✖</button>
+        <h3>Akte: Piraten-Logik</h3>
+        <p>Käpt'n Logik hat seine Beutetruhe mit einem Zahlenschloss gesichert. Löse die Mathe-Gleichung der Piraten!</p>
+        <p><strong>Hinweis:</strong> Wenn 3 Piraten 9 Schatztruhen finden, wie viele Truhen bekommt jeder, wenn gerecht geteilt wird?</p>
+        
+        <input type="text" id="code-piraten" class="cyber-input" placeholder="ZAHLENCODE...">
+        <button class="cyber-button" onclick="pruefeRaetsel('piraten', '3')">Schloss Knacken</button>
+        
+        <div id="loesung-piraten" class="loesung-text">
+            <strong>Klick... Klack! Offen! 🏴‍☠️</strong><br>
+            Das Schloss springt auf! In der Truhe findest du die Koordinaten der geheimen Schatzinsel.
+        </div>
+    </div>
+
+    <script>
+    function pruefeRaetsel(typ, loesung) {
+        const eingabe = document.getElementById('code-' + typ).value.trim();
+        const loesungsBox = document.getElementById('loesung-' + typ);
+        const inputFeld = document.getElementById('code-' + typ);
+
+        // Groß-/Kleinschreibung ignorieren
+        if (eingabe.toLowerCase() === loesung.toLowerCase()) {
+            loesungsBox.style.display = "block";
+            inputFeld.style.borderColor = "var(--erfolg-gruen)";
+        } else {
+            inputFeld.style.borderColor = "var(--gauner-rot)";
+            alert("Zugriff verweigert! Der Code ist falsch. Such weiter nach Hinweisen!");
+            loesungsBox.style.display = "none";
+        }
+    }
+    </script>
+
+</body>
+</html>

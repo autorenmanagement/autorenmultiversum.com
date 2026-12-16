@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Zonarr_System_Lock.exe</title>
+    <style>
+        body { background-color: black; color: #00FF00; font-family: 'Courier New', monospace; text-align: center; padding-top: 15%; }
+        h1 { font-size: 3em; text-shadow: 0 0 10px #00FF00; }
+        input { background: black; color: #00FF00; border: 1px solid #00FF00; padding: 10px; font-size: 1.2em; font-family: 'Courier New', monospace; text-align: center; }
+        button { background: #00FF00; color: black; border: none; padding: 10px 20px; font-size: 1.2em; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>⚠️ CRITICAL_SYSTEM_LOCK ⚠️</h1>
+    <p>Das VOG ±³ HUB Autoren-Multiversum hat deinen Browser eingefroren.</p>
+    <p><strong>RÄTSEL:</strong> Welches System liegt unendlich zwischen der absoluten Leere der 0 und der absoluten Fülle der 1?</p>
+    <br>
+    <input type="text" id="antwort" placeholder="DEINE ANTWORT HIER...">
+    <button onclick="checkCode()">ENTSPERREN</button>
+
+    <script>
+        function checkCode() {
+            var eingabe = document.getElementById("antwort").value.toLowerCase().trim();
+            if (eingabe === "zonarr") {
+                alert("CODE AKZEPTIERT! Du bist ein Pilot des Lebens. Das System ist entsperrt.");
+                window.location.href = "https://google.de"; // Leitet sie danach weiter
+            } else {
+                alert("ZUGRIFF VERWEIGERT! Falscher Code. Du steckst in der Kreidezeit fest!");
+            }
+        }
+    </script>
+</body>
+</html>

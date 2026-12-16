@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero-Piraten: Reaktor-Zentrale</title>
+    <style>
+        /* CSS: Das Cyber-Design des Rochen-Schiffes */
+        :root {
+            --bg-color: #0d0f12;
+            --panel-bg: #161a22;
+            --cyber-blue: #00f0ff;
+            --cyber-green: #39ff14;
+            --cyber-red: #ff073a;
+            --text-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 2px solid var(--cyber-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--cyber-blue);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        p.intro {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Passwort-Sperre */
+        #password-zone {
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed var(--cyber-blue);
+            border-radius: 6px;
+        }
+
+        input[type="text"] {
+            background: #1a202c;
+            border: 1px solid var(--cyber-blue);
+            color: var(--text-color);
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            outline: none;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1px;
+            width: 60%;
+            margin-bottom: 15px;
+        }
+
+        button.cyber-btn {
+            background: transparent;
+            border: 1px solid var(--cyber-blue);
+            color: var(--cyber-blue);
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        button.cyber-btn:hover {
+            background: var(--cyber-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--cyber-blue);
+        }
+
+        /* Das Logbuch-Akkordeon (Zuerst unsichtbar) */
+        #main-content {
+            display: none;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border: 1px solid #2d3748;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #1e2430;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            color: var(--cyber-blue);
+            background: #242c3b;
+        }
+
+        .accordion-content {
+            background: #111622;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 15px;
+        }
+
+        .accordion-content.open {
+            padding: 20px 15px;
+        }
+
+        /* Rätsel-Interaktion */
+        .quiz-zone {
+            margin-top: 15px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background: #1a202c;
+            border: 1px solid #4a5568;
+            color: var(--text-color);
+            padding: 12px;
+            text-align: left;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover {
+            border-color: var(--cyber-blue);
+            background: #222b3c;
+        }
+
+        .option-btn.correct {
+            background: rgba(57, 255, 20, 0.1) !important;
+            border-color: var(--cyber-green) !important;
+            color: var(--cyber-green);
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 7, 58, 0.1) !important;
+            border-color: var(--cyber-red) !important;
+            color: var(--cyber-red);
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Aero-Piraten: Reaktor-Zentrale</h1>
+    <p class="intro">Willkommen an Bord der Wilden Alb. Schalte die Systeme mit deinem Geheimcode frei!</p>
+
+    <!-- HTML: Die Passwort-Sperre -->
+    <div id="password-zone">
+        <input type="text" id="secret-code" placeholder="GEHEIMCODE EINGEBEN" autocomplete="off"><br>
+        <button class="cyber-btn" onclick="checkPassword()">System aktivieren</button>
+        <div id="password-feedback" style="margin-top:15px; color:var(--cyber-red); font-weight:bold;"></div>
+    </div>
+
+    <!-- HTML: Das interaktive Logbuch-Akkordeon -->
+    <div id="main-content">
+        
+        <!-- AKKORDEON ELEMENT 1 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                KAPITEL 4: DAS GEHEIMNIS DER BIO-KOMBÜSE
+                <span>+</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Die Bonus-Mission:</strong> Smutje Kai muss die Bananen im Proviantlager kühlen, damit sie nicht überreifen. Welcher biologische Prozess wird durch die Kälte im Gewebe der Frucht verlangsamt?</p>
+                
+                <div class="quiz-zone">
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Käpt\'n Ben funkt: Systemfehler! Die Photosynthese braucht Sonnenlicht, im dunklen Proviantlager läuft sie nicht!')">A) Die Photosynthese</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'Smutje Kai jubelt: Absolut richtig! Die Zellatmung (der Stoffwechsel) wird durch Kälte verlangsamt. Die Bananen bleiben tagelang frisch und voller Energie!')">B) Die zelluläre Atmung (Stoffwechsel)</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Käpt\'n Ben funkt: Negativ, Matrose! Das Gewebe implodiert nicht durch Kälte, es wird lediglich in den Sparmodus versetzt!')">C) Die strukturelle Implosion</button>
+                    </div>
+                    <div class="feedback-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AKKORDEON ELEMENT 2 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                KAPITEL 7: DER LAUTLOSE MAGNET-SPRINT
+                <span>+</span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Die Bonus-Mission:</strong> Wenn sich zwei gleiche magnetische Pole (z. B. Nordpol und Nordpol) im MHD-Tunnel gegenüberstehen, wie reagieren sie?</p>
+                
+                <div class="quiz-zone">
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'Klara funkt: Volltreffer! Gleiche Pole stoßen sich unbarmherzig ab und blockieren die magnetische Antriebswelle!')">A) Sie stoßen sich ab</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Klara stöhnt: Falsch! Ungleiche Pole ziehen sich an (Plus und Minus). Gleiche Pole tun etwas ganz anderes!')">B) Sie ziehen sich an</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'Käpt\'n Ben brummt: Fehler! Die Pole lösen sich nicht auf, ihre physikalische Kraft bleibt voll erhalten!')">C) Sie lösen sich im Wasser auf</button>
+                    </div>
+                    <div class="feedback-message"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // JAVASCRIPT: Das Passwort-System (Der Exklusiv-Code)
+    function checkPassword() {
+        const inputCode = document.getElementById('secret-code').value.trim().toUpperCase();
+        const feedback = document.getElementById('password-feedback');
+        
+        // Das universelle Passwort aus dem Buch
+        if (inputCode === "MUEHLBURG21") {
+            document.getElementById('password-zone').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        } else {
+            feedback.textContent = "ZUTRITT VERWEIGERT! CODE UNGÜLTIG.";
+            setTimeout(() => { feedback.textContent = ""; }, 3000);
+        }
+    }
+
+    // JAVASCRIPT: Die Akkordeon-Steuerung (Auf- und Zuklappen)
+    function toggleAccordion(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('span');
+        
+        if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+            content.style.maxHeight = '0px';
+            content.classList.remove('open');
+            icon.textContent = '+';
+        } else {
+                    // Schließe vorher alle anderen geöffneten Akkordeons
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.style.maxHeight = '0px';
+                c.classList.remove('open');
+                c.previousElementSibling.querySelector('span').textContent = '+';
+            });
+            
+            content.classList.add('open');
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.textContent = '−';
+        }
+    }
+
+    // JAVASCRIPT: Das interaktive Antwort-System (Auswertung)
+    function checkAnswer(button, isCorrect, message) {
+        const grid = button.parentElement;
+        const feedback = grid.parentElement.querySelector('.feedback-message');
+        
+        // Blockiere alle Knöpfe in diesem Rätsel nach dem ersten Klick
+        const buttons = grid.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+        
+        if (isCorrect) {
+            button.classList.add('correct');
+            feedback.style.color = '#39ff14';
+            feedback.textContent = message;
+        } else {
+            button.classList.add('wrong');
+            feedback.style.color = '#ff073a';
+            feedback.textContent = message;
+            
+            // Zeige den richtigen Knopf trotzdem grün an
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes('true')) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+        
+        // Passe die Höhe des Akkordeons an den neuen Text an
+        const content = grid.closest('.accordion-content');
+        content.style.maxHeight = content.scrollHeight + "px";
+    }
+</script>
+
+</body>
+</html>
+

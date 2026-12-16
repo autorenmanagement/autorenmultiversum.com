@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Geisterallee - Das Blutrecht der Hornigs</title>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            color: #f1f5f9;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .subtitle {
+            color: #38bdf8;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        p {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+        }
+        .wasserturm {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .warnung {
+            background: #1e1b4b;
+            color: #f43f5e;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 1px solid #311042;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" onmouseover="starteUhu()" onclick="starteUhu()" ontouchstart="starteUhu()">
+    <div class="wasserturm">🏰</div>
+    <h1>Das Buch Geister auf Bewerung</h1>
+    <div class="subtitle">Die Geistergeschichte aus dem Schwarzwald</div>
+    
+    <p>
+        Zitat aus dem Texten
+    </p>
+
+    <div class="warnung">Hier klicken, um die Geister zu wecken!</div>
+</div>
+
+  <style>
+        :root {
+            --neon-farbe: #00f2fe;       
+            --hintergrund: #07080c;
+        }
+
+        body {
+            background-color: var(--hintergrund);
+            color: white;
+            font-family: system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .untertitel {
+            color: #6b7280;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* DER CONTAINER (Hält Bild und Rubbelfläche übereinander) */
+        .rubbel-container {
+            position: relative;
+            width: 500px;
+            height: 350px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            /* Verhindert, dass man auf dem Handy beim Wischen die ganze Seite verschiebt */
+            touch-action: none; 
+        }
+
+        /* DAS VERSTECKTE BILD (Liegt ganz unten) */
+        .rubbel-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* DIE DIGITALE LEINWAND (Liegt exakt darüber) */
+        #rubbelCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: url('https://intercomcdn.com'), auto; /* Optional: Münzen-Cursor */
+        }
+
+        @media (max-width: 600px) {
+            .rubbel-container {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Top Secret Akte</h1>
+    <p class="untertitel">Halte die Maustaste gedrückt und rubbel das Bild frei!</p>
+
+    <div class="rubbel-container">
+        <!-- Das geheime Bild -->
+        <img src="https://picsum.photos" alt="Geheimes Bild">
+        
+        <!-- Die Rubbelschicht -->
+        <canvas id="rubbelCanvas"></canvas>
+    </div>
+
+    <!-- DIE INTELIGENTE RUBBEL-STEUERUNG (JavaScript) -->
+    <script>
+        const canvas = document.getElementById('rubbelCanvas');
+        const ctx = canvas.getContext('2d');
+        let istRubbeln = false;
+
+        // Wichtig: Dem Canvas seine echte Pixelgröße geben
+        function initCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            // Die geheime Deckschicht einfärben (Ein schickes Cyber-Dunkelgrau)
+            ctx.fillStyle = '#1c1f30';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Ein bisschen digitalen Text auf die Rubbelschicht schreiben
+            ctx.fillStyle = '#00f2fe';
+            ctx.font = 'bold 16px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('ENC-DATA: GESPERRT', canvas.width / 2, canvas.height / 2);
+        }
+
+        // Starten, wenn die Seite geladen ist
+        window.addEventListener('load', initCanvas);
+        window.addEventListener('resize', initCanvas);
+
+        // Die magische Funktion, die den Pinsel auf "Löschen" stellt
+        ctx.globalCompositeOperation = 'destination-out';
+
+        function rubbeln(e) {
+            if (!istRubbeln) return;
+
+            // Position der Maus oder des Fingers bestimmen
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+            // Einen runden Kreis aus der grauen Schicht herausschneiden
+            ctx.beginPath();
+            ctx.arc(x, y, 30, 0, Math.PI * 2); // Die "30" ist die Pinselgröße
+            ctx.fill();
+        }
+
+        // MAUS-STEUERUNG (Computer)
+        canvas.addEventListener('mousedown', () => istRubbeln = true);
+        canvas.addEventListener('mouseup', () => istRubbeln = false);
+        canvas.addEventListener('mouseleave', () => istRubbeln = false);
+        canvas.addEventListener('mousemove', rubbeln);
+
+        // TOUCH-STEUERUNG (Smartphone & Tablet)
+        canvas.addEventListener('touchstart', () => istRubbeln = true);
+        canvas.addEventListener('touchend', () => istRubbeln = false);
+        canvas.addEventListener('touchmove', rubbeln);
+    </script>
+
+
+
+<script>
+    let audioCtx = null;
+
+    function starteUhu() {
+        // Erstellt das Tonsystem erst nach der echten Berührung durch den Nutzer
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        // Wenn das Tonsystem schläft, wecken wir es auf
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        
+        spieleUhu(audioCtx);
+    }
+
+    function spieleUhu(ctx) {
+        // Erster Uhu-Rufteil
+        rufe(ctx, 0);
+        rufe(ctx, 0.15);
+        
+        // Zweiter Uhu-Rufteil
+        rufe(ctx, 0.6);
+        rufe(ctx, 0.75);
+    }
+
+    function rufe(ctx, startzeit) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, ctx.currentTime + startzeit);
+        osc.frequency.exponentialRampToValueAtTime(170, ctx.currentTime + startzeit + 0.18);
+        
+        gain.gain.setValueAtTime(0, ctx.currentTime + startzeit);
+        gain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + startzeit + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startzeit + 0.18);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(ctx.currentTime + startzeit);
+        osc.stop(ctx.currentTime + startzeit + 0.18);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorenhub | KAW + KIAN</title>
+    <style>
+        /* DEIN ZENTRALES DESIGN + ERGÄNZUNGEN */
+        body { 
+            font-family: 'Georgia', serif; 
+            background: #fdfaf6; 
+            color: #3d2b1f; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.6;
+        }
+
+        /* Hero Banner Sektion */
+        .hero-banner {
+            width: 100%;
+            height: 450px;
+            background: #8b4513 url('dein-bild.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 5px solid #8b4513;
+        }
+
+        .hero-content {
+            background: rgba(253, 250, 246, 0.9);
+            padding: 30px;
+            border: 2px solid #8b4513;
+            text-align: center;
+            box-shadow: 10px 10px 0px #eaddca;
+            max-width: 80% ;
+        }
+
+        .kaw-container { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            background: #fffdfa; 
+            border: 2px solid #8b4513; 
+            padding: 40px; 
+            box-shadow: 10px 10px 0px #eaddca; 
+        }
+
+        h1, h2 { color: #8b4513; text-align: center; border-bottom: 2px solid #8b4513; padding-bottom: 10px; }
+
+        /* Formular Styling */
+        .kaw-form { display: flex; flex-direction: column; gap: 15px; }
+        .kaw-form input, .kaw-form textarea {
+            padding: 12px;
+            border: 1px solid #d2b48c;
+            font-family: 'Georgia', serif;
+            background: #fffdfa;
+        }
+        .kaw-submit {
+            background: #8b4513;
+            color: white;
+            padding: 15px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .kaw-submit:hover { background: #3d2b1f; }
+
+        footer { margin-top: 50px; text-align: center; font-size: 0.8em; padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <header class="hero-banner">
+        <div class="hero-content">
+            <h1 style="border:none; margin:0;">Depesche</h1>
+            <p>Kontakt mit Autor aufnehmen</p>
+        </div>
+    </header>
+
+    <main class="kaw-container">
+        <h2>Willkommen im Konsortium</h2>
+        <p>Wir bringen dein Kinderbuch gemeinsam groß raus – getragen von jungen Autoren, die schon in der Jugend echte Erfahrung sammeln. Mach den ersten Schritt über unser Formular!</p>
+        <section class="slogan-section" aria-labelledby="slogan-title">
+    <h2 id="slogan-title">Schreibe die Geschichten von morgen!</h2>
+    <p>Werde Teil unseres Autoren-Konsortiums. Wir schreiben dein Buch mit dir zusammen – von Kinderautoren für Kinderleser. Schon im Jugendalter erfahren, voller Leidenschaft und mit Liebe für das geschriebene Wort.</p>
+    <p class="slogan-call"><strong>Schreib uns jetzt über das Formular unten!</strong></p>
+</section>
+        <hr style="border: 1px solid #eaddca; margin: 30px 0;">
+
+        <h3>Kontaktieren Sie uns</h3>
+        <!-- Hier deine Formspree-ID einsetzen -->
+        <form class="kaw-form" action="https://formspree.io" method="POST">
+            <input type="text" name="name" placeholder="Ihr Name" required>
+            <input type="email" name="email" placeholder="Ihre E-Mail" required>
+            <textarea name="message" rows="5" placeholder="Ihre Nachricht an uns..." required></textarea>
+            <button type="submit" class="kaw-submit">NACHRICHT ABSENDEN</button>
+        </form>
+		
+    </main>
+
+    <footer>
+        &copy; 2024 Autorenhub KAW + KIAN | Design by JeyBee
+    </footer>
+
+</body>
+</html>

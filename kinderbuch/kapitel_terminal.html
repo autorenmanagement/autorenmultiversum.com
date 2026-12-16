@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kapitel 5 - Schleusentor</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background-color: #050f14; color: #00f3ff; text-align: center; padding: 20px; }
+        .terminal { max-width: 600px; margin: 40px auto; border: 2px solid #00f3ff; background: #02070a; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,243,255,0.2); }
+        .led-bars { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+        .bar { width: 120px; height: 25px; margin: 5px; border-radius: 4px; font-weight: bold; line-height: 25px; font-size: 14px; color: #000; }
+        .an { background-color: #00f3ff; box-shadow: 0 0 10px #00f3ff; }
+        .aus { background-color: #2c3e50; color: #fff; }
+        .code-input { background: #000; border: 1px solid #00f3ff; color: #00f3ff; font-size: 24px; text-align: center; width: 150px; letter-spacing: 5px; padding: 5px; margin-bottom: 20px; }
+        .btn { background: #002b36; border: 1px solid #00f3ff; color: #00f3ff; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 4px; text-decoration: none; }
+        .btn:hover { background: #00f3ff; color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <h2 data-translate="k5_title">KAPITEL 5: DAS SCHLEUSENTOR-TERMINAL</h2>
+    <p data-translate="k5_subtitle">Lies Klaras LED-Hemd von oben nach unten ab, um den Prozessor-Code zu knacken!</p>
+    
+    <div class="led-bars">
+        <div class="bar an">AN</div>
+        <div class="bar aus">AUS</div>
+        <div class="bar an">AN</div>
+        <div class="bar an">AN</div>
+    </div>
+
+    <input type="text" id="codeDisplay" class="code-input" maxlength="4" placeholder="----" readonly>
+    <br><br>
+    
+    <button class="btn" onclick="press('1')">1</button>
+    <button class="btn" onclick="press('0')">0</button>
+    <button class="btn" style="border-color: #ff4d4d; color: #ff4d4d;" onclick="clearCode()">X</button>
+    <br><br>
+    <button class="btn" style="border-color: #2ecc71; color: #2ecc71; width: 80%;" onclick="verifyCode()" data-translate="k5_activate">SYSTEM AKTIVIEREN</button>
+</div>
+
+<script>
+    let currentCode = "";
+    function press(num) {
+        if(currentCode.length < 4) {
+            currentCode += num;
+            document.getElementById("codeDisplay").value = currentCode;
+        }
+    }
+    function clearCode() {
+        currentCode = "";
+        document.getElementById("codeDisplay").value = "";
+    }
+    function verifyCode() {
+        if(currentCode === "1011") {
+            window.location.href = "kapitel6.html"; // Weiter zu Kapitel 6
+        } else {
+            window.location.href = "falsch_k5.html"; // Fehlerseite
+        }
+    }
+</script>
+</body>
+</html>

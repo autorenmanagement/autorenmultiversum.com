@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danielle Krachtpantherbarre – Autorenmultiversum</title>
+    <style>
+        :root {
+            --bg-dark: #0f1013;
+            --card-bg: #181a1f;
+            --card-hover: #22262e;
+            --gold: #d4af37;
+            --gold-light: #f5d77f;
+            --text-main: #f0f0f0;
+            --text-muted: #b0b5c0;
+            --border-color: #2e3440;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+        }
+
+        /* Top-Navigation & Sprachumschalter */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            background: #0a0b0d;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            font-family: sans-serif;
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .back-link:hover { color: var(--gold-light); }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            margin-left: 6px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--gold);
+            color: #000;
+            font-weight: bold;
+            border-color: var(--gold);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 28px 16px 50px;
+        }
+
+        /* Hero / Banner */
+        .hero-banner {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin-bottom: 28px;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* Intro-Header unter dem Banner */
+        .author-intro {
+            text-align: center;
+            margin-bottom: 36px;
+            padding: 0 10px;
+        }
+
+        .author-intro h1 {
+            color: var(--gold-light);
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            font-weight: normal;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .author-intro .tagline {
+            color: var(--gold);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Akkordeon-Liste */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .accordion-item:hover, .accordion-item.active {
+            border-color: var(--gold);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 18px 22px;
+            background: none;
+            border: none;
+            color: var(--gold-light);
+            font-family: 'Georgia', serif;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .accordion-icon {
+            font-size: 1.4rem;
+            color: var(--gold);
+            transition: transform 0.25s ease;
+            font-family: sans-serif;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 18px 22px 24px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .accordion-content p { margin-bottom: 14px; }
+        .accordion-content strong { color: var(--text-main); }
+
+        .accordion-item.active .accordion-content { display: block; }
+        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
+
+        /* Buch-Boxen innerhalb von "Meine Werke" */
+        .work-box {
+            background: #121317;
+            border-left: 3px solid var(--gold);
+            padding: 14px 18px;
+            margin: 14px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .work-box h4 {
+            color: var(--gold-light);
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .content-img {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 6px;
+            margin: 16px 0 6px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            color: var(--text-muted);
+            font-family: sans-serif;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--gold); text-decoration: none; margin: 0 8px; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-bar">
+        <a href="../index.html" class="back-link" id="t-back">← Zurück zum Autorenmultiversum</a>
+        <div>
+            <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+            <button class="lang-btn" onclick="setLang('pl')" id="btn-pl">PL</button>
+            <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-banner">
+            <img src="banner.jpg" alt="Danielle Krachtpantherbarre Banner">
+        </div>
+
+        <div class="author-intro">
+            <h1>Danielle Krachtpantherbarre</h1>
+            <p class="tagline" id="t-tagline">Chronistin der Gegenwart • Bissige Gesellschaftskritik & scharfe Satire</p>
+        </div>
+
+        <div class="accordion-list">
+            <!-- 1. Die Autorin -->
+            <div class="accordion-item active">
+                <button class="accordion-header">
+                    <span id="t-h1">❖ Die Autorin & ihre Bühne</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="t-c1">
+                    <p>Hinter <strong>Danielle Krachtpantherbarre</strong> steht ein unbestechlicher Blick hinter die Fassaden unserer Zeit. Aufgewachsen im Theater – umgeben von Schauspielern, Dichtern und Freigeistern – hat sie früh gelernt, dass die größten Dramen und Komödien nicht auf der Bühne, sondern mitten im echten Alltag stattfinden.</p>
+                    <p>Als Chronistin der Gegenwart legt sie den Finger genau dorthin, wo es wehtut: Sie zerlegt Doppelmoral, Machtspiele und die großen wie kleinen Lebenslügen unserer Gesellschaft – ungeschönt, entlarvend und mit messerscharfem Sarkasmus.</p>
+                </div>
+            </div>
+
+            <!-- 2. Meine Werke -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="t-h2">❖ Novellen, Satiren & Sammelbände</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="t-c2">
+                    <p>Keine aufgeblähten Längen, keine abgedroschenen Klischees: Danielles Werke sind pointierte <strong>Novellen und satirische Erzählungen</strong>, die direkt ins Schwarze treffen.</p>
+                    <div class="work-box">
+                        <h4>An Autorenmultiversum Novel – DEUTSCHE AUSGABE / WYDANIE POLSKIE</h4>
+                        <p>Scharfzüngige Einzelwerke und thematisch gebündelte Sammelbände – 100 % handgeschrieben, ohne glattgebügelte Schablonen. <em>(Aktuelle Titel und Leseproben folgen in Kürze.)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Qualität & 7 W-Fragen -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="t-h3">❖ Menschlicher Geist & die 7 W-Fragen</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="t-c3">
+                    <p>Jeder Satz im Autorenmultiversum entsteht aus echtem menschlichem Geist, Beobachtungsgabe und literarischem Handwerk. Unsere Gütesiegel stehen für kompromisslose Qualität und sorgfältige Prüfung nach den <strong>7 W-Fragen</strong>.</p>
+                    <img src="pruefer-buch.jpg" alt="Buchprüfung im Autoren-Multiversum" class="content-img">
+                </div>
+            </div>
+
+            <!-- 4. FAQ / Geheimbündnis -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="t-h4">❖ Das literarische Geheimbündnis (FAQ)</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="t-c4">
+                    <p>Warum Satire die beste Medizin gegen die Absurditäten des Alltags ist, wie wir Bücher auf Herz und Nieren prüfen und warum echte Literatur im Stadion mehr Menschen bewegen kann als jede Talkshow – hier gibt es klare Antworten und einiges zu lachen.</p>
+                    <img src="stadion-lesung.jpg" alt="Die größte Lesung des Jahres im Stadion" class="content-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© Autorenmultiversum – Created by Anna Mitrowska-Varsovia & Danielle Krachtpantherbarre</p>
+        <p style="margin-top: 8px;">
+            <a href="impressum.html" id="t-imp">Impressum & Datenschutz</a>
+        </p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(btn => {
+            btn.addEventListener('click', () => btn.parentElement.classList.toggle('active'));
+        });
+
+        const dict = {
+            de: {
+                back: "← Zurück zum Autorenmultiversum",
+                tagline: "Chronistin der Gegenwart • Bissige Gesellschaftskritik & scharfe Satire",
+                h1: "❖ Die Autorin & ihre Bühne",
+                c1: "<p>Hinter <strong>Danielle Krachtpantherbarre</strong> steht ein unbestechlicher Blick hinter die Fassaden unserer Zeit. Aufgewachsen im Theater – umgeben von Schauspielern, Dichtern und Freigeistern – hat sie früh gelernt, dass die größten Dramen und Komödien nicht auf der Bühne, sondern mitten im echten Alltag stattfinden.</p><p>Als Chronistin der Gegenwart legt sie den Finger genau dorthin, wo es wehtut: Sie zerlegt Doppelmoral, Machtspiele und die großen wie kleinen Lebenslügen unserer Gesellschaft – ungeschönt, entlarvend und mit messerscharfem Sarkasmus.</p>",
+                h2: "❖ Novellen, Satiren & Sammelbände",
+                c2: "<p>Keine aufgeblähten Längen, keine abgedroschenen Klischees: Danielles Werke sind pointierte <strong>Novellen und satirische Erzählungen</strong>, die direkt ins Schwarze treffen.</p><div class='work-box'><h4>An Autorenmultiversum Novel – DEUTSCHE AUSGABE / WYDANIE POLSKIE</h4><p>Scharfzüngige Einzelwerke und thematisch gebündelte Sammelbände – 100 % handgeschrieben, ohne glattgebügelte Schablonen. <em>(Aktuelle Titel und Leseproben folgen in Kürze.)</em></p></div>",
+                h3: "❖ Menschlicher Geist & die 7 W-Fragen",
+                c3: "<p>Jeder Satz im Autorenmultiversum entsteht aus echtem menschlichem Geist, Beobachtungsgabe und literarischem Handwerk. Unsere Gütesiegel stehen für kompromisslose Qualität und sorgfältige Prüfung nach den <strong>7 W-Fragen</strong>.</p><img src='pruefer-buch.jpg' alt='Buchprüfung im Autoren-Multiversum' class='content-img'>",
+                h4: "❖ Das literarische Geheimbündnis (FAQ)",
+                c4: "<p>Warum Satire die beste Medizin gegen die Absurditäten des Alltags ist, wie wir Bücher auf Herz und Nieren prüfen und warum echte Literatur im Stadion mehr Menschen bewegen kann als jede Talkshow – hier gibt es klare Antworten und einiges zu lachen.</p><img src='stadion-lesung.jpg' alt='Die größte Lesung des Jahres im Stadion' class='content-img'>",
+                imp: "Impressum & Datenschutz"
+            },
+            pl: {
+                back: "← Powrót do Autorenmultiversum",
+                tagline: "Kronikarka współczesności • Cięta krytyka społeczna i ostra satyra",
+                h1: "❖ Autorka i jej scena",
+                c1: "<p>Za postacią <strong>Danielle Krachtpantherbarre</strong> kryje się bezkompromisowe spojrzenie za kulisy naszych czasów. Wychowana w teatrze – wśród aktorów, poetów i wolnych duchów – wcześnie zrozumiała, że największe dramaty i komedie rozgrywają się nie na deskach sceny, lecz w codziennym życiu.</p><p>Jako kronikarka współczesności trafia w samo sedno: obnaża podwójną moralność, gry o władzę oraz wielkie i małe kłamstwa społeczeństwa – bez upiększeń i z bezlitosnym sarkazmem.</p>",
+                h2: "❖ Nowele, satyry i tomy zbiorowe",
+                c2: "<p>Bez zbędnego rozwlekania i utartych schematów: dzieła Danielle to celne <strong>nowele i opowiadania satyryczne</strong>, które trafiają w dziesiątkę.</p><div class='work-box'><h4>An Autorenmultiversum Novel – WYDANIE POLSKIE / DEUTSCHE AUSGABE</h4><p>Ostre utwory indywidualne oraz tomy zbiorowe – w 100 % pisane ręcznie przez człowieka, bez wygładzonych szablonów. <em>(Aktualne tytuły i fragmenty już wkrótce.)</em></p></div>",
+                h3: "❖ Ludzki umysł i 7 pytań kontrolnych (7 W)",
+                c3: "<p>Każde zdanie w Autorenmultiversum rodzi się z prawdziwego ludzkiego umysłu, zmysłu obserwacji i literackiego rzemiosła. Nasze znaki jakości gwarantują rzetelną weryfikację według zasady <strong>7 pytań</strong>.</p><img src='pruefer-buch.jpg' alt='Weryfikacja książek w Autoren-Multiversum' class='content-img'>",
+                h4: "❖ Literackie tajne stowarzyszenie (FAQ)",
+                c4: "<p>Dlaczego satyra jest najlepszym lekarstwem na absurdy codzienności, jak prześwietlamy książki i dlaczego prawdziwa literatura potrafi poruszyć cały stadion – tu znajdziesz konkretne odpowiedzi i solidną dęwką humoru.</p><img src='stadion-lesung.jpg' alt='Największe czytanie roku na stadionie' class='content-img'>",
+                imp: "Nota prawna i prywatność"
+            },
+            en: {
+                back: "← Back to Autorenmultiversum",
+                tagline: "Chronicler of the Present • Biting Social Criticism & Sharp Satire",
+                h1: "❖ The Author & Her Stage",
+                c1: "<p>Behind <strong>Danielle Krachtpantherbarre</strong> lies an incorruptible gaze behind the facades of our time. Raised in the theater—surrounded by actors, poets, and free spirits—she learned early on that the greatest dramas and comedies happen not on stage, but right in the middle of everyday life.</p><p>As a chronicler of the present, she puts her finger right where it hurts: dissecting double standards, power games, and the grand and petty lies of society—unvarnished and with razor-sharp sarcasm.</p>",
+                h2: "❖ Novellas, Satires & Collections",
+                c2: "<p>No bloated filler, no worn-out clichés: Danielle's works are pointed <strong>novellas and satirical tales</strong> that hit straight to the core.</p><div class='work-box'><h4>An Autorenmultiversum Novel – ENGLISH / GERMAN / POLISH EDITION</h4><p>Sharp-tongued standalone works and curated collections—100% human-crafted literature without polished templates. <em>(Upcoming titles and excerpts arriving soon.)</em></p></div>",
+                h3: "❖ Human Mind & The 7 Questions Check",
+                c3: "<p>Every sentence in the Autorenmultiversum is born from genuine human intellect, sharp observation, and literary craft. Our seals of quality stand for uncompromising standards verified through our <strong>7-Question Check</strong>.</p><img src='pruefer-buch.jpg' alt='Book Review in Autoren-Multiversum' class='content-img'>",
+                h4: "❖ The Literary Secret Society (FAQ)",
+                c4: "<p>Why satire is the best cure for everyday absurdities, how we put books to the test, and why real literature in a stadium can move more people than any talk show—find clear answers and plenty to laugh about right here.</p><img src='stadion-lesung.jpg' alt='The biggest reading of the year in the stadium' class='content-img'>",
+                imp: "Legal Notice & Privacy"
+            }
+        };
+
+        function setLang(l) {
+            const d = dict[l];
+            document.getElementById('t-back').innerHTML = d.back;
+            document.getElementById('t-tagline').innerHTML = d.tagline;
+            document.getElementById('t-h1').innerHTML = d.h1;
+            document.getElementById('t-c1').innerHTML = d.c1;
+            document.getElementById('t-h2').innerHTML = d.h2;
+            document.getElementById('t-c2').innerHTML = d.c2;
+            document.getElementById('t-h3').innerHTML = d.h3;
+            document.getElementById('t-c3').innerHTML = d.c3;
+            document.getElementById('t-h4').innerHTML = d.h4;
+            document.getElementById('t-c4').innerHTML = d.c4;
+            document.getElementById('t-imp').innerHTML = d.imp;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + l).classList.add('active');
+        }
+    </script>
+</body>
+</html>

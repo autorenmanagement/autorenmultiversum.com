@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danielle Krachtpantherbarre – Autorenmultiversum</title>
+    <style>
+        :root {
+            --bg-dark: #0f1013;
+            --card-bg: #181a1f;
+            --gold: #d4af37;
+            --gold-light: #f5d77f;
+            --text-main: #f0f0f0;
+            --text-muted: #b0b5c0;
+            --border-color: #2e3440;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+        }
+        /* Kompakte Navigation oben über dem Banner */
+        .top-nav {
+            background: #090a0c;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: sans-serif;
+            font-size: 0.82rem;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--gold-light);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold); text-decoration: underline; }
+        .nav-sep { color: #444; }
+        .lang-switch { display: flex; gap: 6px; }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: bold;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 50px; }
+        .hero-banner {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin-bottom: 28px;
+        }
+        .hero-banner img { width: 100%; display: block; height: auto; }
+        .accordion-list { display: flex; flex-direction: column; gap: 12px; }
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .accordion-item:hover, .accordion-item.active { border-color: var(--gold); }
+        .accordion-header {
+            width: 100%;
+            padding: 18px 20px;
+            background: none;
+            border: none;
+            color: var(--gold-light);
+            font-family: 'Georgia', serif;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+        }
+        .accordion-icon { font-size: 1.4rem; color: var(--gold); font-family: sans-serif; transition: transform 0.2s; }
+        .accordion-content {
+            display: none;
+            padding: 16px 20px 22px;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .accordion-content p { margin-bottom: 12px; }
+        .accordion-content strong { color: var(--text-main); }
+        .accordion-content a { color: var(--gold); }
+        .accordion-item.active .accordion-content { display: block; }
+        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
+        .work-box {
+            background: #121317;
+            border-left: 3px solid var(--gold);
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+        .content-img {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 6px;
+            margin: 14px 0 4px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-family: sans-serif;
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+
+      <!-- NAVIGATION OBEN ÜBER DEM BANNER -->
+    <nav class="top-nav">
+        <div class="nav-links">
+            <a href="../index.html" id="n-home">❖ Start</a>
+            <span class="nav-sep">|</span>
+            <a href="../mitrowska/index.html" id="n-anna">Anna Mitrowska</a>
+            <span class="nav-sep">|</span>
+            <a href="../archiv/index.html" id="n-arch">Verlagsarchiv</a>
+            <span class="nav-sep">|</span>
+            <a href="../kinderbuch/index.html">Kinderbuch</a>
+            <span class="nav-sep">|</span>
+            <a href="../funkenfloh/index.html">Funkelfloh</a>
+            <span class="nav-sep">|</span>
+            <a href="../albkönig/index.html">Albkönig</a>
+            <span class="nav-sep">|</span>
+            <a href="../fahrrad/index.html">Fahrrad-Werkstatt</a>
+            <span class="nav-sep">|</span>
+            <a href="../vnl/index.html">VNL</a>
+            <span class="nav-sep">|</span>
+            <a href="../aktentasche/sitemap.html">Aktentasche</a>
+            <span class="nav-sep">|</span>
+            <a href="https://autorenmultiversum.de" target="_blank" id="n-net">Netzwerk & Rezensionen ↗</a>
+            <span class="nav-sep">|</span>
+            <a href="https://multiversewriters.netlify.app/" target="_blank" id="n-int">International ↗</a>
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+            <button class="lang-btn" onclick="setLang('pl')" id="btn-pl">PL</button>
+            <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-banner">
+            <img src="banner.jpg" alt="Danielle Krachtpantherbarre Banner">
+        </div>
+
+        <div class="accordion-list">
+            <!-- 1. Die Autorin -->
+            <div class="accordion-item active">
+                <button class="accordion-header">
+                    <span id="h1">Die Autorin</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="c1">
+                    <p>Hinter <strong>Danielle Krachtpantherbarre</strong> steht ein unbestechlicher Blick hinter die Fassaden unserer Zeit. Aufgewachsen im Theater – umgeben von Schauspielern, Dichtern und Freigeistern – zerlegt sie Doppelmoral, Machtspiele und die großen wie kleinen Lebenslügen unserer Gesellschaft: ungeschönt, entlarvend und mit messerscharfem Sarkasmus.</p>
+                </div>
+            </div>
+
+            <!-- 2. Meine Werke -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="h2">Meine Werke & Internationale Ausgaben</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="c2">
+                    <p>Pointierte <strong>Novellen, Gesellschaftssatiren und Sammelbände</strong> – 100 % handgeschrieben, ohne glattgebügelte Klischees.</p>
+                    <div class="work-box">
+                        <strong>An Autorenmultiversum Novel – DEUTSCHE AUSGABE</strong><br>
+                        <em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em>
+                    </div>
+                    <div class="work-box">
+                        <strong>An Autorenmultiversum Novel – WYDANIE POLSKIE</strong><br>
+                        <em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Siegel & Prüfung -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="h3">Kreative Impressionen & Siegel</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="c3">
+                    <p>Unsere Gütesiegel stehen für Qualität durch menschlichen Geist und sorgfältige Prüfung nach den <strong>7 W-Fragen</strong> im <a href="https://autorenmultiversum.de" target="_blank">Rezensions-Netzwerk</a>.</p>
+                    <img src="pruefer-buch.jpg" alt="Buchrezension im Autoren-Multiversum" class="content-img">
+                </div>
+            </div>
+
+            <!-- 4. FAQ -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="h4">Das literarische Geheimbündnis (FAQ)</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="c4">
+                    <p>Hier gibt es einiges zu lachen und klare Antworten darauf, wie wir Bücher prüfen und warum Massenlesungen im Stadion keine Utopie bleiben müssen!</p>
+                    <img src="stadion-lesung.jpg" alt="Die größte Lesung des Jahres im Stadion" class="content-img">
+                </div>
+            </div>
+
+            <!-- 5. Impressum & Datenschutz -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span id="h5">Impressum & Datenschutz</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-content" id="c5">
+                    <p><strong>Angaben gemäß § 5 DDG & Verantwortlich nach § 18 Abs. 2 MStV:</strong><br>
+                    Author Engine | ARTBECKO – Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe<br>
+                    E-Mail: post@autoren-multiversum.de</p>
+                    <p><strong>Datenschutz:</strong> Diese Seite verwendet keine Tracking-Cookies. Weitere Details findest du im <a href="../mitrowska/impressum_mitrowska.html">vollständigen Rechts-Manifest</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Autorenmultiversum – Created by Anna Mitrowska-Varsovia & Danielle Krachtpantherbarre</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(b => {
+            b.addEventListener('click', () => b.parentElement.classList.toggle('active'));
+        });
+
+        const t = {
+            de: {
+                nh: "❖ Start (Schwestern)", na: "Anna Mitrowska", nar: "Verlagsarchiv", nnet: "Netzwerk & Rezensionen ↗", nint: "International ↗",
+                h1: "Die Autorin",
+                c1: "<p>Hinter <strong>Danielle Krachtpantherbarre</strong> steht ein unbestechlicher Blick hinter die Fassaden unserer Zeit. Aufgewachsen im Theater – umgeben von Schauspielern, Dichtern und Freigeistern – zerlegt sie Doppelmoral, Machtspiele und die großen wie kleinen Lebenslügen unserer Gesellschaft: ungeschönt, entlarvend und mit messerscharfem Sarkasmus.</p>",
+                h2: "Meine Werke & Internationale Ausgaben",
+                c2: "<p>Pointierte <strong>Novellen, Gesellschaftssatiren und Sammelbände</strong> – 100 % handgeschrieben, ohne glattgebügelte Klischees.</p><div class='work-box'><strong>An Autorenmultiversum Novel – DEUTSCHE AUSGABE</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div><div class='work-box'><strong>An Autorenmultiversum Novel – WYDANIE POLSKIE</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div>",
+                h3: "Kreative Impressionen & Siegel",
+                c3: "<p>Unsere Gütesiegel stehen für Qualität durch menschlichen Geist und sorgfältige Prüfung nach den <strong>7 W-Fragen</strong> im <a href='https://autorenmultiversum.de' target='_blank'>Rezensions-Netzwerk</a>.</p><img src='pruefer-buch.jpg' alt='Buchrezension im Autoren-Multiversum' class='content-img'>",
+                h4: "Das literarische Geheimbündnis (FAQ)",
+                c4: "<p>Hier gibt es einiges zu lachen und klare Antworten darauf, wie wir Bücher prüfen und warum Massenlesungen im Stadion keine Utopie bleiben müssen!</p><img src='stadion-lesung.jpg' alt='Die größte Lesung des Jahres im Stadion' class='content-img'>",
+                h5: "Impressum & Datenschutz",
+                c5: "<p><strong>Angaben gemäß § 5 DDG & Verantwortlich nach § 18 Abs. 2 MStV:</strong><br>Author Engine | ARTBECKO – Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe<br>E-Mail: post@autoren-multiversum.de</p><p><strong>Datenschutz:</strong> Diese Seite verwendet keine Tracking-Cookies. Weitere Details findest du im <a href='../mitrowska/impressum_mitrowska.html'>vollständigen Rechts-Manifest</a>.</p>"
+            },
+            pl: {
+                nh: "❖ Start (Siostry)", na: "Anna Mitrowska", nar: "Archiwum", nnet: "Sieć i Recenzje ↗", nint: "International ↗",
+                h1: "O Autorce",
+                c1: "<p>Za postacią <strong>Danielle Krachtpantherbarre</strong> kryje się bezkompromisowe spojrzenie za kulisy naszych czasów. Wychowana w teatrze – wśród aktorów, poetów i wolnych duchów – obnaża podwójną moralność, gry o władzę oraz wielkie i małe kłamstwa społeczeństwa: bez upiększeń i z bezlitosnym sarkazmem.</p>",
+                h2: "Moje Dzieła i Wydania Międzynarodowe",
+                c2: "<p>Celne <strong>nowele, satyry społeczne i tomy zbiorowe</strong> – w 100 % pisane ręcznie, bez wygładzonych schematów.</p><div class='work-box'><strong>An Autorenmultiversum Novel – WYDANIE POLSKIE</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div><div class='work-box'><strong>An Autorenmultiversum Novel – DEUTSCHE AUSGABE</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div>",
+                h3: "Wrażenia i Znaki Jakości",
+                c3: "<p>Nasze znaki jakości gwarantują literaturę tworzoną ludzkim umysłem oraz rzetelną weryfikację według <strong>7 pytań (7-W)</strong> w <a href='https://autorenmultiversum.de' target='_blank'>Sieci Recenzentów</a>.</p><img src='pruefer-buch.jpg' alt='Weryfikacja książek' class='content-img'>",
+                h4: "Literackie Tajne Stowarzyszenie (FAQ)",
+                c4: "<p>Tu znajdziesz sporą dawkę humoru oraz konkretne odpowiedzi na to, jak oceniamy książki i dlaczego czytanie na stadionie nie musi być utopią!</p><img src='stadion-lesung.jpg' alt='Czytanie na stadionie' class='content-img'>",
+                h5: "Nota prawna i prywatność",
+                c5: "<p><strong>Informacje prawne (§ 5 DDG / § 18 MStV):</strong><br>Author Engine | ARTBECKO – Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe<br>E-Mail: post@autoren-multiversum.de</p><p><strong>Ochrona danych:</strong> Strona nie używa plików cookie do śledzenia. Szczegóły w <a href='../mitrowska/impressum_mitrowska.html'>pełnym manifeście prawnym</a>.</p>"
+            },
+            en: {
+                nh: "❖ Home (Sisters)", na: "Anna Mitrowska", nar: "Archive", nnet: "Review Network ↗", nint: "International ↗",
+                h1: "The Author",
+                c1: "<p>Behind <strong>Danielle Krachtpantherbarre</strong> lies an incorruptible gaze behind the facades of our time. Raised in the theater—surrounded by actors, poets, and free spirits—she dissects double standards, power games, and the grand and petty lies of society: unvarnished and with razor-sharp sarcasm.</p>",
+                h2: "My Works & International Editions",
+                c2: "<p>Pointed <strong>novellas, social satires, and collections</strong>—100% human-crafted literature without polished clichés.</p><div class='work-box'><strong>An Autorenmultiversum Novel – ENGLISH / GERMAN EDITION</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div><div class='work-box'><strong>An Autorenmultiversum Novel – WYDANIE POLSKIE</strong><br><em>Created by Anna Mitrowska & Danielle Krachtpantherbarre</em></div>",
+                h3: "Creative Impressions & Seals",
+                c3: "<p>Our seals of quality stand for genuine human intellect and thorough verification using our <strong>7-Question Focus</strong> in the <a href='https://autorenmultiversum.de' target='_blank'>Review Network</a>.</p><img src='pruefer-buch.jpg' alt='Book Review' class='content-img'>",
+                h4: "The Literary Secret Society (FAQ)",
+                c4: "<p>Find plenty to laugh about and clear answers on how we review books and why stadium-sized readings don't have to remain a utopia!</p><img src='stadion-lesung.jpg' alt='Stadium Reading' class='content-img'>",
+                h5: "Legal Notice & Privacy",
+                c5: "<p><strong>Legal Notice (§ 5 DDG / § 18 MStV):</strong><br>Author Engine | ARTBECKO – Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe<br>E-Mail: post@autoren-multiversum.de</p><p><strong>Privacy:</strong> No tracking cookies used. Full details in our <a href='../mitrowska/impressum_mitrowska.html'>Legal Manifesto</a>.</p>"
+            }
+        };
+
+        function setLang(l) {
+            const d = t[l];
+            const map = {nh:'n-home', na:'n-anna', nar:'n-arch', nnet:'n-net', nint:'n-int'};
+            ['nh','na','nar','nnet','nint','h1','c1','h2','c2','h3','c3','h4','c4','h5','c5'].forEach(k => {
+                document.getElementById(map[k] || k).innerHTML = d[k];
+            });
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + l).classList.add('active');
+        }
+    </script>
+</body>
+</html>
